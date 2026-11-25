@@ -1,0 +1,7 @@
+{
+    "status": "error",
+    "error": {
+        "error_code": 900,
+        "error_message": "Wrong API token (check the api_token parameter)."
+    }
+}
