@@ -1,0 +1,45 @@
+﻿Nr;Taak;Week;Uren;Status
+1;Intakegesprek voorbereiden, voeren en verslag maken;1;3;Done
+2;Projectplan schrijven;1;6;Done
+3;Takenbord en backlog inrichten;1;1;Done
+4;Overleglog opzetten;1;1;Done
+5;Laravel-project opzetten;1;1;Done
+6;Nep-versie van Audd.io bouwen met placeholder-antwoorden (herkend, geen match, fout, niet bereikbaar);1;3;Done
+7;Testscript naar Audd.io maken (getest met de nep-versie);1;2;Done
+8;Wireframes van alle schermen;2;4;Done
+9;Use case diagram;2;2;Done
+10;Activiteitendiagram van upload tot luistermoment (ook zonder match);2;2;To do
+11;ERD en klassendiagram;2;4;To do
+12;Koppeling met Audd.io beschrijven: verzoek, JSON-response, foutafhandeling en nep-versie;2;2;To do
+13;Twee manieren om een nummer aan een plaat te koppelen uitwerken en kiezen;2;3;To do
+14;Hoofdstuk privacy en beveiliging;2;3;To do
+15;Testplan;2;4;To do
+16;Git-repository opzetten op GitHub;2;1;To do
+17;Database: migraties en models;3;3;To do
+18;Registreren en inloggen (Laravel Breeze);3;2;To do
+19;Zorgen dat gebruikers alleen eigen gegevens zien;3;2;To do
+20;Platen toevoegen, bekijken, aanpassen en verwijderen;3;6;To do
+21;Tests voor accounts en platenbeheer;3;4;To do
+22;Upload-scherm met controle op bestandstype en grootte;4;3;To do
+23;Upload-scherm koppelen aan Audd.io;4;2;To do
+24;Response van Audd.io verwerken en tonen;4;3;To do
+25;Tests met een nagebootste Audd.io-response;4;4;To do
+26;Tussentijdse demo voorbereiden en geven;4;2;To do
+27;Herkend nummer koppelen aan een plaat uit de collectie;5;5;To do
+28;Luistermoment automatisch opslaan;5;2;To do
+29;Foutmeldingen: geen match, ongeldig bestand, API niet bereikbaar;5;3;To do
+30;Fragment verwijderen na herkenning;5;1;To do
+31;Tests voor koppeling en luistermoment;5;3;To do
+32;Peer review geven en ontvangen;5;3;To do
+33;Statistiek 1;6;3;To do
+34;Statistiek 2;6;3;To do
+35;Handmatig testen volgens het testplan;6;4;To do
+36;Testrapport;6;3;To do
+37;Verbeterdocument schrijven en bespreken;6;4;To do
+38;Afgesproken verbeteringen doorvoeren;7;6;To do
+39;Code opschonen;7;3;To do
+40;Eindpresentatie voorbereiden;7;3;To do
+41;Eindpresentatie geven;7;1;To do
+42;Reflectieverslag schrijven;7;5;To do
+43;Buffer voor uitloop;7;2;To do
+44;Gratis API-sleutel aanmaken en de echte Audd.io-koppeling testen;7;1;To do
