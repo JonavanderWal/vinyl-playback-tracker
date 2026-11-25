@@ -1,0 +1,12 @@
+{
+    "status": "success",
+    "result": {
+        "artist": "Michael Jackson",
+        "title": "Billie Jean",
+        "album": "Thriller",
+        "release_date": "1982-11-30",
+        "label": "Epic",
+        "timecode": "00:56",
+        "song_link": "https://lis.tn/BillieJean"
+    }
+}
