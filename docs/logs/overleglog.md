@@ -15,9 +15,9 @@ Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg
   - Testen is een vast onderdeel van het project. Goede API-tests leveren extra punten op.
   - Elke week een backlog met prioriteiten bijhouden.
 - **Actiepunten:**
-  - [ ] API-sleutel: navragen of school die regelt en betaalt.
-  - [ ] Technologie (Laravel, Blade, Tailwind, SQLite/MySQL) laten bevestigen.
-  - [ ] Projectplan laten goedkeuren.
+  - [x] API-sleutel: regel ik zelf (gratis versie). Tot het einde gebruik ik de nep-versie.
+  - [x] Technologie gekozen: Laravel 13, Blade, Tailwind en SQLite (staat in het projectplan).
+  - [ ] Projectplan laten goedkeuren (PDF gestuurd).
 - **Verslag:** zie `docs/01-intake/verslag-intakegesprek.md`
 
 ---
