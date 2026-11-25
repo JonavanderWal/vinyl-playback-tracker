@@ -1,6 +1,6 @@
 # Projectplan Vinyl Playback Tracker
 
-Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 1 · Datum: 25 november 2026
+Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 1
 
 ## 1. Over de app
 
@@ -145,10 +145,3 @@ Per week staat wat ik doe en wanneer ik op schema lig. In de uren per week zit o
 - Loop ik achter op de planning, dan meld ik dat zelf in het overleg en stel ik een oplossing voor.
 - Problemen tussen de overleggen door meld ik met een bericht aan Glenn.
 - In week 5 doe ik een peer review met een medestudent: we bekijken elkaars code en geven schriftelijk feedback.
-## 8. Akkoord
-
-Akkoord docent: ja / nee
-
-Datum: ________
-
-Opmerkingen: ________
