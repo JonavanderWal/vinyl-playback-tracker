@@ -12,13 +12,13 @@ Ik bouw deze app alleen, in 7 weken, als proefexamen. Daarna lever ik hem op aan
 
 - Ik bouw de app in Laravel (PHP), met Blade en Tailwind voor de schermen.
 - Database: SQLite. Dat is eenvoudig op te zetten en genoeg voor deze app.
-- De herkenning gaat via de API van Audd.io. Ik maak zelf een gratis API-sleutel aan en gebruik die pas aan het einde. Tot die tijd werk ik met de nep-versie. De API-sleutel staat in .env en nooit in Git.
+- De herkenning gaat via de API van Audd.io. Ik maak zelf een gratis API-sleutel aan en gebruik die pas aan het einde. Tot die tijd werk ik met een stub van Audd.io. De API-sleutel staat in .env en nooit in Git.
 - Er is geen beheerderspaneel nodig. Gebruikers moeten zelf een account kunnen aanmaken (afspraak intake).
 - Welke statistieken ik maak, mag ik zelf kiezen. Het moeten er minstens twee zijn (afspraak intake).
 - Testen is een vast onderdeel van het hele project. Goede tests van de API-koppeling leveren extra punten op (afspraak intake).
 - Ik houd elke week een backlog met prioriteiten bij en een takenbord met To do, Doing en Done.
 - Vanaf week 2 staat de code in een Git-repository, met een branch per taak.
-- Mijn docent gaf aan dat ik de API van Audd.io lokaal kan nabootsen met placeholders. Dat doe ik met een nep-versie, zodat ik zonder API-sleutel kan controleren of ik het juiste antwoord terugkrijg en of er een foutmelding komt als dat niet zo is.
+- Mijn docent gaf aan dat ik de API van Audd.io lokaal kan nabootsen. Dat doe ik met een stub: een vervanger van Audd.io die vaste antwoorden teruggeeft, zodat ik zonder API-sleutel kan controleren of ik het juiste antwoord terugkrijg en of er een foutmelding komt als dat niet zo is.
 - Het project duurt 7 weken in plaats van de 8 uit de opdracht. De eindpresentatie en het reflectieverslag vallen daarom in week 7, samen met de verbeteringen.
 ## 3. Eisen en wensen
 
@@ -52,9 +52,9 @@ Ik geef elke eis een prioriteit: Moet = verplicht, Zou moeten = belangrijk maar 
 | T4 | Alleen toegestane bestandstypes en een maximale bestandsgrootte voor uploads. | Moet |
 | T5 | Geluidsfragmenten worden na de herkenning verwijderd. | Moet |
 | T6 | Code staat in Git, met een branch per taak en duidelijke commitberichten. | Moet |
-| T7 | Unit tests en feature tests voor de belangrijkste logica; de Audd.io-koppeling wordt getest met een nagebootste response. | Moet |
+| T7 | Unit tests en feature tests voor de belangrijkste logica; de Audd.io-koppeling wordt getest met een mock, zodat de tests geen echte API-verzoeken doen. | Moet |
 | T8 | Uitgebreide tests van de API-koppeling (extra punten volgens de intake). | Zou moeten |
-| T9 | Een lokale nep-versie van Audd.io (fake) met placeholder-antwoorden, zodat ik de app zonder API-sleutel kan testen. Aan en uit te zetten in .env. | Zou moeten |
+| T9 | Een stub van Audd.io: een lokale vervanger met vaste antwoorden, zodat ik de app zonder API-sleutel kan testen. Aan en uit te zetten in .env. | Zou moeten |
 
 ## 4. Taken en urenschatting
 
@@ -67,13 +67,13 @@ Dit zijn alle taken uit de backlog, met de week waarin ik ze doe en een schattin
 | Takenbord en backlog inrichten | 1 | 1 |
 | Overleglog opzetten | 1 | 1 |
 | Laravel-project opzetten | 1 | 1 |
-| Nep-versie van Audd.io bouwen met placeholder-antwoorden (herkend, geen match, fout, niet bereikbaar) | 1 | 3 |
-| Testscript naar Audd.io maken (getest met de nep-versie) | 1 | 2 |
+| Stub van Audd.io bouwen met vaste antwoorden (herkend, geen match, fout, niet bereikbaar) | 1 | 3 |
+| Testscript naar Audd.io maken (getest met de stub) | 1 | 2 |
 | Wireframes van alle schermen | 2 | 4 |
 | Use case diagram | 2 | 2 |
 | Activiteitendiagram van upload tot luistermoment (ook zonder match) | 2 | 2 |
 | ERD en klassendiagram | 2 | 4 |
-| Koppeling met Audd.io beschrijven: verzoek, JSON-response, foutafhandeling en nep-versie | 2 | 2 |
+| Koppeling met Audd.io beschrijven: verzoek, JSON-response, foutafhandeling en stub | 2 | 2 |
 | Twee manieren om een nummer aan een plaat te koppelen uitwerken en kiezen | 2 | 3 |
 | Hoofdstuk privacy en beveiliging | 2 | 3 |
 | Testplan | 2 | 4 |
@@ -86,7 +86,7 @@ Dit zijn alle taken uit de backlog, met de week waarin ik ze doe en een schattin
 | Upload-scherm met controle op bestandstype en grootte | 4 | 3 |
 | Upload-scherm koppelen aan Audd.io | 4 | 2 |
 | Response van Audd.io verwerken en tonen | 4 | 3 |
-| Tests met een nagebootste Audd.io-response | 4 | 4 |
+| Tests met een mock van Audd.io | 4 | 4 |
 | Tussentijdse demo voorbereiden en geven | 4 | 2 |
 | Herkend nummer koppelen aan een plaat uit de collectie | 5 | 5 |
 | Luistermoment automatisch opslaan | 5 | 2 |
@@ -115,7 +115,7 @@ Per week staat wat ik doe en wanneer ik op schema lig. In de uren per week zit o
 
 | Week | Wat ik doe | Klaar als | Uren |
 |---|---|---|---|
-| 1 | Intake, projectplan, takenbord, Laravel-project, nep-versie van Audd.io en testscript | Projectplan is akkoord en ik heb een eerste (nep-)response van Audd.io gezien | 18 |
+| 1 | Intake, projectplan, takenbord, Laravel-project, stub van Audd.io en testscript | Projectplan is akkoord en ik heb een eerste response van de Audd.io-stub gezien | 18 |
 | 2 | Functioneel en technisch ontwerp, testplan en Git-repository | Ontwerp is akkoord en de repository bevat een werkend leeg project | 26 |
 | 3 | Database, accounts en platenbeheer, met validatie en tests | Een gebruiker kan inloggen en eigen platen beheren, en er zijn tests | 18 |
 | 4 | Upload-scherm, koppeling met Audd.io, tests met mock, tussentijdse demo | Een fragment wordt herkend en de response is zichtbaar verwerkt | 15 |
@@ -131,7 +131,7 @@ Per week staat wat ik doe en wanneer ik op schema lig. In de uren per week zit o
 | Een fragment wordt niet herkend (ruis, te kort, onbekende persing). | Groot / middel | Duidelijke melding met een tip, zoals langer of dichter bij de speaker opnemen. De gebruiker kan het opnieuw proberen. |
 | Hetzelfde nummer staat op meerdere platen. | Middel / middel | Twee koppelmanieren uitwerken in het technisch ontwerp. Bij twijfel laat de app de gebruiker kiezen. |
 | De herkende plaat staat nog niet in de collectie. | Groot / middel | Melding geven en aanbieden om de plaat toe te voegen met de gegevens van Audd.io. |
-| De gratis verzoeken van de API-sleutel zijn op. | Klein / middel | Ik gebruik de echte API pas aan het einde en test daarvoor met de nep-versie. Ik bouw een lokale nep-versie van Audd.io met placeholder-antwoorden, zodat ik de app en de foutmeldingen zonder API-sleutel kan testen. Echte verzoeken gebruik ik zuinig. |
+| De gratis verzoeken van de API-sleutel zijn op. | Klein / middel | Ik gebruik de echte API pas aan het einde en test daarvoor met een stub. De stub geeft vaste antwoorden terug, zodat ik de app en de foutmeldingen zonder API-sleutel kan testen. Echte verzoeken gebruik ik zuinig. |
 | Audd.io is niet bereikbaar of reageert traag. | Klein / middel | Een time-out instellen en een duidelijke foutmelding tonen. |
 | Een gebruiker uploadt een verkeerd of te groot bestand. | Middel / klein | Bestandstype en grootte controleren voordat er iets naar Audd.io gaat. |
 | Gebruikers zien gegevens van anderen. | Klein / groot | Toegangsregels (policies) in Laravel, met tests die dit controleren. |

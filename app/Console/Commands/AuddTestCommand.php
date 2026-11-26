@@ -27,8 +27,8 @@ class AuddTestCommand extends Command
             return self::FAILURE;
         }
 
-        if (config('services.audd.fake')) {
-            $this->warn('Nep-modus staat aan (AUDD_FAKE=true), scenario: '.config('services.audd.fake_scenario'));
+        if (config('services.audd.stub')) {
+            $this->warn('Stub-modus staat aan (AUDD_STUB=true), scenario: '.config('services.audd.stub_scenario'));
         }
 
         try {

@@ -129,7 +129,7 @@ classDiagram
         -string token
         -string url
         -int timeout
-        -bool fake
+        -bool stub
         +recognize(path, filename) RecognitionResult
         +parse(data) RecognitionResult
     }
@@ -146,7 +146,7 @@ classDiagram
         +findCandidates(User, RecognitionResult) Collection
         -normalize(string) string
     }
-    class FakeAudd {
+    class AuddStub {
         +register(scenario) void
         +response(scenario)
         +fixture(name) array
@@ -169,7 +169,7 @@ classDiagram
     AuddClient ..> AuddException : gooit
     AuddException <|-- AuddUnavailableException
     RecordMatcher ..> Record
-    FakeAudd ..> AuddClient : bootst Audd.io na voor
+    AuddStub ..> AuddClient : vervangt Audd.io voor
 ```
 
 **Toelichting**
@@ -177,7 +177,7 @@ classDiagram
 - **Models** (`User`, `Record`, `Listen`) horen bij de tabellen uit het ERD.
 - **Controllers** verwerken de verzoeken van de schermen. Invoer controleer ik met **Form Requests** (`StoreRecordRequest`, `UpdateRecordRequest`, `UploadFragmentRequest`).
 - **`RecordPolicy`** bepaalt dat een gebruiker alleen zijn eigen platen mag zien, wijzigen en verwijderen.
-- **`AuddClient`**, **`RecognitionResult`**, de exceptions en **`FakeAudd`** zijn al gebouwd en getest (zie hoofdstuk 5).
+- **`AuddClient`**, **`RecognitionResult`**, de exceptions en **`AuddStub`** zijn al gebouwd en getest (zie hoofdstuk 5).
 - **`RecordMatcher`** zoekt bij een herkend nummer de passende platen in de collectie (zie hoofdstuk 6).
 
 ## 5. Koppeling met Audd.io
@@ -245,28 +245,33 @@ De klasse `AuddClient` zet het antwoord om in een `RecognitionResult` of gooit e
 
 Uit `release_date` haal ik het jaar (`1982-11-30` wordt `1982`), zodat ik het kan gebruiken bij het toevoegen van een plaat.
 
-### 5.4 De nep-versie (placeholders)
+### 5.4 Stub en mock
 
-Mijn docent gaf aan dat ik Audd.io lokaal kan nabootsen met placeholders. Daarvoor heb ik een nep-versie gebouwd (`FakeAudd`). Die vangt verzoeken naar Audd.io af en geeft een vast antwoord terug uit `resources/fakes/audd/`. De code van de app is precies hetzelfde; alleen de instelling in `.env` verschilt:
+Mijn docent gaf aan dat ik Audd.io lokaal kan nabootsen. Daarvoor gebruik ik twee bekende soorten testvervangers (*test doubles*):
+
+- **Stub**: een vervanger die op een verzoek een **vast, vooraf bepaald antwoord** teruggeeft. Hij controleert niets; hij zorgt alleen dat de code iets terugkrijgt.
+- **Mock**: een vervanger die ook vaste antwoorden kan geven, maar daarnaast **controleert of hij op de juiste manier is aangeroepen**, bijvoorbeeld of het bestand en de API-sleutel zijn meegestuurd. Klopt dat niet, dan faalt de test.
+
+In de app gebruik ik een **stub** (`AuddStub`). Die vangt verzoeken naar Audd.io af en geeft een vast antwoord terug uit `resources/audd-stub/`. De code van de app is precies hetzelfde; alleen de instelling in `.env` verschilt:
 
 | Instelling | Werking |
 |---|---|
-| `AUDD_FAKE=true` | Geen echt verzoek; het antwoord komt uit de placeholder-bestanden |
-| `AUDD_FAKE_SCENARIO=match` | Nummer herkend (`match.json`) |
-| `AUDD_FAKE_SCENARIO=no_match` | Geen match (`no_match.json`) |
-| `AUDD_FAKE_SCENARIO=error` | Foutmelding van Audd.io (`error.json`) |
-| `AUDD_FAKE_SCENARIO=unavailable` | Audd.io niet bereikbaar (geen verbinding) |
-| `AUDD_FAKE=false` | Het echte Audd.io met de API-sleutel uit `AUDD_API_TOKEN` |
+| `AUDD_STUB=true` | Geen echt verzoek; het antwoord komt uit de bestanden met vaste antwoorden |
+| `AUDD_STUB_SCENARIO=match` | Nummer herkend (`match.json`) |
+| `AUDD_STUB_SCENARIO=no_match` | Geen match (`no_match.json`) |
+| `AUDD_STUB_SCENARIO=error` | Foutmelding van Audd.io (`error.json`) |
+| `AUDD_STUB_SCENARIO=unavailable` | Audd.io niet bereikbaar (geen verbinding) |
+| `AUDD_STUB=false` | Het echte Audd.io met de API-sleutel uit `AUDD_API_TOKEN` |
 
-Zo kan ik tijdens het bouwen controleren of ik het juiste antwoord terugkrijg en of er een foutmelding komt als dat niet zo is, zonder API-sleutel en zonder gratis verzoeken te verbruiken. Aan het einde maak ik een gratis API-sleutel aan, zet ik `AUDD_FAKE=false` en test ik de echte koppeling.
+Zo kan ik tijdens het bouwen controleren of ik het juiste antwoord terugkrijg en of er een foutmelding komt als dat niet zo is, zonder API-sleutel en zonder gratis verzoeken te verbruiken. Aan het einde maak ik een gratis API-sleutel aan, zet ik `AUDD_STUB=false` en test ik de echte koppeling.
 
-Met het testscript stuur ik één fragment naar Audd.io (of de nep-versie) en zie ik het resultaat:
+Met het testscript stuur ik één fragment naar Audd.io (of de stub) en zie ik het resultaat:
 
 ```
 php artisan audd:test pad/naar/fragment.mp3
 ```
 
-In de geautomatiseerde tests gebruik ik dezelfde placeholder-bestanden met `Http::fake()`. De tests doen dus nooit echte verzoeken.
+In de geautomatiseerde tests gebruik ik dezelfde vaste antwoorden met `Http::fake()` (stub). Met `Http::assertSent()` controleer ik daarnaast welk verzoek er naar Audd.io is gestuurd: dat maakt het een **mock**. Met `Http::preventStrayRequests()` faalt een test als er toch een echt verzoek zou gaan. De tests doen dus nooit echte verzoeken.
 
 ## 6. Van herkend nummer naar plaat
 
