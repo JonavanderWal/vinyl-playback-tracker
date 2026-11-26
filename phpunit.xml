@@ -32,8 +32,8 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
-        <!-- Tests doen nooit echte verzoeken naar Audd.io; elke test zet zelf een nep-antwoord klaar. -->
-        <env name="AUDD_FAKE" value="false"/>
+        <!-- Tests doen nooit echte verzoeken naar Audd.io; elke test zet zelf een stub of mock klaar. -->
+        <env name="AUDD_STUB" value="false"/>
         <env name="AUDD_API_TOKEN" value="test-token"/>
         <env name="AUDD_API_URL" value="https://api.audd.io/"/>
     </php>

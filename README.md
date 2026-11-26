@@ -19,20 +19,20 @@ Ik bouw deze app alleen, in 7 weken, als proefexamen, en lever hem op aan mijn d
 
 ## Audd.io testen zonder API-sleutel
 
-In `.env` kan ik een nep-versie van Audd.io aanzetten. De app stuurt dan geen echt verzoek, maar krijgt een vast placeholder-antwoord terug uit `resources/fakes/audd`.
+In `.env` kan ik een stub van Audd.io aanzetten. De app stuurt dan geen echt verzoek, maar krijgt een vast vast antwoord terug uit `resources/audd-stub`.
 
 ```
-AUDD_FAKE=true
-AUDD_FAKE_SCENARIO=match   # match, no_match, error of unavailable
+AUDD_STUB=true
+AUDD_STUB_SCENARIO=match   # match, no_match, error of unavailable
 ```
 
-Met mijn testscript stuur ik één fragment naar Audd.io (of naar de nep-versie) en zie ik wat er terugkomt:
+Met mijn testscript stuur ik één fragment naar Audd.io (of naar de stub) en zie ik wat er terugkomt:
 
 ```
 php artisan audd:test pad/naar/fragment.mp3
 ```
 
-Zodra ik een API-sleutel heb, zet ik die in `AUDD_API_TOKEN` en `AUDD_FAKE` op `false`.
+Zodra ik een API-sleutel heb, zet ik die in `AUDD_API_TOKEN` en `AUDD_STUB` op `false`.
 
 ## Tests draaien
 

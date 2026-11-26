@@ -3,13 +3,13 @@
 namespace Tests\Feature\Audd;
 
 use App\Services\Audd\AuddClient;
-use App\Services\Audd\FakeAudd;
+use App\Services\Audd\AuddStub;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /**
- * Test het testscript (php artisan audd:test) in de nep-modus, voor alle vier de scenario's.
+ * Test het testscript (php artisan audd:test) in de stub-modus, voor alle vier de scenario's.
  */
 class AuddTestCommandTest extends TestCase
 {
@@ -27,19 +27,19 @@ class AuddTestCommandTest extends TestCase
         $this->file = $this->upload->getRealPath();
     }
 
-    private function useFakeMode(string $scenario): void
+    private function useStubMode(string $scenario): void
     {
-        config(['services.audd.fake' => true, 'services.audd.fake_scenario' => $scenario, 'services.audd.token' => null]);
+        config(['services.audd.stub' => true, 'services.audd.stub_scenario' => $scenario, 'services.audd.token' => null]);
         $this->app->forgetInstance(AuddClient::class);
-        FakeAudd::register($scenario);
+        AuddStub::register($scenario);
     }
 
     public function test_toont_het_herkende_nummer(): void
     {
-        $this->useFakeMode('match');
+        $this->useStubMode('match');
 
         $this->artisan('audd:test', ['file' => $this->file])
-            ->expectsOutputToContain('Nep-modus staat aan')
+            ->expectsOutputToContain('Stub-modus staat aan')
             ->expectsOutputToContain('Nummer herkend')
             ->expectsOutputToContain('Billie Jean')
             ->assertSuccessful();
@@ -47,7 +47,7 @@ class AuddTestCommandTest extends TestCase
 
     public function test_meldt_als_er_geen_nummer_is_herkend(): void
     {
-        $this->useFakeMode('no_match');
+        $this->useStubMode('no_match');
 
         $this->artisan('audd:test', ['file' => $this->file])
             ->expectsOutputToContain('Geen nummer herkend')
@@ -56,7 +56,7 @@ class AuddTestCommandTest extends TestCase
 
     public function test_toont_de_foutmelding_van_audd(): void
     {
-        $this->useFakeMode('error');
+        $this->useStubMode('error');
 
         $this->artisan('audd:test', ['file' => $this->file])
             ->expectsOutputToContain('code 900')
@@ -65,7 +65,7 @@ class AuddTestCommandTest extends TestCase
 
     public function test_meldt_als_audd_niet_bereikbaar_is(): void
     {
-        $this->useFakeMode('unavailable');
+        $this->useStubMode('unavailable');
 
         $this->artisan('audd:test', ['file' => $this->file])
             ->expectsOutputToContain('niet bereikbaar')

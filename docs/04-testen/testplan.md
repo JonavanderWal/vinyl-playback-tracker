@@ -12,7 +12,7 @@ In dit testplan staat hoe ik de Vinyl Playback Tracker test. Voor elke eis uit m
 |---|---|---|---|
 | Unit tests | Losse stukjes logica, zoals het jaar uit een datum halen of titels normaliseren | PHPUnit, map `tests/Unit` | Tijdens het bouwen |
 | Feature tests | Hele verzoeken door de app: inloggen, platen beheren, fragment uploaden, toegang tot gegevens | PHPUnit, map `tests/Feature`, met een testdatabase in het geheugen | Tijdens het bouwen, elke keer voor een commit |
-| API-tests met mock | De koppeling met Audd.io voor alle soorten antwoorden | `Http::fake()` met de placeholder-antwoorden uit `resources/fakes/audd` | Tijdens het bouwen |
+| API-tests met stub en mock | De koppeling met Audd.io voor alle soorten antwoorden | `Http::fake()` geeft de vaste antwoorden uit `resources/audd-stub` terug (stub); `Http::assertSent()` controleert het verstuurde verzoek (mock) | Tijdens het bouwen |
 | Handmatige tests | De schermen, meldingen en het hele proces zoals een gebruiker het doet | Volgens de scenario's in hoofdstuk 5, in de browser | Week 6, en na elk groot onderdeel |
 | Echte API-test | Eén keer de echte koppeling met Audd.io controleren | Testscript `php artisan audd:test` met mijn gratis API-sleutel | Week 7 |
 
@@ -26,7 +26,7 @@ De geautomatiseerde tests doen **nooit** echte verzoeken naar Audd.io. `Http::pr
 | PHP en Laravel | PHP 8.5 via Laravel Herd, Laravel 13 |
 | Database | SQLite; bij geautomatiseerde tests een database in het geheugen (`:memory:`) die per test opnieuw wordt opgebouwd |
 | Browser | Microsoft Edge en Google Chrome (laatste versie) |
-| Audd.io | Nep-versie (`AUDD_FAKE=true`) tijdens het bouwen; de echte API met een gratis sleutel in week 7 |
+| Audd.io | Stub (`AUDD_STUB=true`) tijdens het bouwen; de echte API met een gratis sleutel in week 7 |
 | Tests draaien | `php artisan test` |
 
 ## 4. Testdata
@@ -36,7 +36,7 @@ De geautomatiseerde tests doen **nooit** echte verzoeken naar Audd.io. `Http::pr
 | Gebruiker A | jona@test.nl / wachtwoord `password`, met 4 platen: Thriller (Michael Jackson), Abbey Road (The Beatles), Rumours (Fleetwood Mac), Kind of Blue (Miles Davis) |
 | Gebruiker B | test@test.nl / wachtwoord `password`, met 1 plaat: Thriller (Michael Jackson). Om te controleren dat A en B elkaars gegevens niet zien |
 | Dubbele plaat | Bij gebruiker A een tweede plaat van Michael Jackson (Bad), om "meerdere platen passen" te testen |
-| Placeholder-antwoorden | `match.json` (Billie Jean – Michael Jackson – Thriller), `no_match.json`, `error.json` en het scenario `unavailable` |
+| Vaste antwoorden voor de stub | `match.json` (Billie Jean – Michael Jackson – Thriller), `no_match.json`, `error.json` en het scenario `unavailable` |
 | Geluidsbestanden | Een geldig mp3-fragment (± 15 sec), een wav- en een m4a-bestand, een te groot bestand (> 10 MB), een tekstbestand hernoemd naar `.mp3`, en een pdf |
 | Luistermomenten | Een seeder met ± 30 luistermomenten verdeeld over de platen van gebruiker A, voor de statistieken |
 
@@ -96,15 +96,15 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F5.1 | Nummer herkend | Nep-antwoord `match` | Artiest Michael Jackson, titel Billie Jean, album Thriller, jaar 1982 | A ✔ |
-| T-F5.2 | Juiste verzoek | Nep-antwoord `match`, bekijk het verstuurde verzoek | POST naar api.audd.io met het bestand en de API-sleutel | A ✔ |
-| T-F5.3 | Testscript | `php artisan audd:test fragment.mp3` met elk nep-scenario | Juiste uitvoer per scenario | A ✔ + H ✔ |
+| T-F5.1 | Nummer herkend | Stub-antwoord `match` | Artiest Michael Jackson, titel Billie Jean, album Thriller, jaar 1982 | A ✔ |
+| T-F5.2 | Juiste verzoek | Stub-antwoord `match`, bekijk het verstuurde verzoek | POST naar api.audd.io met het bestand en de API-sleutel | A ✔ |
+| T-F5.3 | Testscript | `php artisan audd:test fragment.mp3` met elk stub-scenario | Juiste uitvoer per scenario | A ✔ + H ✔ |
 
 ### F6 – Juiste plaat bepalen en luistermoment opslaan
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F6.1 | Precies één plaat past | Gebruiker B heeft alleen Thriller, nep-antwoord `match` | Luistermoment automatisch opgeslagen bij Thriller, melding "Herkend en opgeslagen" | A + H |
+| T-F6.1 | Precies één plaat past | Gebruiker B heeft alleen Thriller, stub-antwoord `match` | Luistermoment automatisch opgeslagen bij Thriller, melding "Herkend en opgeslagen" | A + H |
 | T-F6.2 | Albumnaam wijkt af | Plaat heet "Thriller", Audd.io zegt "Thriller (Remastered)" | Toch gekoppeld aan Thriller | A |
 | T-F6.3 | Artiest met "The" | Plaat van "Beatles", Audd.io zegt "The Beatles" | Toch gekoppeld | A |
 | T-F6.4 | Meerdere platen passen | Audd.io geeft geen album, A heeft Thriller en Bad | Gebruiker krijgt een keuzelijst; na kiezen is het luistermoment opgeslagen | A + H |
@@ -115,14 +115,14 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F7.1 | Geen match | Nep-antwoord `no_match` | Melding "Geen nummer herkend…", geen luistermoment | A ✔ (client) + A + H |
+| T-F7.1 | Geen match | Stub-antwoord `no_match` | Melding "Geen nummer herkend…", geen luistermoment | A ✔ (client) + A + H |
 | T-F7.2 | Te groot bestand | Upload een bestand van 12 MB | Melding over maximaal 10 MB, niets naar Audd.io verstuurd | A + H |
 | T-F7.3 | Verkeerd bestandstype | Upload een pdf | Melding "Kies een mp3, wav of m4a", niets verstuurd | A + H |
 | T-F7.4 | Nep-mp3 | Upload een tekstbestand hernoemd naar `.mp3` | Geweigerd, want de inhoud is geen audio | A |
-| T-F7.5 | Audd.io niet bereikbaar | Nep-scenario `unavailable` | Melding "De herkenning is nu niet beschikbaar…" | A ✔ (client) + A + H |
-| T-F7.6 | Foutmelding van Audd.io | Nep-antwoord `error` | Zelfde melding voor de gebruiker, foutcode in het log | A ✔ (client) + A |
+| T-F7.5 | Audd.io niet bereikbaar | Stub-scenario `unavailable` | Melding "De herkenning is nu niet beschikbaar…" | A ✔ (client) + A + H |
+| T-F7.6 | Foutmelding van Audd.io | Stub-antwoord `error` | Zelfde melding voor de gebruiker, foutcode in het log | A ✔ (client) + A |
 | T-F7.7 | Serverfout of onleesbaar antwoord | HTTP 500 of HTML in plaats van JSON | Melding "niet beschikbaar", app crasht niet | A ✔ |
-| T-F7.8 | Antwoord zonder artiest of titel | Nep-antwoord met alleen een album | Afgewezen met een foutmelding | A ✔ |
+| T-F7.8 | Antwoord zonder artiest of titel | Stub-antwoord met alleen een album | Afgewezen met een foutmelding | A ✔ |
 
 ### F8 – Statistieken
 
@@ -136,7 +136,7 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F9.1 | Aanbieden | Nep-antwoord `match`, gebruiker heeft geen Thriller | Melding "staat nog niet in je collectie" met knop Plaat toevoegen | A + H |
+| T-F9.1 | Aanbieden | Stub-antwoord `match`, gebruiker heeft geen Thriller | Melding "staat nog niet in je collectie" met knop Plaat toevoegen | A + H |
 | T-F9.2 | Formulier ingevuld | Klik op Plaat toevoegen | Titel Thriller, artiest Michael Jackson en jaar 1982 zijn ingevuld | A + H |
 | T-F9.3 | Opslaan koppelt | Sla de plaat op | Plaat staat in de collectie en het luistermoment is gekoppeld | A |
 | T-F9.4 | Overslaan | Klik op Overslaan | Geen plaat en geen luistermoment opgeslagen | A |
@@ -158,13 +158,13 @@ Deze test ik alleen als ik ze bouw. Dan voeg ik hier scenario's toe.
 | T-T1 | Laravel-conventies | `vendor/bin/pint --test` | Geen afwijkingen | A |
 | T-T2 | Alle invoer gevalideerd | Zie T-F1.2–1.3, T-F3.3–3.6, T-F4.3, T-F7.2–7.4 | Ongeldige invoer wordt altijd geweigerd | A |
 | T-T3 | API-sleutel niet in Git | Controleer `git ls-files` en de geschiedenis op `.env` en de sleutel | `.env` en de sleutel staan niet in de repository | H |
-| T-T3b | Geen sleutel ingesteld | Client zonder sleutel en zonder nep-modus | Foutmelding, er wordt niets verstuurd | A ✔ |
+| T-T3b | Geen sleutel ingesteld | Client zonder sleutel en zonder stub-modus | Foutmelding, er wordt niets verstuurd | A ✔ |
 | T-T4 | Toegestane bestanden | Zie T-F7.2–7.4 | Alleen mp3, wav, m4a tot 10 MB | A |
 | T-T5 | Fragment wordt verwijderd | Upload een fragment, controleer de opslag | Na het verzoek staat het bestand niet meer op de server, ook niet bij een fout | A |
 | T-T6 | Git-werkwijze | Bekijk de repository | Branch per taak, duidelijke commitberichten | H |
 | T-T7 | Tests zonder echte API | Draai `php artisan test` zonder internet | Alle tests slagen | A |
 | T-T8 | Uitgebreide API-tests | Alle scenario's uit F5 en F7 | Elk soort antwoord is getest | A ✔ |
-| T-T9 | Nep-versie aan en uit | `AUDD_FAKE=true` met elk scenario, daarna `AUDD_FAKE=false` met de echte sleutel | Placeholder-antwoorden zonder sleutel; met de sleutel het echte antwoord | H (✔ nep) + H (week 7, echt) |
+| T-T9 | Stub aan en uit | `AUDD_STUB=true` met elk scenario, daarna `AUDD_STUB=false` met de echte sleutel | Vaste antwoorden van de stub zonder sleutel; met de sleutel het echte antwoord | H (✔ nep) + H (week 7, echt) |
 
 ✔ = deze test bestaat al en slaagt (`tests/Feature/Audd` en `tests/Unit/RecognitionResultTest.php`).
 

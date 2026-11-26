@@ -34,11 +34,11 @@ return [
         'url' => env('AUDD_API_URL', 'https://api.audd.io/'),
         'timeout' => (int) env('AUDD_TIMEOUT', 15),
 
-        // Nep-modus: de app stuurt geen echt verzoek naar Audd.io, maar krijgt
-        // een vast placeholder-antwoord terug uit resources/fakes/audd.
+        // Stub-modus: de app stuurt geen echt verzoek naar Audd.io, maar krijgt
+        // een vast antwoord terug uit resources/audd-stub.
         // Mogelijke scenario's: match, no_match, error, unavailable.
-        'fake' => (bool) env('AUDD_FAKE', false),
-        'fake_scenario' => env('AUDD_FAKE_SCENARIO', 'match'),
+        'stub' => (bool) env('AUDD_STUB', false),
+        'stub_scenario' => env('AUDD_STUB_SCENARIO', 'match'),
     ],
 
     'slack' => [

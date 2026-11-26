@@ -4,15 +4,16 @@ namespace Tests\Feature\Audd;
 
 use App\Services\Audd\AuddClient;
 use App\Services\Audd\AuddException;
+use App\Services\Audd\AuddStub;
 use App\Services\Audd\AuddUnavailableException;
-use App\Services\Audd\FakeAudd;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /**
- * Test de koppeling met Audd.io met nep-antwoorden. Er gaat nooit een echt verzoek naar Audd.io.
+ * Test de koppeling met Audd.io. Http::fake() geeft vaste antwoorden terug (stub) en
+ * Http::assertSent() controleert welk verzoek er verstuurd is (mock). Er gaat nooit een echt verzoek naar Audd.io.
  */
 class AuddClientTest extends TestCase
 {
@@ -43,7 +44,7 @@ class AuddClientTest extends TestCase
 
     public function test_een_herkend_nummer_wordt_goed_verwerkt(): void
     {
-        FakeAudd::register('match', self::URL);
+        AuddStub::register('match', self::URL);
 
         $result = $this->client()->recognize($this->fragment(), 'fragment.mp3');
 
@@ -57,7 +58,7 @@ class AuddClientTest extends TestCase
 
     public function test_het_fragment_en_de_api_sleutel_worden_meegestuurd(): void
     {
-        FakeAudd::register('match', self::URL);
+        AuddStub::register('match', self::URL);
 
         $this->client()->recognize($this->fragment(), 'fragment.mp3');
 
@@ -74,7 +75,7 @@ class AuddClientTest extends TestCase
 
     public function test_geen_match_geeft_een_leeg_resultaat(): void
     {
-        FakeAudd::register('no_match', self::URL);
+        AuddStub::register('no_match', self::URL);
 
         $result = $this->client()->recognize($this->fragment());
 
@@ -85,7 +86,7 @@ class AuddClientTest extends TestCase
 
     public function test_een_foutmelding_van_audd_geeft_een_exception_met_de_foutcode(): void
     {
-        FakeAudd::register('error', self::URL);
+        AuddStub::register('error', self::URL);
 
         try {
             $this->client()->recognize($this->fragment());
@@ -99,7 +100,7 @@ class AuddClientTest extends TestCase
 
     public function test_audd_niet_bereikbaar_geeft_een_duidelijke_melding(): void
     {
-        FakeAudd::register('unavailable', self::URL);
+        AuddStub::register('unavailable', self::URL);
 
         $this->expectException(AuddUnavailableException::class);
         $this->expectExceptionMessage('niet bereikbaar');

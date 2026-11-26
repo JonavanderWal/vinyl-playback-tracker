@@ -20,7 +20,7 @@ class AuddClient
         private readonly ?string $token,
         private readonly string $url,
         private readonly int $timeout = 15,
-        private readonly bool $fake = false,
+        private readonly bool $stub = false,
     ) {}
 
     public static function fromConfig(): self
@@ -29,7 +29,7 @@ class AuddClient
             token: config('services.audd.token'),
             url: config('services.audd.url'),
             timeout: config('services.audd.timeout'),
-            fake: config('services.audd.fake'),
+            stub: config('services.audd.stub'),
         );
     }
 
@@ -39,8 +39,8 @@ class AuddClient
      */
     public function recognize(string $path, ?string $filename = null): RecognitionResult
     {
-        // In de nep-modus is geen sleutel nodig, want er gaat geen echt verzoek naar Audd.io.
-        if (blank($this->token) && ! $this->fake) {
+        // In de stub-modus is geen sleutel nodig, want er gaat geen echt verzoek naar Audd.io.
+        if (blank($this->token) && ! $this->stub) {
             throw new AuddException('Er is geen API-sleutel voor Audd.io ingesteld (AUDD_API_TOKEN in .env).');
         }
 
