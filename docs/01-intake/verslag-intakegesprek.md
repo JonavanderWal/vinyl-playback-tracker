@@ -1,7 +1,7 @@
 # Verslag intakegesprek: Vinyl Playback Tracker
 
 Datum: ________
-Aanwezig: ________ (student), Glenn (docent)
+Aanwezig: Jona van der Wal (student), Glenn (docent)
 Duur: ongeveer 10 minuten
 
 ## Samenvatting van het gesprek
