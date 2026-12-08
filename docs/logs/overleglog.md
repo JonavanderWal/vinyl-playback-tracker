@@ -33,12 +33,31 @@ Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg
   - Projectplan is akkoord.
   - Functioneel ontwerp, technisch ontwerp en testplan zijn akkoord; ik mag beginnen met bouwen.
   - Feedback: gebruik de juiste benamingen "stub" en "mock" in plaats van "nep-versie". Verwerkt in de documenten en de code.
-  - Ik ben een week ziek geweest. Dit is bekend bij mijn docent; ik pas mijn planning hierop aan.
 - **Actiepunten:**
   - [x] Benamingen stub en mock aanpassen.
-  - [ ] Docent toegang geven tot de GitHub-repository en het takenbord.
-  - [ ] Planning aanpassen na de ziekteweek.
 
 ---
 
-<!-- Kopieer het blok van week 2 voor elke volgende week. -->
+## Week 4 – Ziek
+
+- Ik ben deze week ziek geweest. Er is geen overleg geweest en ik heb geen taken gedaan. Dit is bekend bij mijn docent.
+
+---
+
+## Week 5 – Voortgangsoverleg
+
+- **Datum:** ________
+- **Aanwezig:** Jona van der Wal (student), Glenn (docent)
+- **Agenda:** stand van zaken na de ziekteweek, aangepaste planning, tussentijdse demo
+- **Laten zien:** aangepast projectplan, takenbord
+- **Op schema?** nee: door de ziekteweek liep ik een week achter.
+  - **Voorstel:** het project duurt 6 weken in plaats van 7. Het werk dat nog moest gebeuren, verdeel ik over week 5 (bouwen: accounts, platen, upload, koppeling en luistermoment) en week 6 (statistieken, peer review, testen, verbeteringen, presentatie en reflectie). Lukt niet alles, dan laat ik eerst de Kan- en Zou moeten-eisen vallen.
+- **Afspraken:**
+  - 
+- **Actiepunten:**
+  - [x] Planning aanpassen na de ziekteweek.
+  - [ ] Docent toegang geven tot de GitHub-repository en het takenbord.
+
+---
+
+<!-- Kopieer het blok van week 5 voor elke volgende week. -->

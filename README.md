@@ -2,7 +2,7 @@
 
 Vinyl Playback Tracker is een webapp voor muziekliefhebbers die vinylplaten verzamelen en draaien. Je uploadt een kort geluidsfragment van de plaat die speelt. De app herkent het nummer via de API van [Audd.io](https://audd.io), zoekt de juiste plaat in je collectie en slaat een luistermoment op. Zo zie je welke platen je het vaakst draait.
 
-Ik bouw deze app alleen, in 7 weken, als proefexamen, en lever hem op aan mijn docent. Ik gebruik Laravel (PHP), Blade en Tailwind.
+Ik bouw deze app alleen, in 6 weken, als proefexamen, en lever hem op aan mijn docent. Ik gebruik Laravel (PHP), Blade en Tailwind.
 
 ## Mappen
 

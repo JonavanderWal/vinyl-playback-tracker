@@ -297,7 +297,7 @@ De app zoekt platen met dezelfde artiest en een albumtitel die erop lijkt (na he
 | Sluit aan op de opdracht ("automatisch een luistermoment aanmaken") | Ja | Nee, nooit automatisch | Ja, in de meeste gevallen |
 | Haalbaarheid | ± 3 uur | ± 3 uur | ± 5 uur |
 
-**Mijn keuze: C.** Het luistermoment wordt in de meeste gevallen automatisch aangemaakt, zoals de opdracht vraagt, en bij twijfel slaat de app geen verkeerde plaat op. Het kost ongeveer 2 uur meer dan A of B, maar dat past in week 5 (5 uur gepland voor deze taak). Loopt de planning uit, dan kan ik terugvallen op A: dat is een deel van C, dus er gaat geen werk verloren.
+**Mijn keuze: C.** Het luistermoment wordt in de meeste gevallen automatisch aangemaakt, zoals de opdracht vraagt, en bij twijfel slaat de app geen verkeerde plaat op. Het kost ongeveer 2 uur meer dan A of B, maar dat past in week 5 (4 uur gepland voor deze taak). Loopt de planning uit, dan kan ik terugvallen op A: dat is een deel van C, dus er gaat geen werk verloren.
 
 ### 6.3 Normaliseren van titels
 
