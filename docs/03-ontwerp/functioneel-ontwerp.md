@@ -144,5 +144,12 @@ Het fragment wordt direct na het versturen naar Audd.io verwijderd, ook als de h
 ## 6. Wat niet in deze versie zit
 
 - Een beheerderspaneel (niet nodig, afspraak uit het intakegesprek).
-- Geluid direct opnemen met de microfoon in de browser (prioriteit Kan; als er tijd over is).
-- Een derde statistiek, zoals luistergedrag per maand (prioriteit Kan).
+
+## 7. Alleen als er tijd over is
+
+Na de herplanning (week 4 ziek) hebben deze onderdelen prioriteit **Kan**. Ik bouw ze alleen als er tijd over is:
+
+- Geluid direct opnemen met de microfoon in de browser (F12).
+- Een derde statistiek, zoals luistergedrag per maand (F11).
+- De plaat toevoegen vanuit het resultaatscherm, met titel en artiest al ingevuld (F9). Zonder dit onderdeel ziet de gebruiker de melding "Deze plaat staat nog niet in je collectie" en voegt hij de plaat zelf toe via Mijn collectie.
+- Een overzicht van de luistergeschiedenis (F10).

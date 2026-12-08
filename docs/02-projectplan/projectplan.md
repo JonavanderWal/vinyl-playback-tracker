@@ -1,6 +1,6 @@
 # Projectplan Vinyl Playback Tracker
 
-Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 1
+Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 2 (na herplanning)
 
 ## 1. Over de app
 
@@ -19,10 +19,10 @@ Ik bouw deze app alleen, in 6 weken, als proefexamen. Daarna lever ik hem op aan
 - Ik houd elke week een backlog met prioriteiten bij en een takenbord met To do, Doing en Done.
 - Vanaf week 2 staat de code in een Git-repository, met een branch per taak.
 - Mijn docent gaf aan dat ik de API van Audd.io lokaal kan nabootsen. Dat doe ik met een stub: een vervanger van Audd.io die vaste antwoorden teruggeeft, zodat ik zonder API-sleutel kan controleren of ik het juiste antwoord terugkrijg en of er een foutmelding komt als dat niet zo is.
-- Het project duurt 6 weken in plaats van de 8 uit de opdracht. In week 4 ben ik ziek geweest; dat is bekend bij mijn docent. Het werk dat nog moest gebeuren, heb ik verdeeld over week 5 en 6. Daarom vallen de peer review, het testrapport, het verbeterdocument, de eindpresentatie en het reflectieverslag allemaal in week 6.
+- Het project duurt 6 weken in plaats van de 8 uit de opdracht. In week 4 ben ik ziek geweest; dat is bekend bij mijn docent. Het werk dat nog moest gebeuren, heb ik verdeeld over week 5 en 6. Daarom vallen de peer review, het testrapport, het verbeterdocument, de eindpresentatie en het reflectieverslag allemaal in week 6. Wat ik daarvoor heb aangepast en wat ik alleen doe als er tijd over is, staat in de herplanning (herplanning.pdf).
 ## 3. Eisen en wensen
 
-Ik geef elke eis een prioriteit: Moet = verplicht, Zou moeten = belangrijk maar niet verplicht, Kan = als er tijd over is, Niet = hoort niet bij dit project.
+Ik geef elke eis een prioriteit: Moet = verplicht, Zou moeten = belangrijk maar niet verplicht, Kan = alleen als er tijd over is, Niet = hoort niet bij dit project.
 
 ### Functionele eisen (wat de app doet)
 
@@ -36,10 +36,10 @@ Ik geef elke eis een prioriteit: Moet = verplicht, Zou moeten = belangrijk maar 
 | F6 | De juiste plaat uit de collectie bepalen en automatisch een luistermoment opslaan. | Moet |
 | F7 | Duidelijke foutmelding bij geen match, een ongeldig bestand of als Audd.io niet bereikbaar is. | Moet |
 | F8 | Minstens twee statistieken tonen (zelf te kiezen, bijvoorbeeld meest gedraaide platen en favoriete artiesten). | Moet |
-| F9 | Staat de plaat nog niet in de collectie? Dan aanbieden om hem toe te voegen met de gegevens van Audd.io. | Zou moeten |
-| F10 | Een overzicht van de luistergeschiedenis. | Zou moeten |
-| F11 | Een derde statistiek, bijvoorbeeld luistergedrag per maand. | Kan |
-| F12 | Geluid direct opnemen met de microfoon in de browser. | Kan |
+| F9 | Staat de plaat nog niet in de collectie? Dan aanbieden om hem toe te voegen met de gegevens van Audd.io. Alleen als er tijd over is. (Was Zou moeten; verlaagd bij de herplanning. De melding zelf hoort bij F6 en F7.) | Kan |
+| F10 | Een overzicht van de luistergeschiedenis. Alleen als er tijd over is. (Was Zou moeten; verlaagd bij de herplanning.) | Kan |
+| F11 | Een derde statistiek, bijvoorbeeld luistergedrag per maand. Alleen als er tijd over is. | Kan |
+| F12 | Geluid direct opnemen met de microfoon in de browser. Alleen als er tijd over is. | Kan |
 | F13 | Een beheerderspaneel (afgesproken in de intake: niet nodig). | Niet |
 
 ### Technische eisen (hoe ik het bouw)
@@ -131,7 +131,7 @@ Per week staat wat ik doe en wanneer ik op schema lig. In de uren per week zit o
 |---|---|---|
 | Een fragment wordt niet herkend (ruis, te kort, onbekende persing). | Groot / middel | Duidelijke melding met een tip, zoals langer of dichter bij de speaker opnemen. De gebruiker kan het opnieuw proberen. |
 | Hetzelfde nummer staat op meerdere platen. | Middel / middel | Twee koppelmanieren uitwerken in het technisch ontwerp. Bij twijfel laat de app de gebruiker kiezen. |
-| De herkende plaat staat nog niet in de collectie. | Groot / middel | Melding geven en aanbieden om de plaat toe te voegen met de gegevens van Audd.io. |
+| De herkende plaat staat nog niet in de collectie. | Groot / middel | Een duidelijke melding geven. Aanbieden om de plaat toe te voegen met de gegevens van Audd.io bouw ik alleen als er tijd over is (F9, Kan). |
 | De gratis verzoeken van de API-sleutel zijn op. | Klein / middel | Ik gebruik de echte API pas aan het einde en test daarvoor met een stub. De stub geeft vaste antwoorden terug, zodat ik de app en de foutmeldingen zonder API-sleutel kan testen. Echte verzoeken gebruik ik zuinig. |
 | Audd.io is niet bereikbaar of reageert traag. | Klein / middel | Een time-out instellen en een duidelijke foutmelding tonen. |
 | Een gebruiker uploadt een verkeerd of te groot bestand. | Middel / klein | Bestandstype en grootte controleren voordat er iets naar Audd.io gaat. |

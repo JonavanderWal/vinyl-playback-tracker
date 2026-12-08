@@ -132,7 +132,7 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 | T-F8.2 | Favoriete artiesten | Seeder met luistermomenten | Artiesten in de juiste volgorde, aantallen kloppen | A + H |
 | T-F8.3 | Nog geen luistermomenten | Nieuwe gebruiker | Melding "Nog geen luistermomenten…", geen fout | A + H |
 
-### F9 – Plaat toevoegen als hij nog niet in de collectie staat
+### F9 – Plaat toevoegen als hij nog niet in de collectie staat (Kan: alleen als ik het bouw)
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
@@ -141,13 +141,13 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 | T-F9.3 | Opslaan koppelt | Sla de plaat op | Plaat staat in de collectie en het luistermoment is gekoppeld | A |
 | T-F9.4 | Overslaan | Klik op Overslaan | Geen plaat en geen luistermoment opgeslagen | A |
 
-### F10 – Luistergeschiedenis
+### F10 – Luistergeschiedenis (Kan: alleen als ik het bouw)
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
 | T-F10.1 | Overzicht | Open de luistergeschiedenis | Luistermomenten van nieuw naar oud, met plaat en tijd | A + H |
 
-### F11 en F12 – Kan-eisen (derde statistiek, opnemen met microfoon)
+### F11 en F12 – Derde statistiek, opnemen met microfoon (Kan: alleen als ik het bouw)
 
 Deze test ik alleen als ik ze bouw. Dan voeg ik hier scenario's toe.
 

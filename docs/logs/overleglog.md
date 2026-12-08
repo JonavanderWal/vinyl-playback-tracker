@@ -51,7 +51,7 @@ Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg
 - **Agenda:** stand van zaken na de ziekteweek, aangepaste planning, tussentijdse demo
 - **Laten zien:** aangepast projectplan, takenbord
 - **Op schema?** nee: door de ziekteweek liep ik een week achter.
-  - **Voorstel:** het project duurt 6 weken in plaats van 7. Het werk dat nog moest gebeuren, verdeel ik over week 5 (bouwen: accounts, platen, upload, koppeling en luistermoment) en week 6 (statistieken, peer review, testen, verbeteringen, presentatie en reflectie). Lukt niet alles, dan laat ik eerst de Kan- en Zou moeten-eisen vallen.
+  - **Voorstel:** het project duurt 6 weken in plaats van 7. Het werk dat nog moest gebeuren, verdeel ik over week 5 (bouwen: accounts, platen, upload, koppeling en luistermoment) en week 6 (statistieken, peer review, testen, verbeteringen, presentatie en reflectie). F9 (plaat toevoegen vanuit het resultaat) en F10 (luistergeschiedenis) gaan van Zou moeten naar Kan: die doe ik alleen als er tijd over is. Alles staat in de herplanning (`docs/02-projectplan/herplanning.pdf`).
 - **Afspraken:**
   - 
 - **Actiepunten:**

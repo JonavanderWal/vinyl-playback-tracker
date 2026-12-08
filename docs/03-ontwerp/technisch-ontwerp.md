@@ -320,7 +320,7 @@ Ook hiervoor heb ik alternatieven bekeken:
 | Voordeel | Weinig werk (± 1 uur) | Snel voor de gebruiker, en hij houdt controle | Geen extra handeling |
 | Nadeel | Gebruiker moet alles zelf invullen en opnieuw uploaden | Meer werk (± 3 uur) | Platen in de collectie die de gebruiker misschien niet heeft (bijvoorbeeld een nummer van de radio) |
 
-**Mijn keuze: aanbieden om toe te voegen** (eis F9, prioriteit Zou moeten). De gegevens van Audd.io bewaar ik tijdelijk in de sessie, zodat het formulier al is ingevuld en het luistermoment na het opslaan direct gekoppeld wordt. Is er te weinig tijd, dan bouw ik eerst alleen de melding; die is ook nodig als de gebruiker "Overslaan" kiest.
+**Mijn keuze: aanbieden om toe te voegen** (eis F9). Na de herplanning (week 4 ziek) heeft F9 prioriteit Kan: ik bouw eerst de melding en het aanbieden alleen als er tijd over is. De gegevens van Audd.io bewaar ik tijdelijk in de sessie, zodat het formulier al is ingevuld en het luistermoment na het opslaan direct gekoppeld wordt. Is er te weinig tijd, dan bouw ik eerst alleen de melding; die is ook nodig als de gebruiker "Overslaan" kiest.
 
 ## 7. Privacy en beveiliging
 
