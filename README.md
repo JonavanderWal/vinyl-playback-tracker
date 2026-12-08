@@ -9,7 +9,7 @@ Ik bouw deze app alleen, in 6 weken, als proefexamen, en lever hem op aan mijn d
 | Map | Wat erin staat |
 |---|---|
 | `docs/01-intake` | Mijn voorbereiding en verslag van het intakegesprek |
-| `docs/02-projectplan` | Mijn projectplan en backlog |
+| `docs/02-projectplan` | Mijn projectplan, herplanning en backlog |
 | `docs/03-ontwerp` | Functioneel en technisch ontwerp |
 | `docs/04-testen` | Testplan en testrapport |
 | `docs/05-verbetervoorstellen` | Verbeterdocument |
