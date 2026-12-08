@@ -14,7 +14,7 @@ In dit testplan staat hoe ik de Vinyl Playback Tracker test. Voor elke eis uit m
 | Feature tests | Hele verzoeken door de app: inloggen, platen beheren, fragment uploaden, toegang tot gegevens | PHPUnit, map `tests/Feature`, met een testdatabase in het geheugen | Tijdens het bouwen, elke keer voor een commit |
 | API-tests met stub en mock | De koppeling met Audd.io voor alle soorten antwoorden | `Http::fake()` geeft de vaste antwoorden uit `resources/audd-stub` terug (stub); `Http::assertSent()` controleert het verstuurde verzoek (mock) | Tijdens het bouwen |
 | Handmatige tests | De schermen, meldingen en het hele proces zoals een gebruiker het doet | Volgens de scenario's in hoofdstuk 5, in de browser | Week 6, en na elk groot onderdeel |
-| Echte API-test | Eén keer de echte koppeling met Audd.io controleren | Testscript `php artisan audd:test` met mijn gratis API-sleutel | Week 7 |
+| Echte API-test | Eén keer de echte koppeling met Audd.io controleren | Testscript `php artisan audd:test` met mijn gratis API-sleutel | Week 6 |
 
 De geautomatiseerde tests doen **nooit** echte verzoeken naar Audd.io. `Http::preventStrayRequests()` laat een test falen als dat toch gebeurt.
 
@@ -26,7 +26,7 @@ De geautomatiseerde tests doen **nooit** echte verzoeken naar Audd.io. `Http::pr
 | PHP en Laravel | PHP 8.5 via Laravel Herd, Laravel 13 |
 | Database | SQLite; bij geautomatiseerde tests een database in het geheugen (`:memory:`) die per test opnieuw wordt opgebouwd |
 | Browser | Microsoft Edge en Google Chrome (laatste versie) |
-| Audd.io | Stub (`AUDD_STUB=true`) tijdens het bouwen; de echte API met een gratis sleutel in week 7 |
+| Audd.io | Stub (`AUDD_STUB=true`) tijdens het bouwen; de echte API met een gratis sleutel in week 6 |
 | Tests draaien | `php artisan test` |
 
 ## 4. Testdata
@@ -164,7 +164,7 @@ Deze test ik alleen als ik ze bouw. Dan voeg ik hier scenario's toe.
 | T-T6 | Git-werkwijze | Bekijk de repository | Branch per taak, duidelijke commitberichten | H |
 | T-T7 | Tests zonder echte API | Draai `php artisan test` zonder internet | Alle tests slagen | A |
 | T-T8 | Uitgebreide API-tests | Alle scenario's uit F5 en F7 | Elk soort antwoord is getest | A ✔ |
-| T-T9 | Stub aan en uit | `AUDD_STUB=true` met elk scenario, daarna `AUDD_STUB=false` met de echte sleutel | Vaste antwoorden van de stub zonder sleutel; met de sleutel het echte antwoord | H (✔ nep) + H (week 7, echt) |
+| T-T9 | Stub aan en uit | `AUDD_STUB=true` met elk scenario, daarna `AUDD_STUB=false` met de echte sleutel | Vaste antwoorden van de stub zonder sleutel; met de sleutel het echte antwoord | H (✔ stub) + H (week 6, echt) |
 
 ✔ = deze test bestaat al en slaagt (`tests/Feature/Audd` en `tests/Unit/RecognitionResultTest.php`).
 

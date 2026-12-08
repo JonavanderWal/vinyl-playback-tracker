@@ -6,7 +6,7 @@ Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 1
 
 Vinyl Playback Tracker is een webapp voor muziekliefhebbers en is gericht op mensen die vinylplaten verzamelen en ook echt draaien. Met de app houd je bij welke platen je draait. Je uploadt een kort geluidsfragment van de plaat die op dat moment speelt. De app herkent het nummer via Audd.io, zoekt de juiste plaat in je eigen collectie en slaat een luistermoment op. Zo zie je welke platen je het vaakst draait en hoe je luistert.
 
-Ik bouw deze app alleen, in 7 weken, als proefexamen. Daarna lever ik hem op aan mijn docent. In dit projectplan beschrijf ik wat de app moet kunnen, welke taken ik daarvoor doe, hoeveel tijd ik daarvoor nodig heb en welke risico’s ik zie.
+Ik bouw deze app alleen, in 6 weken, als proefexamen. Daarna lever ik hem op aan mijn docent. In dit projectplan beschrijf ik wat de app moet kunnen, welke taken ik daarvoor doe, hoeveel tijd ik daarvoor nodig heb en welke risico’s ik zie.
 
 ## 2. Uitgangspunten
 
@@ -19,7 +19,7 @@ Ik bouw deze app alleen, in 7 weken, als proefexamen. Daarna lever ik hem op aan
 - Ik houd elke week een backlog met prioriteiten bij en een takenbord met To do, Doing en Done.
 - Vanaf week 2 staat de code in een Git-repository, met een branch per taak.
 - Mijn docent gaf aan dat ik de API van Audd.io lokaal kan nabootsen. Dat doe ik met een stub: een vervanger van Audd.io die vaste antwoorden teruggeeft, zodat ik zonder API-sleutel kan controleren of ik het juiste antwoord terugkrijg en of er een foutmelding komt als dat niet zo is.
-- Het project duurt 7 weken in plaats van de 8 uit de opdracht. De eindpresentatie en het reflectieverslag vallen daarom in week 7, samen met de verbeteringen.
+- Het project duurt 6 weken in plaats van de 8 uit de opdracht. In week 4 ben ik ziek geweest; dat is bekend bij mijn docent. Het werk dat nog moest gebeuren, heb ik verdeeld over week 5 en 6. Daarom vallen de peer review, het testrapport, het verbeterdocument, de eindpresentatie en het reflectieverslag allemaal in week 6.
 ## 3. Eisen en wensen
 
 Ik geef elke eis een prioriteit: Moet = verplicht, Zou moeten = belangrijk maar niet verplicht, Kan = als er tijd over is, Niet = hoort niet bij dit project.
@@ -66,9 +66,6 @@ Dit zijn alle taken uit de backlog, met de week waarin ik ze doe en een schattin
 | Projectplan schrijven | 1 | 6 |
 | Takenbord en backlog inrichten | 1 | 1 |
 | Overleglog opzetten | 1 | 1 |
-| Laravel-project opzetten | 1 | 1 |
-| Stub van Audd.io bouwen met vaste antwoorden (herkend, geen match, fout, niet bereikbaar) | 1 | 3 |
-| Testscript naar Audd.io maken (getest met de stub) | 1 | 2 |
 | Wireframes van alle schermen | 2 | 4 |
 | Use case diagram | 2 | 2 |
 | Activiteitendiagram van upload tot luistermoment (ook zonder match) | 2 | 2 |
@@ -77,37 +74,42 @@ Dit zijn alle taken uit de backlog, met de week waarin ik ze doe en een schattin
 | Twee manieren om een nummer aan een plaat te koppelen uitwerken en kiezen | 2 | 3 |
 | Hoofdstuk privacy en beveiliging | 2 | 3 |
 | Testplan | 2 | 4 |
+| Laravel-project opzetten | 2 | 1 |
 | Git-repository opzetten op GitHub | 2 | 1 |
-| Database: migraties en models | 3 | 3 |
-| Registreren en inloggen (Laravel Breeze) | 3 | 2 |
-| Zorgen dat gebruikers alleen eigen gegevens zien | 3 | 2 |
-| Platen toevoegen, bekijken, aanpassen en verwijderen | 3 | 6 |
-| Tests voor accounts en platenbeheer | 3 | 4 |
-| Upload-scherm met controle op bestandstype en grootte | 4 | 3 |
-| Upload-scherm koppelen aan Audd.io | 4 | 2 |
-| Response van Audd.io verwerken en tonen | 4 | 3 |
-| Tests met een mock van Audd.io | 4 | 4 |
-| Tussentijdse demo voorbereiden en geven | 4 | 2 |
-| Herkend nummer koppelen aan een plaat uit de collectie | 5 | 5 |
+| Stub van Audd.io bouwen met vaste antwoorden (herkend, geen match, fout, niet bereikbaar) | 3 | 3 |
+| Response van Audd.io verwerken in de code (AuddClient en RecognitionResult) | 3 | 3 |
+| Tests met een mock van Audd.io voor alle soorten antwoorden | 3 | 4 |
+| Testscript naar Audd.io maken (getest met de stub) | 3 | 2 |
+| Feedback docent verwerken: benamingen stub en mock | 3 | 1 |
+| Projectdocumenten als PDF op GitHub zetten | 3 | 2 |
+| Database: migraties en models | 5 | 2 |
+| Registreren en inloggen (Laravel Breeze) | 5 | 2 |
+| Zorgen dat gebruikers alleen eigen gegevens zien | 5 | 2 |
+| Platen toevoegen, bekijken, aanpassen en verwijderen | 5 | 5 |
+| Tests voor accounts en platenbeheer | 5 | 3 |
+| Upload-scherm met controle op bestandstype en grootte | 5 | 2 |
+| Upload-scherm koppelen aan Audd.io | 5 | 2 |
+| Resultaat van de herkenning tonen | 5 | 2 |
+| Herkend nummer koppelen aan een plaat uit de collectie | 5 | 4 |
 | Luistermoment automatisch opslaan | 5 | 2 |
-| Foutmeldingen: geen match, ongeldig bestand, API niet bereikbaar | 5 | 3 |
+| Foutmeldingen: geen match, ongeldig bestand, API niet bereikbaar | 5 | 2 |
 | Fragment verwijderen na herkenning | 5 | 1 |
-| Tests voor koppeling en luistermoment | 5 | 3 |
-| Peer review geven en ontvangen | 5 | 3 |
-| Statistiek 1 | 6 | 3 |
-| Statistiek 2 | 6 | 3 |
-| Handmatig testen volgens het testplan | 6 | 4 |
+| Tests voor upload, koppeling en luistermoment | 5 | 3 |
+| Tussentijdse demo geven | 5 | 1 |
+| Statistiek 1: meest gedraaide platen | 6 | 2 |
+| Statistiek 2: favoriete artiesten | 6 | 2 |
+| Peer review geven en ontvangen | 6 | 3 |
+| Handmatig testen volgens het testplan | 6 | 3 |
 | Testrapport | 6 | 3 |
-| Verbeterdocument schrijven en bespreken | 6 | 4 |
-| Afgesproken verbeteringen doorvoeren | 7 | 6 |
-| Code opschonen | 7 | 3 |
-| Eindpresentatie voorbereiden | 7 | 3 |
-| Eindpresentatie geven | 7 | 1 |
-| Reflectieverslag schrijven | 7 | 5 |
-| Buffer voor uitloop | 7 | 2 |
-| Gratis API-sleutel aanmaken en de echte Audd.io-koppeling testen | 7 | 1 |
-| Voortgangsoverleg, agenda en overleglog (1 uur per week) | Elke week | 7 |
-| Totaal |  | 135 |
+| Verbeterdocument schrijven en bespreken | 6 | 3 |
+| Afgesproken verbeteringen doorvoeren | 6 | 3 |
+| Code opschonen | 6 | 2 |
+| Gratis API-sleutel aanmaken en de echte Audd.io-koppeling testen | 6 | 1 |
+| Eindpresentatie voorbereiden | 6 | 3 |
+| Eindpresentatie geven | 6 | 1 |
+| Reflectieverslag schrijven | 6 | 4 |
+| Voortgangsoverleg, agenda en overleglog (1 uur per week) | Elke week | 5 |
+| Totaal |  | 120 |
 
 ## 5. Planning per week
 
@@ -115,14 +117,13 @@ Per week staat wat ik doe en wanneer ik op schema lig. In de uren per week zit o
 
 | Week | Wat ik doe | Klaar als | Uren |
 |---|---|---|---|
-| 1 | Intake, projectplan, takenbord, Laravel-project, stub van Audd.io en testscript | Projectplan is akkoord en ik heb een eerste response van de Audd.io-stub gezien | 18 |
-| 2 | Functioneel en technisch ontwerp, testplan en Git-repository | Ontwerp is akkoord en de repository bevat een werkend leeg project | 26 |
-| 3 | Database, accounts en platenbeheer, met validatie en tests | Een gebruiker kan inloggen en eigen platen beheren, en er zijn tests | 18 |
-| 4 | Upload-scherm, koppeling met Audd.io, tests met mock, tussentijdse demo | Een fragment wordt herkend en de response is zichtbaar verwerkt | 15 |
-| 5 | Koppeling aan plaat, luistermoment, foutafhandeling, peer review | Het hele proces werkt en de peer review is gedaan | 18 |
-| 6 | Statistieken, handmatig testen, testrapport, verbeterdocument | Twee statistieken werken en de verbeteringen zijn afgesproken | 18 |
-| 7 | Verbeteringen doorvoeren, echte Audd.io testen, code opschonen, eindpresentatie en reflectieverslag | De app is af en staat in Git, de presentatie is gegeven en het reflectieverslag is ingeleverd | 22 |
-| Totaal |  |  | 135 |
+| 1 | Intake, projectplan, takenbord en overleglog | Het projectplan is akkoord | 12 |
+| 2 | Functioneel en technisch ontwerp, testplan, Laravel-project en Git-repository | Ontwerp en testplan zijn akkoord en de repository bevat een werkend leeg project | 27 |
+| 3 | Audd.io-koppeling met stub, mock-tests en testscript, feedback verwerken | Ik heb een eerste response van de Audd.io-stub gezien en de tests slagen | 16 |
+| 4 | Ziek | – | 0 |
+| 5 | Database, accounts, platenbeheer, upload-scherm, koppeling aan plaat, luistermoment, foutafhandeling, tussentijdse demo | Het hele proces werkt van upload tot luistermoment, met tests | 34 |
+| 6 | Statistieken, peer review, testen en testrapport, verbeteringen, echte Audd.io, eindpresentatie en reflectieverslag | Twee statistieken werken, de app staat in Git, de presentatie is gegeven en het reflectieverslag is ingeleverd | 31 |
+| Totaal |  |  | 120 |
 
 ## 6. Risico’s
 
@@ -136,7 +137,7 @@ Per week staat wat ik doe en wanneer ik op schema lig. In de uren per week zit o
 | Een gebruiker uploadt een verkeerd of te groot bestand. | Middel / klein | Bestandstype en grootte controleren voordat er iets naar Audd.io gaat. |
 | Gebruikers zien gegevens van anderen. | Klein / groot | Toegangsregels (policies) in Laravel, met tests die dit controleren. |
 | Privacy en auteursrecht van geluidsfragmenten. | Klein / groot | Fragmenten direct na de herkenning verwijderen en alleen nodige gegevens opslaan. |
-| Ik loop achter op de planning, bijvoorbeeld door iets nieuws te moeten leren. | Middel / groot | Eerst de Moet-taken doen, elke week het takenbord bijwerken en achterstand zelf melden in het overleg met een oplossing. In week 7 zit buffer. |
+| Ik loop achter op de planning, bijvoorbeeld door iets nieuws te moeten leren. | Middel / groot | Eerst de Moet-taken doen, elke week het takenbord bijwerken en achterstand zelf melden in het overleg met een oplossing. Lukt niet alles, dan laat ik eerst de Kan- en Zou moeten-eisen vallen. |
 
 ## 7. Werkwijze en overleg
 
@@ -144,4 +145,4 @@ Per week staat wat ik doe en wanneer ik op schema lig. In de uren per week zit o
 - Bij elk overleg laat ik mijn takenbord zien.
 - Loop ik achter op de planning, dan meld ik dat zelf in het overleg en stel ik een oplossing voor.
 - Problemen tussen de overleggen door meld ik met een bericht aan Glenn.
-- In week 5 doe ik een peer review met een medestudent: we bekijken elkaars code en geven schriftelijk feedback.
+- In week 6 doe ik een peer review met een medestudent: we bekijken elkaars code en geven schriftelijk feedback.
