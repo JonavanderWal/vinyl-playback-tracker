@@ -16,6 +16,8 @@ Ik bouw deze app alleen, in 6 weken, als proefexamen, en lever hem op aan mijn d
 | `docs/06-presentatie` | Tussentijdse demo en eindpresentatie |
 | `docs/07-reflectie` | Reflectieverslag en peer review |
 | `docs/logs` | Overleglog en projectlogboek (wat ik per week deed, problemen en oplossingen) |
+| `tools/` | Scripts voor de PDF's, de backlog en het takenbord |
+| `CLAUDE.md`, `AGENTS.md` | Projectcontext voor een AI-assistent (doel, stand van zaken, afspraken, werkwijze) |
 
 ## Audd.io testen zonder API-sleutel
 
