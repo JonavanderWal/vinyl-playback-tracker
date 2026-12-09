@@ -1,6 +1,6 @@
 # Overleglog
 
-Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg stuur ik vooraf een korte agenda.
+Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg stuur ik vooraf een korte agenda. Wat ik per week heb gedaan en waar ik tegenaan liep, staat in het projectlogboek (`docs/logs/projectlogboek.md`).
 
 ---
 
@@ -14,6 +14,7 @@ Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg
   - Geen beheerderspaneel nodig; gebruikers moeten alleen een account kunnen aanmaken.
   - Testen is een vast onderdeel van het project. Goede API-tests leveren extra punten op.
   - Elke week een backlog met prioriteiten bijhouden.
+  - Ik mag AI gebruiken, zolang ik alles zelf begrijp en kan uitleggen.
 - **Actiepunten:**
   - [x] API-sleutel: regel ik zelf (gratis versie). Tot het einde gebruik ik de stub.
   - [x] Technologie gekozen: Laravel 13, Blade, Tailwind en SQLite (staat in het projectplan).

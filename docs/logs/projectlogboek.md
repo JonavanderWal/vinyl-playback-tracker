@@ -1,0 +1,102 @@
+# Projectlogboek – Vinyl Playback Tracker
+
+Gemaakt door: Jona van der Wal · Docent: Glenn
+
+In dit logboek houd ik per week bij wat ik heb gedaan, hoe het ging, waar ik tegenaan liep en hoe ik dat heb opgelost. Ook de afspraken met mijn docent staan erin. De nummers tussen haakjes zijn de taaknummers uit de backlog (`docs/02-projectplan/backlog.csv`) en van het takenbord. De gesprekken zelf staan uitgebreider in de overleglog (`docs/logs/overleglog.md`).
+
+---
+
+## Week 1 – Intake en projectplan
+
+**Gedaan**
+- Intakegesprek voorbereid met vragen per onderwerp, het gesprek gevoerd en een verslag gemaakt (1).
+- Projectplan geschreven: eisen met prioriteit, taken met uren, planning per week en risico's (2).
+- Takenbord en backlog ingericht op GitHub Projects (3) en de overleglog opgezet (4).
+
+**Afspraken met mijn docent (intakegesprek)**
+- Welke statistieken ik maak, mag ik zelf kiezen; het moeten er minstens twee zijn.
+- Een beheerderspaneel is niet nodig; gebruikers moeten alleen een account kunnen aanmaken.
+- Testen is een vast onderdeel van het project. Goede tests van de API-koppeling leveren extra punten op.
+- Ik houd elke week een backlog met prioriteiten bij.
+- Ik mag AI gebruiken, zolang ik alles zelf begrijp en kan uitleggen.
+
+**Hoe ging het / waar liep ik tegenaan**
+- Bij de voorbereiding begreep ik eerst niet waarom het koppelen van een nummer aan een plaat lastig is ("een nummer is toch de plaat?"). Uitgezocht: hetzelfde nummer kan op meerdere platen staan (album, single, verzamelalbum), en Audd.io herkent alleen het nummer. Dit werd een belangrijke ontwerpkeuze in week 2.
+- De opdracht ging uit van 8 weken, maar wij hebben er minder. Ik heb de planning daarom eerst teruggebracht naar 7 weken.
+- Ik wilde het takenbord automatisch vullen, maar de GitHub CLI stond niet op mijn computer. Die heb ik geïnstalleerd en ik heb ingelogd met toegang tot Projects. Daarna stonden alle taken in één keer op het bord.
+- Na feedback heb ik de datum en het onderdeel "Akkoord" uit het projectplan gehaald.
+
+**Resultaat:** het projectplan is akkoord.
+
+---
+
+## Week 2 – Ontwerp en testplan
+
+**Gedaan**
+- Functioneel ontwerp: wireframes (5), use case diagram (6) en activiteitendiagram (7).
+- Technisch ontwerp: ERD en klassendiagram (8), de koppeling met Audd.io (9), twee manieren om een nummer aan een plaat te koppelen (10) en het hoofdstuk privacy en beveiliging (11).
+- Testplan met een testscenario per eis (12).
+- Laravel-project opgezet (13) en de Git-repository op GitHub, met een branch per taak (14).
+
+**Afspraken met mijn docent**
+- De API van Audd.io mag ik lokaal nabootsen, zodat ik kan controleren of ik het juiste antwoord terugkrijg en of er een foutmelding komt als dat niet zo is.
+- De API-sleutel regel ik zelf (gratis versie). Die gebruik ik pas aan het einde.
+
+**Keuzes die ik heb gemaakt**
+- Statistieken: meest gedraaide platen en favoriete artiesten.
+- Nummer koppelen aan plaat: automatisch als er precies één plaat past, anders kiest de gebruiker (alternatief C in het technisch ontwerp).
+- Bestanden: mp3, wav en m4a tot 10 MB; het fragment wordt na de herkenning niet bewaard (AVG en auteursrecht).
+- Database: SQLite.
+
+**Hoe ging het / waar liep ik tegenaan**
+- Laravel levert standaard twee instructiebestanden voor AI-assistenten mee (`AGENTS.md` en `CLAUDE.md`). Die horen niet bij mijn project; ik heb ze verwijderd.
+
+**Resultaat:** functioneel ontwerp, technisch ontwerp en testplan zijn akkoord.
+
+---
+
+## Week 3 – Koppeling met Audd.io
+
+**Gedaan**
+- Een stub van Audd.io gebouwd met vaste antwoorden voor vier situaties: herkend, geen match, fout en niet bereikbaar (15).
+- De response van Audd.io verwerkt in de code (`AuddClient` en `RecognitionResult`) (16).
+- Tests met een mock van Audd.io voor alle soorten antwoorden (17).
+- Testscript `php artisan audd:test` waarmee ik één fragment naar Audd.io (of de stub) stuur (18).
+- Feedback van mijn docent verwerkt (19) en de projectdocumenten als PDF op GitHub gezet (20).
+
+**Afspraken met mijn docent**
+- Gebruik de juiste benamingen: niet "nep-versie" maar **stub** (vervanger met vaste antwoorden) en **mock** (vervanger die ook controleert hoe hij is aangeroepen). Ik heb dit aangepast in alle documenten én in de code (`AuddStub`, `AUDD_STUB`).
+
+**Hoe ging het / waar liep ik tegenaan**
+- De eerste tests faalden met "Failed to open stream": het tijdelijke testbestand werd door PHP al opgeruimd voordat de test het las. Opgelost door het bestand te bewaren zolang de test loopt.
+- Het takenbord liet eerst een tabel zien in plaats van kolommen. In GitHub Projects moet je de weergave zelf op "Board" zetten.
+
+---
+
+## Week 4 – Ziek
+
+Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was geen overleg. Mijn docent weet hiervan.
+
+---
+
+## Week 5 – Herplanning en bouwen
+
+**Gedaan**
+- Herplanning gemaakt (`herplanning.pdf`): het project eindigt in week 6. F9 (plaat toevoegen vanuit het resultaat) en F10 (luistergeschiedenis) gaan van Zou moeten naar Kan: alleen als er tijd over is.
+- Database: tabellen en models voor platen en luistermomenten, met testdata (21).
+- Registreren en inloggen met Laravel Breeze (22).
+- Toegangsregels: gebruikers zien alleen hun eigen platen (23).
+- Platen toevoegen, bekijken, aanpassen, verwijderen en zoeken, met Nederlandse foutmeldingen (24).
+- Tests voor accounts en platenbeheer (25).
+- Upload-scherm met controle op bestandstype en grootte (26), gekoppeld aan Audd.io via de stub (27).
+- Repository en takenbord openbaar gemaakt, zodat mijn docent ze kan bekijken.
+
+**Hoe ging het / waar liep ik tegenaan**
+- **Ziekteweek:** het werk van week 4 en 5 moest samen in week 5. Opgelost met de herplanning en door minder belangrijke eisen naar Kan te zetten.
+- **CSS bouwen geblokkeerd:** Breeze gebruikt Tailwind, en dat moet gebouwd worden met Vite. Windows blokkeerde een onderdeel van Vite ("Dit bestand is geblokkeerd door een beleid voor toepassingsbeheer"). Daardoor gaf de website een foutmelding (Vite manifest not found). Opgelost door Tailwind en Alpine.js via een CDN te laden. Nu is er geen build-stap meer nodig om de app te bekijken.
+- **Tests faalden na het installeren van Breeze:** om dezelfde reden (geen gebouwde CSS). Opgelost met `withoutVite()` in de tests, want de tests hebben de opmaak niet nodig.
+- De standaard voorbeeldtest van Laravel verwachtte een welkomstpagina op `/`. Die stuurt nu door naar Mijn collectie, dus ik heb die test vervangen door een eigen test voor de doorverwijzing.
+
+**Stand:** 72 tests slagen. De eerste helft van week 5 is af (taak 21 tot en met 27).
+
+**Nog te doen deze week:** resultaat van de herkenning tonen, het nummer koppelen aan een plaat, het luistermoment opslaan, foutmeldingen afronden, het fragment verwijderen, tests en de tussentijdse demo (28 tot en met 34).
