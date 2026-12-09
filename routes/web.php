@@ -1,17 +1,18 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecordController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// De startpagina is Mijn collectie (wie niet is ingelogd, gaat eerst naar het inlogscherm).
+Route::redirect('/', '/records');
 
 Route::middleware('auth')->group(function () {
+    // Breeze stuurt na het inloggen naar het dashboard; dat is bij deze app Mijn collectie.
+    Route::redirect('/dashboard', '/records')->name('dashboard');
+
+    Route::resource('records', RecordController::class)->except('show');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
