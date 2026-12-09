@@ -22,7 +22,7 @@ In dit logboek houd ik per week bij wat ik heb gedaan, hoe het ging, waar ik teg
 
 **Hoe ging het / waar liep ik tegenaan**
 - Bij de voorbereiding begreep ik eerst niet waarom het koppelen van een nummer aan een plaat lastig is ("een nummer is toch de plaat?"). Uitgezocht: hetzelfde nummer kan op meerdere platen staan (album, single, verzamelalbum), en Audd.io herkent alleen het nummer. Dit werd een belangrijke ontwerpkeuze in week 2.
-- De opdracht ging uit van 8 weken, maar wij hebben er minder. Ik heb de planning daarom eerst teruggebracht naar 7 weken.
+- De opdracht ging uit van 8 weken, maar wij hebben er minder. Ik heb de planning daarom eerst teruggebracht naar 6 weken.
 - Ik wilde het takenbord automatisch vullen, maar de GitHub CLI stond niet op mijn computer. Die heb ik geïnstalleerd en ik heb ingelogd met toegang tot Projects. Daarna stonden alle taken in één keer op het bord.
 - Na feedback heb ik de datum en het onderdeel "Akkoord" uit het projectplan gehaald.
 
@@ -49,7 +49,7 @@ In dit logboek houd ik per week bij wat ik heb gedaan, hoe het ging, waar ik teg
 - Database: SQLite.
 
 **Hoe ging het / waar liep ik tegenaan**
-- Laravel levert standaard twee instructiebestanden voor AI-assistenten mee (`AGENTS.md` en `CLAUDE.md`). Die horen niet bij mijn project; ik heb ze verwijderd.
+- Laravel levert standaard twee instructiebestanden voor AI-assistenten mee (`AGENTS.md` en `CLAUDE.md`). Die bevatten alleen algemene Laravel-instructies en heb ik toen verwijderd. In week 5 heb ik ze teruggezet met informatie over mijn eigen project (zie week 5).
 
 **Resultaat:** functioneel ontwerp, technisch ontwerp en testplan zijn akkoord.
 
@@ -90,6 +90,12 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Tests voor accounts en platenbeheer (25).
 - Upload-scherm met controle op bestandstype en grootte (26), gekoppeld aan Audd.io via de stub (27).
 - Repository en takenbord openbaar gemaakt, zodat mijn docent ze kan bekijken.
+- `CLAUDE.md` en `AGENTS.md` toegevoegd met de context van mijn project: doel, stand van zaken, afspraken met mijn docent, werkwijze, techniek en commando's. Zo weet een AI-assistent in een nieuwe chat meteen waar het project over gaat.
+- De scripts voor de PDF's, de backlog en het takenbord in de map `tools/` gezet, zodat ze in de repository staan en niet kwijt kunnen raken.
+- Een projectlogboek gemaakt (dit document) en de afspraken met mijn docent erin gezet.
+
+**Afspraken met mijn docent**
+- `AGENTS.md` en `CLAUDE.md` mogen in het project staan. Ze zijn belangrijk om een nieuwe chat met een AI-assistent meteen de juiste context te geven.
 
 **Hoe ging het / waar liep ik tegenaan**
 - **Ziekteweek:** het werk van week 4 en 5 moest samen in week 5. Opgelost met de herplanning en door minder belangrijke eisen naar Kan te zetten.
