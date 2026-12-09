@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecognitionController;
 use App\Http\Controllers\RecordController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +13,9 @@ Route::middleware('auth')->group(function () {
     Route::redirect('/dashboard', '/records')->name('dashboard');
 
     Route::resource('records', RecordController::class)->except('show');
+
+    Route::get('/upload', [RecognitionController::class, 'create'])->name('recognitions.create');
+    Route::post('/upload', [RecognitionController::class, 'store'])->name('recognitions.store');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
