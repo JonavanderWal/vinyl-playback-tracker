@@ -15,7 +15,7 @@ Ik bouw deze app alleen, in 6 weken, als proefexamen, en lever hem op aan mijn d
 | `docs/05-verbetervoorstellen` | Verbeterdocument |
 | `docs/06-presentatie` | Tussentijdse demo en eindpresentatie |
 | `docs/07-reflectie` | Reflectieverslag en peer review |
-| `docs/logs` | Overleglog |
+| `docs/logs` | Overleglog en projectlogboek (wat ik per week deed, problemen en oplossingen) |
 
 ## Audd.io testen zonder API-sleutel
 
