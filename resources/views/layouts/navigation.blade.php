@@ -5,8 +5,10 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('records.index') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                    <a href="{{ route('records.index') }}" class="flex items-center gap-2 font-semibold text-gray-800 whitespace-nowrap">
+                        <x-application-logo class="h-9 w-9" />
+                        {{-- Op een smal scherm is er naast het menu geen ruimte voor de naam. --}}
+                        <span class="sm:sr-only md:not-sr-only">Vinyl Playback</span>
                     </a>
                 </div>
 
