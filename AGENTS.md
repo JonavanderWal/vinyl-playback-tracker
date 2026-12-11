@@ -13,8 +13,8 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 ## Stand van zaken en planning
 
 - Het project duurt **6 weken**. Week 1–3 af, **week 4 ziek**, week 5 en 6 voor de rest (zie `docs/02-projectplan/herplanning.pdf`).
-- Week 5, eerste helft (taak 21–27) is af: database, inloggen (Breeze), toegangsregels, platen beheren, tests, upload-scherm gekoppeld aan Audd.io.
-- **Volgende taken (28–34):** resultaat van de herkenning tonen, herkend nummer koppelen aan een plaat, luistermoment opslaan, foutmeldingen afronden, fragment verwijderen, tests, tussentijdse demo. Daarna week 6 (35–46).
+- Week 5: de bouwtaken (21–33) zijn af. Het hele proces werkt: inloggen, platen beheren, fragment uploaden, herkennen, koppelen aan een plaat en het luistermoment opslaan.
+- **Volgende taken:** de tussentijdse demo (34, doet Jona zelf) en daarna week 6 (35–46), te beginnen met de twee statistieken.
 - De actuele status per taak staat in `docs/02-projectplan/backlog.csv` en op het takenbord. Wat er per week gebeurde, staat in `docs/logs/projectlogboek.md`.
 
 ## Afspraken met de docent
@@ -65,11 +65,13 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 | `app/Models/Record.php`, `Listen.php`, `User.php` | Platen, luistermomenten en de relaties |
 | `app/Policies/RecordPolicy.php` | Gebruikers zien en wijzigen alleen hun eigen platen (anders 403) |
 | `app/Http/Controllers/RecordController.php` | Mijn collectie: zoeken, toevoegen, bewerken, verwijderen |
-| `app/Http/Controllers/RecognitionController.php` | Fragment uploaden en naar Audd.io sturen (route `/upload`) |
+| `app/Http/Controllers/RecognitionController.php` | Fragment uploaden (`/upload`), resultaat tonen of plaat kiezen (`/upload/resultaat`) en het luistermoment opslaan |
+| `app/Services/RecordMatcher.php` | Zoekt de passende platen bij een herkend nummer (alternatief C) |
+| `php/uploads.ini` + `AppServiceProvider` | Zorgt dat `php artisan serve` uploads tot 10 MB aankan en de tijdelijke map van Windows kent |
 | `app/Http/Requests/*` | Validatie met Nederlandse foutmeldingen. Upload: mp3/wav/m4a, max. 10 MB |
 | `resources/views/records/*`, `recognitions/*` | De schermen |
 | `database/seeders/DatabaseSeeder.php` | Testdata uit het testplan |
-| `tests/Feature/{Records,Recognition,Audd}` | Tests per testscenario uit het testplan (T-F1 t/m T-F7) |
+| `tests/Feature/{Records,Recognition,Audd}` | Tests per testscenario uit het testplan (T-F1 t/m T-F7 en T-T5) |
 | `docs/` | Intake, projectplan + herplanning + backlog, ontwerpen, testplan, logs |
 | `tools/` | Scripts voor de PDF's, de backlog en het takenbord |
 
@@ -89,4 +91,4 @@ Testgebruikers (na de seeder): `jona@test.nl` en `test@test.nl`, wachtwoord `pas
 
 - Nummer koppelen aan plaat: **alternatief C**. Normaliseer de titels (kleine letters, tekst tussen haakjes weg, leestekens weg, "The " weg bij de artiest). Precies één plaat van dezelfde artiest met een gelijk album: automatisch opslaan. Meerdere: de gebruiker kiest. Geen: de melding "Deze plaat staat nog niet in je collectie" (aanbieden om toe te voegen is F9, Kan).
 - In `listens` worden ook de herkende titel, artiest en album opgeslagen.
-- Fragmenten worden **nooit** opgeslagen (AVG en auteursrecht). Het tijdelijke uploadbestand gaat direct naar Audd.io.
+- Fragmenten worden **nooit** opgeslagen (AVG en auteursrecht). Het tijdelijke uploadbestand gaat direct naar Audd.io en wordt daarna altijd verwijderd.

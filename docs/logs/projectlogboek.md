@@ -89,6 +89,11 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Platen toevoegen, bekijken, aanpassen, verwijderen en zoeken, met Nederlandse foutmeldingen (24).
 - Tests voor accounts en platenbeheer (25).
 - Upload-scherm met controle op bestandstype en grootte (26), gekoppeld aan Audd.io via de stub (27).
+- Het herkende nummer gekoppeld aan een plaat uit de collectie met de `RecordMatcher` (29). Titels en artiesten worden eerst schoongemaakt, zodat "Thriller (Remastered)" ook past bij "Thriller".
+- Resultaatscherm gemaakt (28) en het luistermoment wordt opgeslagen (30): automatisch als er precies één plaat past. Passen er meerdere, dan kiest de gebruiker de juiste plaat.
+- Foutmeldingen afgerond: geen match, ongeldig of te groot bestand, plaat niet in de collectie en Audd.io niet bereikbaar (31).
+- Het fragment wordt na de herkenning altijd verwijderd, ook als de herkenning mislukt (32).
+- Tests voor upload, koppeling en luistermoment (33).
 - Repository en takenbord openbaar gemaakt, zodat mijn docent ze kan bekijken.
 - `CLAUDE.md` en `AGENTS.md` toegevoegd met de context van mijn project: doel, stand van zaken, afspraken met mijn docent, werkwijze, techniek en commando's. Zo weet een AI-assistent in een nieuwe chat meteen waar het project over gaat.
 - De scripts voor de PDF's, de backlog en het takenbord in de map `tools/` gezet, zodat ze in de repository staan en niet kwijt kunnen raken.
@@ -101,8 +106,10 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - **Ziekteweek:** het werk van week 4 en 5 moest samen in week 5. Opgelost met de herplanning en door minder belangrijke eisen naar Kan te zetten.
 - **CSS bouwen geblokkeerd:** Breeze gebruikt Tailwind, en dat moet gebouwd worden met Vite. Windows blokkeerde een onderdeel van Vite ("Dit bestand is geblokkeerd door een beleid voor toepassingsbeheer"). Daardoor gaf de website een foutmelding (Vite manifest not found). Opgelost door Tailwind en Alpine.js via een CDN te laden. Nu is er geen build-stap meer nodig om de app te bekijken.
 - **Tests faalden na het installeren van Breeze:** om dezelfde reden (geen gebouwde CSS). Opgelost met `withoutVite()` in de tests, want de tests hebben de opmaak niet nodig.
+- **Uploads mislukten op de lokale server:** alle tests slaagden, maar met een echte wav van 20 seconden (3,5 MB) ging het mis. Er waren twee oorzaken. PHP laat standaard maar 2 MB toe, en `php artisan serve` gaf de tijdelijke map van Windows niet door aan de webserver. Opgelost met `php/uploads.ini` en een aanpassing in `AppServiceProvider`. Hiervan heb ik geleerd dat tests met een nagemaakt bestand niet alles vinden; je moet het ook echt uitproberen.
+- **Keuze testen zonder album:** de stub gaf altijd een album terug, dus het scherm waarop je zelf een plaat kiest kon ik niet bekijken. Opgelost met een extra stub-scenario `no_album`.
 - De standaard voorbeeldtest van Laravel verwachtte een welkomstpagina op `/`. Die stuurt nu door naar Mijn collectie, dus ik heb die test vervangen door een eigen test voor de doorverwijzing.
 
-**Stand:** 72 tests slagen. De eerste helft van week 5 is af (taak 21 tot en met 27).
+**Stand:** 103 tests slagen. Alle bouwtaken van week 5 zijn af (taak 21 tot en met 33).
 
-**Nog te doen deze week:** resultaat van de herkenning tonen, het nummer koppelen aan een plaat, het luistermoment opslaan, foutmeldingen afronden, het fragment verwijderen, tests en de tussentijdse demo (28 tot en met 34).
+**Nog te doen deze week:** de tussentijdse demo (34).
