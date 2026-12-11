@@ -53,11 +53,15 @@ Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg
 - **Laten zien:** aangepast projectplan, takenbord
 - **Op schema?** nee: door de ziekteweek liep ik een week achter.
   - **Voorstel:** het project duurt 6 weken in plaats van 7. Het werk dat nog moest gebeuren, verdeel ik over week 5 (bouwen: accounts, platen, upload, koppeling en luistermoment) en week 6 (statistieken, peer review, testen, verbeteringen, presentatie en reflectie). F9 (plaat toevoegen vanuit het resultaat) en F10 (luistergeschiedenis) gaan van Zou moeten naar Kan: die doe ik alleen als er tijd over is. Alles staat in de herplanning (`docs/02-projectplan/herplanning.pdf`).
+- **Besproken:** vooral hoe ik AI goed kan aansturen en wat daarbij helpt in dit project.
 - **Afspraken:**
-  - 
+  - Een bestand zoals `CLAUDE.md` helpt: daarin staat de context van het project, zodat de AI in een nieuwe chat weet waar het over gaat.
+  - Ik laat de AI vooral vragen aan mij stellen over het project, voordat er iets gemaakt wordt. Zo blijven de keuzes van mij en hoeft de AI minder te raden.
 - **Actiepunten:**
   - [x] Planning aanpassen na de ziekteweek.
-  - [ ] Docent toegang geven tot de GitHub-repository en het takenbord.
+  - [x] Docent toegang geven tot de GitHub-repository en het takenbord: allebei openbaar gemaakt.
+  - [x] `CLAUDE.md` en `AGENTS.md` met projectinformatie toevoegen.
+  - [x] In `CLAUDE.md` vastleggen dat de AI eerst vragen stelt.
 
 ---
 

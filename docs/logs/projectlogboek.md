@@ -103,6 +103,7 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 
 **Afspraken met mijn docent**
 - `AGENTS.md` en `CLAUDE.md` mogen in het project staan. Ze zijn belangrijk om een nieuwe chat met een AI-assistent meteen de juiste context te geven.
+- We hebben vooral besproken hoe ik AI goed kan aansturen. Het belangrijkste advies: laat de AI vragen aan mij stellen over het project. Dat staat nu als vaste regel in `CLAUDE.md`.
 
 **Hoe ging het / waar liep ik tegenaan**
 - **Ziekteweek:** het werk van week 4 en 5 moest samen in week 5. Opgelost met de herplanning en door minder belangrijke eisen naar Kan te zetten.
