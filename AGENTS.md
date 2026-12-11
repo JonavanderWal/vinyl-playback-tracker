@@ -34,7 +34,8 @@ Samenvatting in eigen woorden. De volledige opdracht is een Word-bestand van Jon
 Haal een punt hier weg zodra het klaar is.
 
 - **Idee voor het verbeterdocument:** noemt Audd.io een ander album dan de plaat van de gebruiker (bijvoorbeeld een verzamelalbum), dan zegt de app dat de plaat niet in de collectie staat, ook als de gebruiker wel platen van die artiest heeft. Dat volgt het ontwerp. Mogelijke verbetering: de gebruiker dan laten kiezen uit zijn platen van die artiest.
-- **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag.
+- **Idee voor het verbeterdocument:** een sleepvak bij Fragment uploaden, zoals in de wireframe. Nu is het een gewoon bestandsveld.
+- **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het functioneel ontwerp, het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag.
 
 ## Afspraken met de docent
 
@@ -66,6 +67,7 @@ Haal een punt hier weg zodra het klaar is.
 - **Keuzes en uitleg altijd vastleggen, zonder dat Jona erom hoeft te vragen:**
   - Een technische keuze of een afwijking van het ontwerp: in hoofdstuk 8 van `docs/03-ontwerp/technisch-ontwerp.md`, met de reden. Werk ook de tabellen en diagrammen erboven bij.
   - Vraagt Jona waarom iets zo werkt: zet een kort antwoord in de tabel "Keuzes die ik moet kunnen uitleggen" onderaan het projectlogboek.
+  - Een afwijking van een wireframe: in hoofdstuk 8 van `docs/03-ontwerp/functioneel-ontwerp.md`, met de reden. De wireframes zelf blijven zoals ze zijn goedgekeurd.
   - Een nieuwe test: het scenario en de ✔ in `docs/04-testen/testplan.md`.
   - Maak daarna de PDF van het gewijzigde document opnieuw.
 - **Na een gesprek met de docent:** de afspraken in `docs/logs/overleglog.md` en in het projectlogboek zetten. Datums vult Jona zelf in.
