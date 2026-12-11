@@ -1,10 +1,12 @@
 # Technisch ontwerp – Vinyl Playback Tracker
 
-Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 1 · Datum: 25 november 2026
+Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 2 · Datum: 11 december 2026
 
 ## 1. Inleiding
 
 In dit technisch ontwerp beschrijf ik hoe ik de Vinyl Playback Tracker bouw: de database, de klassen in de code, de koppeling met Audd.io, hoe ik een herkend nummer aan een plaat koppel en hoe ik zorg voor privacy en beveiliging. Wat de app doet voor de gebruiker, staat in het functioneel ontwerp.
+
+Versie 1 is goedgekeurd door mijn docent. Wat er tijdens het bouwen is veranderd, staat in hoofdstuk 8.
 
 ## 2. Technologie
 
@@ -13,11 +15,12 @@ In dit technisch ontwerp beschrijf ik hoe ik de Vinyl Playback Tracker bouw: de 
 | Framework | Laravel 13 (PHP 8.5) | Verplicht in de opdracht; heeft alles voor accounts, validatie en tests |
 | Lokale omgeving | Laravel Herd | Draait PHP en Laravel op Windows zonder extra installatie |
 | Database | SQLite | Eenvoudig op te zetten (één bestand) en genoeg voor deze app |
-| Schermen | Blade met Tailwind CSS | Standaard in Laravel; geen extra JavaScript-framework nodig |
+| Schermen | Blade met Tailwind CSS en Alpine.js, geladen via een CDN | Geen extra JavaScript-framework en geen build-stap nodig om de app te bekijken |
+| Taal | Nederlands, met de taalbestanden van Laravel (`lang/nl`) | Breeze en Laravel zijn in het Engels; met taalbestanden hoef ik hun code niet aan te passen |
 | Inloggen | Laravel Breeze (Blade) | Kant-en-klare schermen voor registreren, inloggen en profiel |
 | HTTP-verzoeken | Laravel HTTP Client | Om fragmenten naar Audd.io te sturen; makkelijk na te bootsen in tests |
 | Testen | PHPUnit met `Http::fake()` | Unit- en feature-tests zonder echte verzoeken naar Audd.io |
-| Versiebeheer | Git en GitHub | Een branch per taak, privé-repository die mijn docent kan inzien |
+| Versiebeheer | Git en GitHub | Een branch per taak, openbare repository zodat mijn docent alles kan inzien |
 
 ## 3. Databaseontwerp (ERD)
 
@@ -115,7 +118,9 @@ classDiagram
     class RecognitionController {
         +create() View
         +store(UploadFragmentRequest) Redirect
-        +chooseRecord(Request) Redirect
+        +result(Request) View
+        +choose(Request) Redirect
+        -saveListen(User, Record, recognition) array
     }
     class StatisticsController {
         +index() View
@@ -144,7 +149,8 @@ classDiagram
     }
     class RecordMatcher {
         +findCandidates(User, RecognitionResult) Collection
-        -normalize(string) string
+        +normalize(string) string
+        +normalizeArtist(string) string
     }
     class AuddStub {
         +register(scenario) void
@@ -177,7 +183,7 @@ classDiagram
 - **Models** (`User`, `Record`, `Listen`) horen bij de tabellen uit het ERD.
 - **Controllers** verwerken de verzoeken van de schermen. Invoer controleer ik met **Form Requests** (`StoreRecordRequest`, `UpdateRecordRequest`, `UploadFragmentRequest`).
 - **`RecordPolicy`** bepaalt dat een gebruiker alleen zijn eigen platen mag zien, wijzigen en verwijderen.
-- **`AuddClient`**, **`RecognitionResult`**, de exceptions en **`AuddStub`** zijn al gebouwd en getest (zie hoofdstuk 5).
+- **`AuddClient`**, **`RecognitionResult`**, de exceptions en **`AuddStub`** regelen de herkenning (zie hoofdstuk 5).
 - **`RecordMatcher`** zoekt bij een herkend nummer de passende platen in de collectie (zie hoofdstuk 6).
 
 ## 5. Koppeling met Audd.io
@@ -370,7 +376,7 @@ Een fragment wordt alleen tijdelijk opgeslagen tijdens het verzoek. Direct nadat
 - **CSRF**: alle formulieren hebben een CSRF-token (standaard in Laravel).
 - **XSS**: Blade ontsnapt alle tekst met `{{ }}`, dus ingevulde titels kunnen geen script uitvoeren.
 - **SQL-injectie**: ik gebruik Eloquent en de query builder met parameters, geen losse SQL met invoer.
-- **Validatie**: alle invoer gaat via Form Requests.
+- **Validatie**: alle invoer wordt gecontroleerd, de formulieren via Form Requests.
 - **Wachtwoorden**: gehasht met bcrypt; Breeze heeft wachtwoordregels en een limiet op mislukte inlogpogingen.
 
 ### 7.7 Wet- en regelgeving
@@ -391,3 +397,23 @@ Muziek is auteursrechtelijk beschermd. Een fragment opnemen voor eigen gebruik e
 - bewaar ik geen fragmenten (7.5);
 - deel ik fragmenten met niemand behalve Audd.io, en alleen om het nummer te herkennen;
 - sla ik alleen de gegevens over het nummer op (titel, artiest, album), geen geluid.
+
+## 8. Wijzigingen tijdens het bouwen
+
+Tijdens het bouwen heb ik een paar dingen anders gedaan of toegevoegd. Het ontwerp hierboven is daarop bijgewerkt.
+
+| Wijziging | Waarom |
+|---|---|
+| **Tailwind en Alpine via een CDN** in plaats van een build met Vite | Windows blokkeerde een onderdeel van Vite. Met een CDN is er geen build-stap nodig. Nadeel: je hebt internet nodig om de opmaak te zien. |
+| **Taalbestanden** voor de teksten van Laravel en Breeze | Zie 8.1. |
+| **Resultaat in de sessie** | De uitkomst van een herkenning staat tijdelijk in de sessie. Zo kan de gebruiker een plaat kiezen zonder het fragment opnieuw te uploaden, en slaat het verversen van de pagina niet nog een luistermoment op. |
+| **Stub-scenario `no_album`** | Hiermee kan ik het scherm testen waarop de gebruiker zelf een plaat kiest. |
+| **`php/uploads.ini`** | PHP staat standaard uploads tot 2 MB toe, terwijl een fragment 10 MB mag zijn. `php artisan serve` laadt dit bestand via de `AppServiceProvider`, en geeft ook de tijdelijke map van Windows door. Op een andere webserver moet je `upload_max_filesize` en `post_max_size` zelf instellen. |
+| **Tijdzone Europe/Amsterdam** | Laravel gebruikt standaard UTC. Dan zou de tijd van een luistermoment een of twee uur verkeerd staan. |
+
+### 8.1 Waarom taalbestanden?
+
+De app is helemaal in het Nederlands, maar de teksten staan op twee plekken:
+
+- **Teksten van Laravel en Breeze** vertaal ik met taalbestanden in `lang/nl`. Breeze zet teksten in de code als `__('Remember me')`. Laravel zoekt die tekst op in `lang/nl.json` en toont de vertaling. Sommige teksten, zoals de foutpagina's en "Deze gegevens kloppen niet", staan in de map `vendor`. Die code mag ik niet aanpassen, want die wordt bij een update overschreven.
+- **Mijn eigen schermen** heb ik direct in het Nederlands geschreven. De app heeft maar één taal, dus een taalbestand zou daar alleen extra werk zijn. Moet de app later ook in het Engels, dan moet ik die schermen nog ombouwen.

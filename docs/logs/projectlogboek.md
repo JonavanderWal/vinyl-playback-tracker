@@ -95,6 +95,7 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Het fragment wordt na de herkenning altijd verwijderd, ook als de herkenning mislukt (32).
 - Tests voor upload, koppeling en luistermoment (33).
 - De hele app in het Nederlands gezet: de schermen voor inloggen, registreren en het profiel, de foutmeldingen en de foutpagina's (`lang/nl`). Op het inlogscherm staat nu ook een link om een account aan te maken.
+- Documentatie bijgewerkt naar wat er echt gebouwd is: technisch ontwerp en testplan versie 2, met de wijzigingen en de reden erbij.
 - Repository en takenbord openbaar gemaakt, zodat mijn docent ze kan bekijken.
 - `CLAUDE.md` en `AGENTS.md` toegevoegd met de context van mijn project: doel, stand van zaken, afspraken met mijn docent, werkwijze, techniek en commando's. Zo weet een AI-assistent in een nieuwe chat meteen waar het project over gaat.
 - De scripts voor de PDF's, de backlog en het takenbord in de map `tools/` gezet, zodat ze in de repository staan en niet kwijt kunnen raken.
@@ -109,9 +110,26 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - **Tests faalden na het installeren van Breeze:** om dezelfde reden (geen gebouwde CSS). Opgelost met `withoutVite()` in de tests, want de tests hebben de opmaak niet nodig.
 - **Uploads mislukten op de lokale server:** alle tests slaagden, maar met een echte wav van 20 seconden (3,5 MB) ging het mis. Er waren twee oorzaken. PHP laat standaard maar 2 MB toe, en `php artisan serve` gaf de tijdelijke map van Windows niet door aan de webserver. Opgelost met `php/uploads.ini` en een aanpassing in `AppServiceProvider`. Hiervan heb ik geleerd dat tests met een nagemaakt bestand niet alles vinden; je moet het ook echt uitproberen.
 - **Keuze testen zonder album:** de stub gaf altijd een album terug, dus het scherm waarop je zelf een plaat kiest kon ik niet bekijken. Opgelost met een extra stub-scenario `no_album`.
-- **Engelse schermen:** Laravel Breeze levert de schermen voor accounts in het Engels, terwijl in mijn testplan Nederlandse meldingen staan. Opgelost met vertaalbestanden. Een test controleert dat elke tekst in de schermen een vertaling heeft.
+- **Engelse schermen:** Laravel Breeze levert de schermen voor accounts in het Engels, terwijl in mijn testplan Nederlandse meldingen staan. Opgelost met taalbestanden in `lang/nl`: zo hoef ik de code van Laravel en Breeze zelf niet aan te passen. Mijn eigen schermen zijn direct in het Nederlands geschreven, omdat de app maar één taal heeft. Een test controleert dat elke tekst in de schermen een vertaling heeft.
 - De standaard voorbeeldtest van Laravel verwachtte een welkomstpagina op `/`. Die stuurt nu door naar Mijn collectie, dus ik heb die test vervangen door een eigen test voor de doorverwijzing.
 
 **Stand:** 108 tests slagen. Alle bouwtaken van week 5 zijn af (taak 21 tot en met 33).
 
 **Nog te doen deze week:** de tussentijdse demo (34).
+
+---
+
+## Keuzes die ik moet kunnen uitleggen
+
+Korte antwoorden op vragen over mijn keuzes, als voorbereiding op de demo en de eindpresentatie. Meer uitleg staat in het technisch ontwerp (TO).
+
+| Vraag | Mijn antwoord | Meer |
+|---|---|---|
+| Waarom is een nummer niet hetzelfde als een plaat? | Audd.io herkent alleen het nummer, en dat kan op meerdere platen staan. Daarom zoek ik op artiest én album. Past er precies één plaat, dan sla ik het op. Passen er meer, dan kiest de gebruiker. | TO 6 |
+| Wat is het verschil tussen een stub en een mock? | Een stub geeft vaste antwoorden terug. Een mock controleert ook of hij goed is aangeroepen. De app gebruikt de stub; in de tests gebruik ik allebei. | TO 5.4 |
+| Waarom staan sommige teksten in een taalbestand en andere niet? | De teksten van Laravel en Breeze vertaal ik met taalbestanden, omdat ik de code in `vendor` niet mag aanpassen. Mijn eigen schermen zijn direct in het Nederlands, omdat de app maar één taal heeft. | TO 8.1 |
+| Waarom Tailwind via een CDN? | Windows blokkeerde een onderdeel van Vite. Met een CDN is er geen build-stap nodig, maar wel internet. | TO 8 |
+| Hoe zorg je dat iemand alleen zijn eigen platen ziet? | Ik haal platen altijd op via de ingelogde gebruiker, en de `RecordPolicy` geeft een 403 bij de plaat van een ander. | TO 7.2 |
+| Waarom bewaar je het fragment niet? | Dat is niet nodig, en muziek is auteursrechtelijk beschermd. Het bestand wordt altijd verwijderd, ook als de herkenning mislukt. | TO 7.5 |
+| Waarom sla je het resultaat op in de sessie? | Dan kan de gebruiker een plaat kiezen zonder opnieuw te uploaden, en levert verversen geen dubbel luistermoment op. | TO 8 |
+| Waarom SQLite? | De database is één bestand en hoeft niet ingesteld te worden. Dat is genoeg voor deze app. | TO 2 |

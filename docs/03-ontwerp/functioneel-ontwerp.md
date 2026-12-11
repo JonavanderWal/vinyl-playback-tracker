@@ -108,6 +108,8 @@ Ik toon twee statistieken (de keuze was vrij, afspraak uit het intakegesprek):
 
 Heeft de gebruiker nog geen luistermomenten, dan staat er: "Nog geen luistermomenten. Upload een fragment om te beginnen."
 
+De hele app is in het Nederlands, ook de meldingen en de foutpagina's.
+
 ## 5. Proces: van fragment tot luistermoment
 
 Het activiteitendiagram laat zien wat er gebeurt als de gebruiker een fragment uploadt, inclusief alle situaties waarin het niet lukt.
