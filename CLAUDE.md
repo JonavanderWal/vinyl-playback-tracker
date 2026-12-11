@@ -6,7 +6,7 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 
 - **Proefexamen** van Jona van der Wal (GitHub: JonavanderWal). Docent: Glenn. De app wordt alleen opgeleverd aan de docent en daarna niet echt gebruikt.
 - **De app:** muziekliefhebbers uploaden een kort geluidsfragment van de vinylplaat die ze draaien. De app herkent het nummer via de API van Audd.io, koppelt het aan de juiste plaat uit hun collectie en slaat een luistermoment op. Daarnaast: platen beheren en statistieken.
-- **De opdracht** staat niet in de repository. De belangrijkste eisen staan in `docs/02-projectplan/projectplan.md` (hoofdstuk 3) en in de ontwerpen.
+- **De opdracht** staat niet in de repository. De belangrijkste eisen staan hieronder (laatste producten), in `docs/02-projectplan/projectplan.md` (hoofdstuk 3) en in de ontwerpen.
 - **Repository:** https://github.com/JonavanderWal/vinyl-playback-tracker (public).
 - **Takenbord:** GitHub Project 1, https://github.com/users/JonavanderWal/projects/1 (public). Kolommen To do / Doing / Done, velden Week en Uren.
 
@@ -16,6 +16,26 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 - Week 5: de bouwtaken (21–33) zijn af. Het hele proces werkt: inloggen, platen beheren, fragment uploaden, herkennen, koppelen aan een plaat en het luistermoment opslaan.
 - **Volgende taken:** de tussentijdse demo (34, doet Jona zelf) en daarna week 6 (35–46), te beginnen met de twee statistieken.
 - De actuele status per taak staat in `docs/02-projectplan/backlog.csv` en op het takenbord. Wat er per week gebeurde, staat in `docs/logs/projectlogboek.md`.
+
+## Wat de opdracht vraagt voor de laatste producten (week 6)
+
+Samenvatting in eigen woorden. De volledige opdracht is een Word-bestand van Jona (`Proefexamen – Vinyl Playback Tracker.docx`, in de map Downloads); vraag erom als iets onduidelijk is. Let op: de opdracht gaat uit van 8 weken en "VinylVault", maar wij werken met 6 weken en zonder bedachte opdrachtgever.
+
+- **Statistieken (35, 36):** zie functioneel ontwerp 4.6: top 5 meest gedraaide platen als staafjes, en favoriete artiesten met het aantal keer. Alleen eigen gegevens. Testscenario's T-F8.1 t/m T-F8.3 en T-F2.5. Ook een link "Statistieken" in het menu.
+- **Peer review (37):** Jona en een medestudent bekijken elkaars code en geven elkaar schriftelijk feedback. Gegeven én ontvangen feedback bewaren in `docs/07-reflectie`. Dit moet Jona zelf doen.
+- **Handmatig testen (38):** alle scenario's met een H in het testplan, met datum, resultaat, bevinding en een schermafbeelding als iets fout gaat.
+- **Testrapport (39):** de resultaten van alle functionaliteiten (automatisch en handmatig) met per resultaat een conclusie. In `docs/04-testen`.
+- **Verbeterdocument (40):** feedback uit het testrapport, de peer review en het overleg. Per verbeterpunt: probleem, bron, oorzaak, oplossing, prioriteit en geschatte tijd, plus een haalbare planning. In `docs/05-verbetervoorstellen`. Jona bespreekt met de docent welke punten worden uitgevoerd; die zijn taak 41.
+- **Eindpresentatie (44, 45):** ongeveer 15 minuten plus vragen. Een demo van het hele proces, het ontwerp en de technische keuzes met onderbouwing, hoe er getest is en de uitkomsten, en problemen met oplossingen. Afgestemd op het publiek: wat heeft de gebruiker eraan, en hoe werkt het voor een ontwikkelaar. In `docs/06-presentatie`. Gebruik de tabel "Keuzes die ik moet kunnen uitleggen" uit het projectlogboek.
+- **Reflectieverslag (46):** met concrete voorbeelden over de eigen prestaties, de samenwerking (docent en peer review), gekregen en gegeven feedback, het werken met een externe API en het koppelen van een analoog aan een digitaal proces, het gebruik van AI, en wat Jona de volgende keer anders doet. In `docs/07-reflectie`. Het gaat over Jona's eigen ervaring: vraag ernaar en verzin niets. Het projectlogboek geeft de voorbeelden.
+
+## Openstaande punten
+
+Haal een punt hier weg zodra het klaar is.
+
+- **Logo:** in het menu en op de inlogpagina staat nog het Laravel-logo (`resources/views/components/application-logo.blade.php`). In de wireframes staat daar "Vinyl Playback". Aangeboden om mee te nemen bij de statistieken.
+- **Idee voor het verbeterdocument:** noemt Audd.io een ander album dan de plaat van de gebruiker (bijvoorbeeld een verzamelalbum), dan zegt de app dat de plaat niet in de collectie staat, ook als de gebruiker wel platen van die artiest heeft. Dat volgt het ontwerp. Mogelijke verbetering: de gebruiker dan laten kiezen uit zijn platen van die artiest.
+- **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag; de afspraken van het overleg van week 5 doorgeven.
 
 ## Afspraken met de docent
 
@@ -79,6 +99,7 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 | `database/seeders/DatabaseSeeder.php` | Testdata uit het testplan |
 | `tests/Feature/{Records,Recognition,Audd}` | Tests per testscenario uit het testplan (T-F1 t/m T-F7 en T-T5) |
 | `docs/` | Intake, projectplan + herplanning + backlog, ontwerpen, testplan, logs |
+| `lang/nl*` | Nederlandse teksten van Laravel en Breeze |
 | `tools/` | Scripts voor de PDF's, de backlog en het takenbord |
 
 ## Handige commando's
