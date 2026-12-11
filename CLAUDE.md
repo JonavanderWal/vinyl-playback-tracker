@@ -35,11 +35,11 @@ Haal een punt hier weg zodra het klaar is.
 
 - **Logo:** in het menu en op de inlogpagina staat nog het Laravel-logo (`resources/views/components/application-logo.blade.php`). In de wireframes staat daar "Vinyl Playback". Aangeboden om mee te nemen bij de statistieken.
 - **Idee voor het verbeterdocument:** noemt Audd.io een ander album dan de plaat van de gebruiker (bijvoorbeeld een verzamelalbum), dan zegt de app dat de plaat niet in de collectie staat, ook als de gebruiker wel platen van die artiest heeft. Dat volgt het ontwerp. Mogelijke verbetering: de gebruiker dan laten kiezen uit zijn platen van die artiest.
-- **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag; de afspraken van het overleg van week 5 doorgeven.
+- **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag.
 
 ## Afspraken met de docent
 
-- AI mag gebruikt worden, zolang Jona alles zelf begrijpt en kan uitleggen. Leg code en keuzes dus uit in eenvoudige woorden.
+- AI mag gebruikt worden, zolang Jona alles zelf begrijpt en kan uitleggen. Laat de AI vooral vragen aan Jona stellen over het project (zie Werkwijze). Leg code en keuzes dus uit in eenvoudige woorden.
 - Gebruik de juiste termen: **stub** (vervanger met vaste antwoorden) en **mock** (vervanger die ook controleert hoe hij is aangeroepen). Nooit "nep-versie" of "placeholder".
 - Statistieken mogen vrij gekozen worden (minstens twee): meest gedraaide platen en favoriete artiesten.
 - Geen beheerderspaneel. Testen is belangrijk; goede API-tests leveren extra punten op.
@@ -48,6 +48,11 @@ Haal een punt hier weg zodra het klaar is.
 
 ## Werkwijze (belangrijk)
 
+- **Stel eerst vragen aan Jona** (advies van de docent, week 5). Begin je aan een nieuwe taak of een nieuw document, stel dan eerst een paar gerichte vragen over wat Jona wil, en wacht op het antwoord. Zo blijven de keuzes van Jona.
+  - Kijk eerst zelf in de documenten en de code: vraag niet naar iets wat daar al staat.
+  - Stel maximaal drie of vier korte vragen per keer, met een voorstel of opties erbij.
+  - Bij kleine dingen (een typefout, een duidelijke opdracht) hoeft dit niet.
+  - Vraag bij documenten over Jona's eigen ervaring altijd door, en verzin niets.
 - **Taal:** Nederlands, in eenvoudige woorden en korte zinnen. Documenten in de **ik-vorm** (Jona schrijft). Geen bedachte opdrachtgever: de app is "een webapp voor muziekliefhebbers".
 - **Git:**
   - Per taak een branch (`feature/...` of `docs/...`), daarna `git merge --no-ff` in `main` en pushen (`main` + de branch).
