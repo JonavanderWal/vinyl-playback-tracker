@@ -43,7 +43,7 @@ class UploadFragmentRequest extends FormRequest
         return [
             'fragment.required' => 'Kies een fragment om te laten herkennen.',
             'fragment.file' => $ongeldig,
-            'fragment.uploaded' => $ongeldig,
+            'fragment.uploaded' => 'Het uploaden is mislukt. Het bestand is waarschijnlijk te groot voor de server.',
             'fragment.max' => 'Het bestand is te groot. Het mag maximaal 10 MB zijn.',
             'fragment.extensions' => $ongeldig,
             'fragment.mimetypes' => $ongeldig,

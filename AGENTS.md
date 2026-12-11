@@ -54,8 +54,8 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 ## Audd.io-koppeling
 
 - `app/Services/Audd/AuddClient.php`: stuurt een fragment (POST, multipart, `file` + `api_token`) en zet de JSON om in een `RecognitionResult`. Geeft een `AuddException` bij een fout van Audd.io, en een `AuddUnavailableException` bij geen verbinding, een time-out of een 5xx.
-- `app/Services/Audd/AuddStub.php`: de stub. Die vangt verzoeken af met `Http::fake()` en geeft vaste antwoorden uit `resources/audd-stub/` (`match.json`, `no_match.json`, `error.json`, en het scenario `unavailable`).
-- `.env`: `AUDD_STUB=true` en `AUDD_STUB_SCENARIO=match|no_match|error|unavailable`. Met `AUDD_STUB=false` en `AUDD_API_TOKEN` wordt het echte Audd.io gebruikt.
+- `app/Services/Audd/AuddStub.php`: de stub. Die vangt verzoeken af met `Http::fake()` en geeft vaste antwoorden uit `resources/audd-stub/` (`match.json`, `no_album.json`, `no_match.json`, `error.json`, en het scenario `unavailable`).
+- `.env`: `AUDD_STUB=true` en `AUDD_STUB_SCENARIO=match|no_album|no_match|error|unavailable`. Met `AUDD_STUB=false` en `AUDD_API_TOKEN` wordt het echte Audd.io gebruikt.
 - Testscript: `php artisan audd:test pad/naar/fragment.mp3`.
 
 ## Belangrijke bestanden

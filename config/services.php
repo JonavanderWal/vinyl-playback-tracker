@@ -36,7 +36,7 @@ return [
 
         // Stub-modus: de app stuurt geen echt verzoek naar Audd.io, maar krijgt
         // een vast antwoord terug uit resources/audd-stub.
-        // Mogelijke scenario's: match, no_match, error, unavailable.
+        // Mogelijke scenario's: match, no_album, no_match, error, unavailable.
         'stub' => (bool) env('AUDD_STUB', false),
         'stub_scenario' => env('AUDD_STUB_SCENARIO', 'match'),
     ],
