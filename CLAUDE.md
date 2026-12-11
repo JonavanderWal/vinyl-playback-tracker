@@ -48,6 +48,7 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 - **Laravel 13**, PHP 8.5 via **Laravel Herd** (Windows), database **SQLite**.
 - **Laravel Breeze (Blade)** voor registreren, inloggen en profiel.
 - **Tailwind CSS en Alpine.js via een CDN** (`resources/views/layouts/assets.blade.php`). Er is **geen npm/Vite-build nodig**. Reden: Windows (Slim app-beheer) blokkeerde een native onderdeel van Vite. Niet terugzetten naar `@vite` zonder overleg.
+- **De app is volledig Nederlands** (`APP_LOCALE=nl`). Teksten van Breeze, meldingen, foutpagina's en e-mails staan in `lang/nl.json` en `lang/nl/*.php`. Nieuwe teksten schrijf je direct in het Nederlands in de view.
 - Tests draaien met `withoutVite()` (in `tests/TestCase.php`) en `Http::preventStrayRequests()`: er gaan nooit echte verzoeken naar Audd.io.
 - Code in de Laravel-conventies; controleer de opmaak met `vendor/bin/pint`.
 

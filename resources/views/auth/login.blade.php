@@ -44,4 +44,9 @@
             </x-primary-button>
         </div>
     </form>
+
+    <p class="mt-6 pt-4 border-t border-gray-200 text-sm text-center text-gray-600">
+        Nog geen account?
+        <a href="{{ route('register') }}" class="font-semibold text-gray-900 underline">Account aanmaken</a>
+    </p>
 </x-guest-layout>
