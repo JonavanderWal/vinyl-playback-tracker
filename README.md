@@ -25,7 +25,7 @@ In `.env` kan ik een stub van Audd.io aanzetten. De app stuurt dan geen echt ver
 
 ```
 AUDD_STUB=true
-AUDD_STUB_SCENARIO=match   # match, no_match, error of unavailable
+AUDD_STUB_SCENARIO=match   # match, no_album, no_match, error of unavailable
 ```
 
 Met mijn testscript stuur ik één fragment naar Audd.io (of naar de stub) en zie ik wat er terugkomt:

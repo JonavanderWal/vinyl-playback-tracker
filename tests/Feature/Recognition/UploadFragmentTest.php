@@ -53,8 +53,12 @@ class UploadFragmentTest extends TestCase
         AuddStub::register('match');
 
         $this->upload($this->mp3())
-            ->assertRedirect('/upload')
-            ->assertSessionHas('status', 'Herkend: Billie Jean – Michael Jackson (album: Thriller, 1982)');
+            ->assertRedirect('/upload/resultaat');
+
+        $this->get('/upload/resultaat')
+            ->assertOk()
+            ->assertSee('Billie Jean – Michael Jackson')
+            ->assertSee('Album: Thriller, 1982');
     }
 
     public function test_f5_2_fragment_en_api_sleutel_gaan_naar_audd(): void
@@ -131,5 +135,15 @@ class UploadFragmentTest extends TestCase
 
         $this->upload($this->mp3())
             ->assertSessionHas('error', 'De herkenning is nu niet beschikbaar. Probeer het later opnieuw.');
+    }
+
+    public function test_f7_2_bestand_boven_de_limiet_van_php_geeft_een_melding(): void
+    {
+        $this->actingAs($this->gebruiker)
+            ->call('POST', '/upload', server: ['CONTENT_LENGTH' => 5 * 1024 ** 3])
+            ->assertRedirect('/upload?te_groot=1');
+
+        $this->actingAs($this->gebruiker)->get('/upload?te_groot=1')
+            ->assertSee('Het bestand is te groot. Het mag maximaal 10 MB zijn.');
     }
 }

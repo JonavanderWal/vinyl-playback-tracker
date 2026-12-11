@@ -12,7 +12,7 @@ use InvalidArgumentException;
  */
 class AuddStub
 {
-    public const SCENARIOS = ['match', 'no_match', 'error', 'unavailable'];
+    public const SCENARIOS = ['match', 'no_album', 'no_match', 'error', 'unavailable'];
 
     /**
      * Zet de stub aan voor het gekozen scenario.
@@ -30,7 +30,7 @@ class AuddStub
     public static function response(string $scenario): mixed
     {
         return match ($scenario) {
-            'match', 'no_match', 'error' => Http::response(self::fixture($scenario)),
+            'match', 'no_album', 'no_match', 'error' => Http::response(self::fixture($scenario)),
             'unavailable' => Http::failedConnection(),
             default => throw new InvalidArgumentException(
                 "Onbekend stub-scenario '{$scenario}'. Kies uit: ".implode(', ', self::SCENARIOS).'.'

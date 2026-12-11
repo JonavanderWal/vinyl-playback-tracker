@@ -258,6 +258,7 @@ In de app gebruik ik een **stub** (`AuddStub`). Die vangt verzoeken naar Audd.io
 |---|---|
 | `AUDD_STUB=true` | Geen echt verzoek; het antwoord komt uit de bestanden met vaste antwoorden |
 | `AUDD_STUB_SCENARIO=match` | Nummer herkend (`match.json`) |
+| `AUDD_STUB_SCENARIO=no_album` | Nummer herkend, maar zonder album (`no_album.json`); zo test ik dat de gebruiker zelf een plaat kiest |
 | `AUDD_STUB_SCENARIO=no_match` | Geen match (`no_match.json`) |
 | `AUDD_STUB_SCENARIO=error` | Foutmelding van Audd.io (`error.json`) |
 | `AUDD_STUB_SCENARIO=unavailable` | Audd.io niet bereikbaar (geen verbinding) |

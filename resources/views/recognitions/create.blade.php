@@ -5,16 +5,9 @@
 
     <div class="py-8">
         <div class="max-w-2xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            @if (session('status'))
-                <div class="rounded-md bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-800">
-                    {{ session('status') }}
-                </div>
-            @endif
-
-            @if (session('error'))
-                <div class="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
-                    {{ session('error') }}
-                </div>
+            @php($fout = session('error') ?? (request()->boolean('te_groot') ? 'Het bestand is te groot. Het mag maximaal 10 MB zijn.' : null))
+            @if ($fout)
+                <div class="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">{{ $fout }}</div>
             @endif
 
             <div class="bg-white shadow-sm sm:rounded-lg p-6 space-y-5">

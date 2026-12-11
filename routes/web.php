@@ -16,6 +16,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/upload', [RecognitionController::class, 'create'])->name('recognitions.create');
     Route::post('/upload', [RecognitionController::class, 'store'])->name('recognitions.store');
+    Route::get('/upload/resultaat', [RecognitionController::class, 'result'])->name('recognitions.result');
+    Route::post('/upload/resultaat', [RecognitionController::class, 'choose'])->name('recognitions.choose');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
