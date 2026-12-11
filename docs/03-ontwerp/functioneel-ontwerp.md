@@ -1,10 +1,12 @@
 # Functioneel ontwerp – Vinyl Playback Tracker
 
-Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 1 · Datum: 25 november 2026
+Gemaakt door: Jona van der Wal · Docent: Glenn · Versie 2 · Datum: 11 december 2026
 
 ## 1. Inleiding
 
 In dit functioneel ontwerp beschrijf ik wat de Vinyl Playback Tracker doet, gezien vanuit de gebruiker: welke schermen er zijn, welke acties een gebruiker kan uitvoeren en hoe het proces van fragment uploaden tot luistermoment verloopt. Hoe ik het technisch bouw, staat in het technisch ontwerp.
+
+Versie 1 is goedgekeurd door mijn docent. Wat er tijdens het bouwen is veranderd, staat in hoofdstuk 8.
 
 De app is bedoeld voor muziekliefhebbers die vinylplaten verzamelen en draaien. De gebruiker beheert zijn eigen collectie. Als hij een plaat draait, uploadt hij een kort geluidsfragment. De app herkent het nummer via Audd.io, zoekt de plaat in zijn collectie en slaat een luistermoment op. Met die luistermomenten laat de app statistieken zien.
 
@@ -15,7 +17,7 @@ Er is één soort gebruiker: de **muziekliefhebber met een account**. Een beheer
 | Gebruiker | Wat hij kan |
 |---|---|
 | Bezoeker (niet ingelogd) | Een account aanmaken en inloggen |
-| Gebruiker (ingelogd) | Zijn eigen collectie beheren, fragmenten uploaden, zijn eigen luistermomenten en statistieken bekijken |
+| Gebruiker (ingelogd) | Zijn eigen collectie beheren, fragmenten uploaden, zijn eigen statistieken bekijken |
 
 Een gebruiker ziet **alleen zijn eigen gegevens**. Platen, luistermomenten en statistieken van andere gebruikers zijn nooit zichtbaar.
 
@@ -41,13 +43,15 @@ Het use case diagram laat zien welke acties de gebruiker in de app kan uitvoeren
 
 ## 4. Schermen (wireframes)
 
-De wireframes laten zien wat er op elk scherm staat. Ze zijn bewust simpel: het gaat om de inhoud en de knoppen, niet om kleuren of opmaak. Bovenaan elk scherm (na het inloggen) staat een menu met **Mijn collectie**, **Fragment uploaden**, **Statistieken** en **Uitloggen**.
+De wireframes laten zien wat er op elk scherm staat. Ze zijn bewust simpel: het gaat om de inhoud en de knoppen, niet om kleuren of opmaak. Het zijn de wireframes uit versie 1, zoals ze zijn goedgekeurd. Op een paar punten ziet de app er anders uit; dat staat met de reden in hoofdstuk 8.
+
+Bovenaan elk scherm (na het inloggen) staat een menu met **Mijn collectie**, **Fragment uploaden**, **Statistieken**. **Uitloggen** en **Profiel** staan in een uitklapmenu onder de naam van de gebruiker.
 
 ### 4.1 Inloggen en account aanmaken
 
 ![Inloggen en registreren](wireframes/01-inloggen-registreren.svg)
 
-- Links logt een bestaande gebruiker in, rechts maakt een nieuwe gebruiker een account aan.
+- Inloggen en een account aanmaken zijn in de app twee aparte pagina's. Op de inlogpagina staat een link om een account aan te maken.
 - Na het inloggen of registreren komt de gebruiker op **Mijn collectie**.
 
 ### 4.2 Mijn collectie
@@ -78,7 +82,7 @@ Klopt een veld niet, dan ziet de gebruiker een melding direct onder dat veld, bi
 
 ![Fragment uploaden](wireframes/04-fragment-uploaden.svg)
 
-- De gebruiker kiest een geluidsfragment of sleept het in het vak.
+- De gebruiker kiest een geluidsfragment met een bestandsveld.
 - Toegestaan: **mp3, wav of m4a**, maximaal **10 MB**.
 - Met **Herkennen** stuurt de app het fragment naar Audd.io.
 
@@ -92,7 +96,7 @@ Na het uploaden ziet de gebruiker één van deze meldingen:
 |---|---|---|
 | Nummer herkend, plaat staat in de collectie | "Herkend en opgeslagen: Billie Jean – Michael Jackson" | Het luistermoment is opgeslagen bij de plaat |
 | Nummer herkend, meerdere platen passen | "Bij welke plaat hoort dit nummer?" + keuzelijst | De gebruiker kiest de plaat, daarna wordt het luistermoment opgeslagen |
-| Nummer herkend, plaat staat niet in de collectie | "Deze plaat staat nog niet in je collectie" | De gebruiker kan de plaat toevoegen; titel en artiest zijn al ingevuld. Daarna wordt het luistermoment opgeslagen |
+| Nummer herkend, plaat staat niet in de collectie | "Deze plaat staat nog niet in je collectie" | Er wordt niets opgeslagen. Met een link gaat de gebruiker naar het formulier om de plaat toe te voegen. Daarna uploadt hij het fragment opnieuw |
 | Geen nummer herkend | "Geen nummer herkend. Probeer een langer fragment of neem dichter bij de speaker op." | Er wordt niets opgeslagen |
 | Ongeldig bestand | "Dit bestand kan niet worden gebruikt. Kies een mp3, wav of m4a van maximaal 10 MB." | Het fragment wordt niet verstuurd |
 | Audd.io niet bereikbaar of geeft een fout | "De herkenning is nu niet beschikbaar. Probeer het later opnieuw." | Er wordt niets opgeslagen |
@@ -135,10 +139,8 @@ flowchart TD
     aantal -- precies één --> opslaan[Luistermoment opslaan]
     aantal -- meerdere --> kies[Gebruiker kiest de juiste plaat]
     kies --> opslaan
-    aantal -- geen --> toevoegen{Plaat toevoegen?}
-    toevoegen -- ja --> nieuw[Gebruiker vult de plaat aan en slaat op<br/>titel en artiest staan al ingevuld]
-    nieuw --> opslaan
-    toevoegen -- nee --> eind4([Einde, niets opgeslagen])
+    aantal -- geen --> fout4[Melding: plaat staat nog niet in je collectie,<br/>met een link om hem toe te voegen]
+    fout4 --> eind4([Einde, niets opgeslagen])
     opslaan --> klaar[Melding: herkend en opgeslagen]
     klaar --> eind5([Einde])
 ```
@@ -157,3 +159,19 @@ Na de herplanning (week 4 ziek) hebben deze onderdelen prioriteit **Kan**. Ik bo
 - Een derde statistiek, zoals luistergedrag per maand (F11).
 - De plaat toevoegen vanuit het resultaatscherm, met titel en artiest al ingevuld (F9). Zonder dit onderdeel ziet de gebruiker de melding "Deze plaat staat nog niet in je collectie" en voegt hij de plaat zelf toe via Mijn collectie.
 - Een overzicht van de luistergeschiedenis (F10).
+
+## 8. Wijzigingen tijdens het bouwen
+
+De wireframes heb ik niet aangepast, want dat is het ontwerp dat mijn docent heeft goedgekeurd. Hieronder staat waar de app ervan afwijkt, en waarom. De teksten en het activiteitendiagram hierboven zijn wel bijgewerkt.
+
+| Scherm | In de wireframe | In de app | Waarom |
+|---|---|---|---|
+| Menu (4) | Een losse knop Uitloggen | Uitloggen en Profiel staan in een uitklapmenu onder de naam van de gebruiker | Dit menu zit in Laravel Breeze. Zo is er ook plek voor het profiel, waar de gebruiker zijn account kan verwijderen (AVG). |
+| Menu (4) | Altijd het logo met de naam "Vinyl Playback" | Op een scherm van 640 tot 768 pixels breed alleen het logo | Anders past het menu niet en breken de teksten af over twee regels. |
+| Inloggen (4.1) | Inloggen en registreren naast elkaar | Twee aparte pagina's, met een link ertussen | Breeze levert deze pagina's kant-en-klaar. Elke pagina heeft zo één duidelijk doel. |
+| Fragment uploaden (4.4) | Een groot vak om het bestand in te slepen | Een gewoon bestandsveld | Het doet hetzelfde en werkt zonder extra JavaScript. Een sleepvak is een idee voor het verbeterdocument. |
+| Resultaat (4.5) | Plaat toevoegen met titel en artiest al ingevuld, en een knop Overslaan | Een link naar het lege formulier. Overslaan is niet nodig, want er wordt niets opgeslagen | Dit hoort bij F9, en dat heeft na de herplanning prioriteit Kan. |
+| Resultaat (4.5) | De keuzelijst bij meerdere platen is niet getekend | De gebruiker kiest zijn plaat uit een lijst | De keuzelijst stond al wel in de tabel bij 4.5, maar niet in de wireframe. |
+| Statistieken (4.6) | Alleen de titel van de plaat | Ook de artiest | Zo zie je het verschil tussen twee platen met dezelfde titel, bijvoorbeeld "Greatest Hits". |
+
+Bij de statistieken heb ik ook drie dingen vastgelegd die in versie 1 nog open waren: een top 5 voor de artiesten, platen van dezelfde artiest tellen samen, en bij een gelijk aantal geldt het alfabet.
