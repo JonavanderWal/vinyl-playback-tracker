@@ -39,6 +39,11 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
   1. In `docs/02-projectplan/backlog.csv` de status op `Done` zetten.
   2. `python tools/projectplan.py --board` draaien: zet het takenbord gelijk.
   3. `docs/logs/projectlogboek.md` aanvullen: wat er gedaan is, waar we tegenaan liepen en de oplossing, met taaknummers.
+- **Keuzes en uitleg altijd vastleggen, zonder dat Jona erom hoeft te vragen:**
+  - Een technische keuze of een afwijking van het ontwerp: in hoofdstuk 8 van `docs/03-ontwerp/technisch-ontwerp.md`, met de reden. Werk ook de tabellen en diagrammen erboven bij.
+  - Vraagt Jona waarom iets zo werkt: zet een kort antwoord in de tabel "Keuzes die ik moet kunnen uitleggen" onderaan het projectlogboek.
+  - Een nieuwe test: het scenario en de ✔ in `docs/04-testen/testplan.md`.
+  - Maak daarna de PDF van het gewijzigde document opnieuw.
 - **Na een gesprek met de docent:** de afspraken in `docs/logs/overleglog.md` en in het projectlogboek zetten. Datums vult Jona zelf in.
 - **Planning aanpassen:** de taken en weken staan in de tabellen van hoofdstuk 4 en 5 van `docs/02-projectplan/projectplan.md`. Daarna `python tools/projectplan.py --pdf --board`.
 - **Documenten naar PDF:** `python tools/md2pdf.py docs/03-ontwerp/technisch-ontwerp.md` (ook voor het functioneel ontwerp, het testplan en de herplanning). Gebruikt Microsoft Edge en een CDN voor Mermaid.

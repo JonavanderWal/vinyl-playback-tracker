@@ -11,11 +11,12 @@ Taken komen uit de tabel in hoofdstuk 4 van projectplan.md; een nieuwe taak krij
 """
 import csv, html, json, os, re, subprocess, sys, tempfile
 
+from edge_pdf import print_pdf
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MD = os.path.join(ROOT, 'docs', '02-projectplan', 'projectplan.md')
 CSV = os.path.join(ROOT, 'docs', '02-projectplan', 'backlog.csv')
 PDF = os.path.join(ROOT, 'docs', '02-projectplan', 'projectplan.pdf')
-EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 GH = r'C:\Program Files\GitHub CLI\gh.exe'
 PID = 'PVT_kwHOEVMhss4BtLuB'; STATUS_F = 'PVTSSF_lAHOEVMhss4BtLuBzhrWYxQ'
 OPT = {'To do': 'ce9a357d', 'Doing': 'ab9073fd', 'Done': '95142c54'}
@@ -154,8 +155,7 @@ def build_pdf(blocks):
 {''.join(parts)}</body></html>'''
     tmp = os.path.join(tempfile.gettempdir(), 'projectplan.html')
     open(tmp, 'w', encoding='utf-8').write(doc)
-    subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', f'--print-to-pdf={PDF}',
-                    'file:///' + tmp.replace(os.sep, '/')], capture_output=True)
+    print_pdf(tmp, PDF)
 
 
 def main():

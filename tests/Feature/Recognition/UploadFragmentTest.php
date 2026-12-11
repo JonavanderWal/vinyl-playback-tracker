@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -135,9 +136,13 @@ class UploadFragmentTest extends TestCase
     public function test_f7_6_foutmelding_van_audd_geeft_dezelfde_melding(): void
     {
         AuddStub::register('error');
+        Log::spy();
 
         $this->upload($this->mp3())
             ->assertSessionHas('error', 'De herkenning is nu niet beschikbaar. Probeer het later opnieuw.');
+
+        // De gebruiker ziet de foutcode niet; die staat alleen in het log.
+        Log::shouldHaveReceived('warning')->once()->withArgs(fn (string $melding, array $context) => $context['code'] === 900);
     }
 
     public function test_f7_2_bestand_boven_de_limiet_van_php_geeft_een_melding(): void

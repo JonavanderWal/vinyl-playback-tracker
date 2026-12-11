@@ -2,9 +2,10 @@
 Gebruik (vanuit de projectmap): python tools/md2pdf.py docs/03-ontwerp/technisch-ontwerp.md
 De PDF komt naast het .md-bestand. Mermaid en marked worden via een CDN geladen (internet nodig).
 """
-import html, json, os, re, subprocess, sys, tempfile
+import html, json, os, re, sys, tempfile
 
-EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+from edge_pdf import print_pdf
+
 md_path = os.path.abspath(sys.argv[1])
 pdf_path = md_path[:-3] + '.pdf'
 md = open(md_path, encoding='utf-8').read()
@@ -48,6 +49,5 @@ mermaid.run({{ querySelector: 'pre.mermaid' }}).then(() => {{ {SCALE} document.t
 </script></body></html>'''
 tmp = os.path.join(tempfile.gettempdir(), os.path.basename(md_path)[:-3] + '.html')
 open(tmp, 'w', encoding='utf-8').write(doc)
-subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=20000',
-                f'--print-to-pdf={pdf_path}', 'file:///' + tmp.replace(os.sep, '/')], capture_output=True)
+print_pdf(tmp, pdf_path)
 print(pdf_path)
