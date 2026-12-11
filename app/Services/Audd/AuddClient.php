@@ -47,7 +47,8 @@ class AuddClient
         try {
             $response = Http::timeout($this->timeout)
                 ->asMultipart()
-                ->attach('file', fopen($path, 'r'), $filename ?? basename($path))
+                // De inhoud in één keer lezen, zodat het bestand daarna niet open blijft en verwijderd kan worden.
+                ->attach('file', file_get_contents($path), $filename ?? basename($path))
                 ->post($this->url, ['api_token' => (string) $this->token]);
         } catch (ConnectionException) {
             throw new AuddUnavailableException('Audd.io is op dit moment niet bereikbaar. Probeer het later opnieuw.');
