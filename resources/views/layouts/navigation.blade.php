@@ -18,6 +18,9 @@
                     <x-nav-link :href="route('recognitions.create')" :active="request()->routeIs('recognitions.*')">
                         Fragment uploaden
                     </x-nav-link>
+                    <x-nav-link :href="route('statistics.index')" :active="request()->routeIs('statistics.*')">
+                        Statistieken
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -75,6 +78,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('recognitions.create')" :active="request()->routeIs('recognitions.*')">
                 Fragment uploaden
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('statistics.index')" :active="request()->routeIs('statistics.*')">
+                Statistieken
             </x-responsive-nav-link>
         </div>
 
