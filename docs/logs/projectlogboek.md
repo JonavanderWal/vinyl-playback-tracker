@@ -94,6 +94,7 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Foutmeldingen afgerond: geen match, ongeldig of te groot bestand, plaat niet in de collectie en Audd.io niet bereikbaar (31).
 - Het fragment wordt na de herkenning altijd verwijderd, ook als de herkenning mislukt (32).
 - Tests voor upload, koppeling en luistermoment (33).
+- De hele app in het Nederlands gezet: de schermen voor inloggen, registreren en het profiel, de foutmeldingen en de foutpagina's (`lang/nl`). Op het inlogscherm staat nu ook een link om een account aan te maken.
 - Repository en takenbord openbaar gemaakt, zodat mijn docent ze kan bekijken.
 - `CLAUDE.md` en `AGENTS.md` toegevoegd met de context van mijn project: doel, stand van zaken, afspraken met mijn docent, werkwijze, techniek en commando's. Zo weet een AI-assistent in een nieuwe chat meteen waar het project over gaat.
 - De scripts voor de PDF's, de backlog en het takenbord in de map `tools/` gezet, zodat ze in de repository staan en niet kwijt kunnen raken.
@@ -108,8 +109,9 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - **Tests faalden na het installeren van Breeze:** om dezelfde reden (geen gebouwde CSS). Opgelost met `withoutVite()` in de tests, want de tests hebben de opmaak niet nodig.
 - **Uploads mislukten op de lokale server:** alle tests slaagden, maar met een echte wav van 20 seconden (3,5 MB) ging het mis. Er waren twee oorzaken. PHP laat standaard maar 2 MB toe, en `php artisan serve` gaf de tijdelijke map van Windows niet door aan de webserver. Opgelost met `php/uploads.ini` en een aanpassing in `AppServiceProvider`. Hiervan heb ik geleerd dat tests met een nagemaakt bestand niet alles vinden; je moet het ook echt uitproberen.
 - **Keuze testen zonder album:** de stub gaf altijd een album terug, dus het scherm waarop je zelf een plaat kiest kon ik niet bekijken. Opgelost met een extra stub-scenario `no_album`.
+- **Engelse schermen:** Laravel Breeze levert de schermen voor accounts in het Engels, terwijl in mijn testplan Nederlandse meldingen staan. Opgelost met vertaalbestanden. Een test controleert dat elke tekst in de schermen een vertaling heeft.
 - De standaard voorbeeldtest van Laravel verwachtte een welkomstpagina op `/`. Die stuurt nu door naar Mijn collectie, dus ik heb die test vervangen door een eigen test voor de doorverwijzing.
 
-**Stand:** 103 tests slagen. Alle bouwtaken van week 5 zijn af (taak 21 tot en met 33).
+**Stand:** 108 tests slagen. Alle bouwtaken van week 5 zijn af (taak 21 tot en met 33).
 
 **Nog te doen deze week:** de tussentijdse demo (34).
