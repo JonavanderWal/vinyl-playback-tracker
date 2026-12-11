@@ -120,6 +120,24 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 
 ---
 
+## Week 6 – Statistieken en afronding
+
+**Gedaan**
+- Pagina Statistieken gemaakt, met een link in het menu: de top 5 meest gedraaide platen als staafjes (35) en de top 5 favoriete artiesten (36). Met elf tests, ook om te controleren dat je alleen je eigen gegevens ziet.
+- Het Laravel-logo vervangen door een eigen logo: een getekende vinylplaat met de naam "Vinyl Playback", zoals in mijn wireframes.
+
+**Keuzes die ik heb gemaakt**
+- Ook bij de artiesten een top 5, net als bij de platen.
+- Ik tel op de artiest van mijn eigen plaat, en verschillende schrijfwijzen ("Beatles" en "The Beatles") tellen samen.
+- Bij een gelijk aantal staan platen en artiesten op alfabet.
+
+**Hoe ging het / waar liep ik tegenaan**
+- Met de naam naast het logo en een extra link paste het menu niet meer op een scherm van ongeveer 650 pixels breed: de teksten braken af over twee regels. Opgelost door op die breedte alleen het logo te tonen. Dit zag ik pas in de browser, niet in de tests.
+
+**Stand:** 119 tests slagen.
+
+---
+
 ## Keuzes die ik moet kunnen uitleggen
 
 Korte antwoorden op vragen over mijn keuzes, als voorbereiding op de demo en de eindpresentatie. Meer uitleg staat in het technisch ontwerp (TO).
@@ -134,3 +152,6 @@ Korte antwoorden op vragen over mijn keuzes, als voorbereiding op de demo en de 
 | Waarom bewaar je het fragment niet? | Dat is niet nodig, en muziek is auteursrechtelijk beschermd. Het bestand wordt altijd verwijderd, ook als de herkenning mislukt. | TO 7.5 |
 | Waarom sla je het resultaat op in de sessie? | Dan kan de gebruiker een plaat kiezen zonder opnieuw te uploaden, en levert verversen geen dubbel luistermoment op. | TO 8 |
 | Waarom SQLite? | De database is één bestand en hoeft niet ingesteld te worden. Dat is genoeg voor deze app. | TO 2 |
+| Hoe bereken je de statistieken? | De database telt per plaat de luistermomenten van de ingelogde gebruiker. Daarna tel ik de platen van dezelfde artiest bij elkaar op. Ik sla de uitkomst niet op, dus hij klopt altijd. | TO 8.2 |
+| Waarom tellen "Beatles" en "The Beatles" samen? | Het is dezelfde artiest. Ik gebruik dezelfde regels als bij het koppelen van een nummer, zodat ze maar op één plek staan. | TO 8.2 |
+| Waarom geen grafiekbibliotheek voor de staafjes? | Een staafje is een blokje met een breedte in procenten. Dat kan met gewone HTML, dus extra JavaScript is niet nodig. | TO 8.2 |

@@ -14,14 +14,14 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 
 - Het project duurt **6 weken**. Week 1–3 af, **week 4 ziek**, week 5 en 6 voor de rest (zie `docs/02-projectplan/herplanning.pdf`).
 - Week 5: de bouwtaken (21–33) zijn af. Het hele proces werkt: inloggen, platen beheren, fragment uploaden, herkennen, koppelen aan een plaat en het luistermoment opslaan.
-- **Volgende taken:** de tussentijdse demo (34, doet Jona zelf) en daarna week 6 (35–46), te beginnen met de twee statistieken.
+- Week 6: de statistieken (35, 36) en het eigen logo zijn af.
+- **Volgende taken:** de tussentijdse demo (34, doet Jona zelf) en de rest van week 6 (37–46), te beginnen met de peer review (37, doet Jona zelf) en het handmatig testen (38).
 - De actuele status per taak staat in `docs/02-projectplan/backlog.csv` en op het takenbord. Wat er per week gebeurde, staat in `docs/logs/projectlogboek.md`.
 
 ## Wat de opdracht vraagt voor de laatste producten (week 6)
 
 Samenvatting in eigen woorden. De volledige opdracht is een Word-bestand van Jona (`Proefexamen – Vinyl Playback Tracker.docx`, in de map Downloads); vraag erom als iets onduidelijk is. Let op: de opdracht gaat uit van 8 weken en "VinylVault", maar wij werken met 6 weken en zonder bedachte opdrachtgever.
 
-- **Statistieken (35, 36):** zie functioneel ontwerp 4.6: top 5 meest gedraaide platen als staafjes, en favoriete artiesten met het aantal keer. Alleen eigen gegevens. Testscenario's T-F8.1 t/m T-F8.3 en T-F2.5. Ook een link "Statistieken" in het menu.
 - **Peer review (37):** Jona en een medestudent bekijken elkaars code en geven elkaar schriftelijk feedback. Gegeven én ontvangen feedback bewaren in `docs/07-reflectie`. Dit moet Jona zelf doen.
 - **Handmatig testen (38):** alle scenario's met een H in het testplan, met datum, resultaat, bevinding en een schermafbeelding als iets fout gaat.
 - **Testrapport (39):** de resultaten van alle functionaliteiten (automatisch en handmatig) met per resultaat een conclusie. In `docs/04-testen`.
@@ -33,7 +33,6 @@ Samenvatting in eigen woorden. De volledige opdracht is een Word-bestand van Jon
 
 Haal een punt hier weg zodra het klaar is.
 
-- **Logo:** in het menu en op de inlogpagina staat nog het Laravel-logo (`resources/views/components/application-logo.blade.php`). In de wireframes staat daar "Vinyl Playback". Aangeboden om mee te nemen bij de statistieken.
 - **Idee voor het verbeterdocument:** noemt Audd.io een ander album dan de plaat van de gebruiker (bijvoorbeeld een verzamelalbum), dan zegt de app dat de plaat niet in de collectie staat, ook als de gebruiker wel platen van die artiest heeft. Dat volgt het ontwerp. Mogelijke verbetering: de gebruiker dan laten kiezen uit zijn platen van die artiest.
 - **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag.
 
@@ -97,12 +96,13 @@ Haal een punt hier weg zodra het klaar is.
 | `app/Policies/RecordPolicy.php` | Gebruikers zien en wijzigen alleen hun eigen platen (anders 403) |
 | `app/Http/Controllers/RecordController.php` | Mijn collectie: zoeken, toevoegen, bewerken, verwijderen |
 | `app/Http/Controllers/RecognitionController.php` | Fragment uploaden (`/upload`), resultaat tonen of plaat kiezen (`/upload/resultaat`) en het luistermoment opslaan |
+| `app/Http/Controllers/StatisticsController.php` | Statistieken (`/statistieken`): top 5 platen en top 5 artiesten, zie technisch ontwerp 8.2 |
 | `app/Services/RecordMatcher.php` | Zoekt de passende platen bij een herkend nummer (alternatief C) |
 | `php/uploads.ini` + `AppServiceProvider` | Zorgt dat `php artisan serve` uploads tot 10 MB aankan en de tijdelijke map van Windows kent |
 | `app/Http/Requests/*` | Validatie met Nederlandse foutmeldingen. Upload: mp3/wav/m4a, max. 10 MB |
-| `resources/views/records/*`, `recognitions/*` | De schermen |
+| `resources/views/records/*`, `recognitions/*`, `statistics/*` | De schermen |
 | `database/seeders/DatabaseSeeder.php` | Testdata uit het testplan |
-| `tests/Feature/{Records,Recognition,Audd}` | Tests per testscenario uit het testplan (T-F1 t/m T-F7 en T-T5) |
+| `tests/Feature/{Records,Recognition,Audd,Statistics}` | Tests per testscenario uit het testplan (T-F1 t/m T-F8 en T-T5) |
 | `docs/` | Intake, projectplan + herplanning + backlog, ontwerpen, testplan, logs |
 | `lang/nl*` | Nederlandse teksten van Laravel en Breeze |
 | `tools/` | Scripts voor de PDF's, de backlog en het takenbord |
