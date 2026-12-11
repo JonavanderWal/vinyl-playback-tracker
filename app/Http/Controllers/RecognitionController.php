@@ -11,6 +11,7 @@ use App\Services\RecordMatcher;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -38,17 +39,21 @@ class RecognitionController extends Controller
     public function store(UploadFragmentRequest $request, AuddClient $audd, RecordMatcher $matcher): RedirectResponse
     {
         $fragment = $request->file('fragment');
+        $path = $fragment->getRealPath();
 
         // Een oud resultaat mag niet blijven staan als deze herkenning mislukt.
         $request->session()->forget('recognition');
 
         try {
-            $result = $audd->recognize($fragment->getRealPath(), $fragment->getClientOriginalName());
+            $result = $audd->recognize($path, $fragment->getClientOriginalName());
         } catch (AuddException $e) {
             Log::warning('Herkenning via Audd.io mislukt', ['melding' => $e->getMessage(), 'code' => $e->errorCode]);
 
             return redirect()->route('recognitions.create')
                 ->with('error', 'De herkenning is nu niet beschikbaar. Probeer het later opnieuw.');
+        } finally {
+            // Altijd verwijderen, ook als de herkenning mislukt: ik bewaar geen muziek (AVG en auteursrecht).
+            File::delete($path);
         }
 
         if (! $result->matched) {

@@ -4,10 +4,13 @@ namespace Tests\Feature\Recognition;
 
 use App\Models\User;
 use App\Services\Audd\AuddStub;
+use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -145,5 +148,47 @@ class UploadFragmentTest extends TestCase
 
         $this->actingAs($this->gebruiker)->get('/upload?te_groot=1')
             ->assertSee('Het bestand is te groot. Het mag maximaal 10 MB zijn.');
+    }
+
+    /**
+     * T-T5: het fragment wordt na de herkenning verwijderd, ook als de herkenning mislukt.
+     */
+    #[DataProvider('scenarios')]
+    public function test_t5_fragment_wordt_altijd_verwijderd(string $scenario): void
+    {
+        Storage::fake('local');
+        AuddStub::register($scenario);
+
+        // Een echt bestand op de schijf, zoals PHP dat bij een upload ook neerzet.
+        $pad = tempnam(sys_get_temp_dir(), 'fragment');
+        file_put_contents($pad, 'geluid');
+        $bestand = new class($pad, 'fragment.mp3', 'audio/mpeg', null, true) extends UploadedFile
+        {
+            public function getMimeType(): string
+            {
+                return 'audio/mpeg';
+            }
+        };
+
+        $this->upload($bestand)->assertSessionHasNoErrors();
+
+        Http::assertSentCount(1);
+        $this->assertFileDoesNotExist($pad);
+        $this->assertSame([], Storage::disk('local')->allFiles());
+    }
+
+    public static function scenarios(): array
+    {
+        return array_combine(AuddStub::SCENARIOS, array_map(fn ($s) => [$s], AuddStub::SCENARIOS));
+    }
+
+    public function test_lokale_server_krijgt_de_instellingen_voor_uploads_mee(): void
+    {
+        foreach (['PHP_INI_SCAN_DIR', 'TEMP', 'TMP'] as $variabele) {
+            $this->assertContains($variabele, ServeCommand::$passthroughVariables);
+        }
+
+        $this->assertStringEndsWith(base_path('php'), $_ENV['PHP_INI_SCAN_DIR']);
+        $this->assertSame('12M', parse_ini_file(base_path('php/uploads.ini'))['upload_max_filesize']);
     }
 }
