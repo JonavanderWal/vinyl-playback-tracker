@@ -67,7 +67,7 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 | T-F2.2 | Plaat van een ander bekijken | Log in als B, open de bewerkpagina van een plaat van A via de URL | Foutpagina 403 | A ✔ |
 | T-F2.3 | Plaat van een ander wijzigen | Stuur als B een wijziging voor een plaat van A | 403, plaat is niet veranderd | A ✔ |
 | T-F2.4 | Plaat van een ander verwijderen | Stuur als B een verwijderverzoek voor een plaat van A | 403, plaat bestaat nog | A ✔ |
-| T-F2.5 | Statistieken alleen eigen | Log in als B | Statistieken tellen alleen de luistermomenten van B | A |
+| T-F2.5 | Statistieken alleen eigen | Log in als B | Statistieken tellen alleen de luistermomenten van B | A ✔ |
 | T-F2.6 | Koppelen alleen aan eigen plaat | Upload als B een fragment van Thriller | Luistermoment komt bij de Thriller van B, niet bij die van A | A ✔ |
 
 ### F3 – Platen beheren
@@ -131,9 +131,11 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F8.1 | Meest gedraaide platen | Seeder met luistermomenten | Top 5 in de juiste volgorde met de juiste aantallen | A + H |
-| T-F8.2 | Favoriete artiesten | Seeder met luistermomenten | Artiesten in de juiste volgorde, aantallen kloppen | A + H |
-| T-F8.3 | Nog geen luistermomenten | Nieuwe gebruiker | Melding "Nog geen luistermomenten…", geen fout | A + H |
+| T-F8.1 | Meest gedraaide platen | Seeder met luistermomenten | Top 5 in de juiste volgorde met de juiste aantallen | A ✔ + H |
+| T-F8.2 | Favoriete artiesten | Seeder met luistermomenten | Artiesten in de juiste volgorde, aantallen kloppen | A ✔ + H |
+| T-F8.3 | Nog geen luistermomenten | Nieuwe gebruiker | Melding "Nog geen luistermomenten…", geen fout | A ✔ + H |
+| T-F8.4 | Schrijfwijzen van een artiest | Platen van "beatles" en "The Beatles", allebei gedraaid | Eén artiest, met de aantallen samen | A ✔ |
+| T-F8.5 | Gelijk aantal | Drie platen die even vaak zijn gedraaid | Ze staan op alfabet, de artiesten ook | A ✔ |
 
 ### F9 – Plaat toevoegen als hij nog niet in de collectie staat (Kan: alleen als ik het bouw)
 

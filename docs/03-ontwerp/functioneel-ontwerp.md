@@ -103,8 +103,10 @@ Na het uploaden ziet de gebruiker één van deze meldingen:
 
 Ik toon twee statistieken (de keuze was vrij, afspraak uit het intakegesprek):
 
-1. **Meest gedraaide platen**: de top 5 platen met het aantal luistermomenten, als staafjes.
-2. **Favoriete artiesten**: de artiesten die de gebruiker het vaakst draait, met het aantal keer.
+1. **Meest gedraaide platen**: de top 5 platen met het aantal luistermomenten, als staafjes. Naast de titel staat de artiest.
+2. **Favoriete artiesten**: de top 5 artiesten die de gebruiker het vaakst draait, met het aantal keer. Heeft hij meer platen van dezelfde artiest, dan tellen die samen.
+
+Staan er twee gelijk, dan staan ze op alfabet.
 
 Heeft de gebruiker nog geen luistermomenten, dan staat er: "Nog geen luistermomenten. Upload een fragment om te beginnen."
 

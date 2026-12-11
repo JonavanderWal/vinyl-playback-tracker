@@ -123,7 +123,9 @@ classDiagram
         -saveListen(User, Record, recognition) array
     }
     class StatisticsController {
-        +index() View
+        +index(Request, RecordMatcher) View
+        -topArtists(Collection, RecordMatcher) Collection
+        -top(Collection) Collection
     }
     class RecordPolicy {
         +view(User, Record) bool
@@ -170,7 +172,8 @@ classDiagram
     RecognitionController ..> AuddClient
     RecognitionController ..> RecordMatcher
     RecognitionController ..> Listen
-    StatisticsController ..> Listen
+    StatisticsController ..> Record
+    StatisticsController ..> RecordMatcher
     AuddClient ..> RecognitionResult : maakt
     AuddClient ..> AuddException : gooit
     AuddException <|-- AuddUnavailableException
@@ -185,6 +188,7 @@ classDiagram
 - **`RecordPolicy`** bepaalt dat een gebruiker alleen zijn eigen platen mag zien, wijzigen en verwijderen.
 - **`AuddClient`**, **`RecognitionResult`**, de exceptions en **`AuddStub`** regelen de herkenning (zie hoofdstuk 5).
 - **`RecordMatcher`** zoekt bij een herkend nummer de passende platen in de collectie (zie hoofdstuk 6).
+- **`StatisticsController`** telt de luistermomenten per plaat en per artiest (zie 8.2).
 
 ## 5. Koppeling met Audd.io
 
@@ -410,6 +414,8 @@ Tijdens het bouwen heb ik een paar dingen anders gedaan of toegevoegd. Het ontwe
 | **Stub-scenario `no_album`** | Hiermee kan ik het scherm testen waarop de gebruiker zelf een plaat kiest. |
 | **`php/uploads.ini`** | PHP staat standaard uploads tot 2 MB toe, terwijl een fragment 10 MB mag zijn. `php artisan serve` laadt dit bestand via de `AppServiceProvider`, en geeft ook de tijdelijke map van Windows door. Op een andere webserver moet je `upload_max_filesize` en `post_max_size` zelf instellen. |
 | **Tijdzone Europe/Amsterdam** | Laravel gebruikt standaard UTC. Dan zou de tijd van een luistermoment een of twee uur verkeerd staan. |
+| **Statistieken via de platen** | De `StatisticsController` haalt de eigen platen op met het aantal luistermomenten erbij, en gebruikt de `RecordMatcher` voor de namen van artiesten. Zie 8.2. |
+| **Eigen logo** | Het Laravel-logo is vervangen door een getekende vinylplaat (SVG) met de naam "Vinyl Playback", zoals in de wireframes. Een SVG is scherp op elke grootte en er is geen los afbeeldingsbestand nodig. |
 
 ### 8.1 Waarom taalbestanden?
 
@@ -417,3 +423,11 @@ De app is helemaal in het Nederlands, maar de teksten staan op twee plekken:
 
 - **Teksten van Laravel en Breeze** vertaal ik met taalbestanden in `lang/nl`. Breeze zet teksten in de code als `__('Remember me')`. Laravel zoekt die tekst op in `lang/nl.json` en toont de vertaling. Sommige teksten, zoals de foutpagina's en "Deze gegevens kloppen niet", staan in de map `vendor`. Die code mag ik niet aanpassen, want die wordt bij een update overschreven.
 - **Mijn eigen schermen** heb ik direct in het Nederlands geschreven. De app heeft maar één taal, dus een taalbestand zou daar alleen extra werk zijn. Moet de app later ook in het Engels, dan moet ik die schermen nog ombouwen.
+
+### 8.2 Hoe ik de statistieken bereken
+
+- **Alleen eigen gegevens:** ik begin bij de platen van de ingelogde gebruiker (`$request->user()->records()`). Met `withCount('listens')` telt de database het aantal luistermomenten per plaat. Platen die nooit zijn gedraaid, doen niet mee.
+- **Artiest van de plaat:** ik tel op de artiest die de gebruiker zelf bij de plaat heeft ingevuld, niet op de naam die Audd.io teruggeeft. Dan klopt de statistiek met de collectie, ook als de gebruiker een plaat later aanpast.
+- **Schrijfwijzen samen:** "Beatles" en "The Beatles" tel ik als één artiest. Daarvoor gebruik ik `normalizeArtist()` van de `RecordMatcher`, zodat die regels maar op één plek staan. Op het scherm staat de naam van de meest gedraaide plaat van die artiest.
+- **Gelijk aantal:** dan staan ze op alfabet. Zo is de volgorde altijd hetzelfde en goed te testen.
+- **Staafjes:** gewone HTML met een breedte in procenten. De bovenste plaat is 100% en de andere staan daarmee in verhouding. Een grafiekbibliotheek is hiervoor niet nodig.
