@@ -34,15 +34,15 @@ Dit zijn alle scenario's met een **H** uit het testplan. Ik voer ze zelf uit in 
 | Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
 |---|---|---|---|---|---|
 | T-F1.1 | Een account aanmaken met `handtest@test.nl` en een zelfbedacht testwachtwoord | Ik ben ingelogd en zie Mijn collectie | 15-12-2026 | Geslaagd | Account aanmaken lukte. Daarna zag ik Mijn collectie en kon ik platen toevoegen. |
-| T-F3.9 | Naar Mijn collectie kijken | "Je collectie is nog leeg. Voeg je eerste plaat toe." | | | |
-| T-F8.3 | Op Statistieken klikken | "Nog geen luistermomenten. Upload een fragment om te beginnen." | | | |
+| T-F3.9 | Naar Mijn collectie kijken | "Je collectie is nog leeg. Voeg je eerste plaat toe." | 15-12-2026 | Geslaagd | Ik zag de melding "Je collectie is nog leeg. Voeg je eerste plaat toe." |
+| T-F8.3 | Op Statistieken klikken | "Nog geen luistermomenten. Upload een fragment om te beginnen." | 15-12-2026 | Geslaagd | Ik zag de melding "Nog geen luistermomenten. Upload een fragment om te beginnen." |
 | T-F7.9 | Mijn fragment uploaden, terwijl ik nog geen platen heb | "Deze plaat staat nog niet in je collectie". Bij Statistieken staat nog niets | | | |
 | T-F3.1 | Een plaat toevoegen: Thriller, Michael Jackson, 1982, Pop, Goed | De plaat staat in de lijst met alle gegevens | 15-12-2026 | Geslaagd | De plaat toevoegen lukte en de plaat stond in de lijst. |
-| T-F3.3 | Nog een plaat toevoegen, met artiest Queen: (a) titel leeg laten, (b) alleen een spatie als titel | (a) De browser vraagt om het veld in te vullen. (b) De app meldt "Titel is verplicht" en Queen blijft staan. Er komt geen plaat bij | 15-12-2026 | Deels getest | (a) Zonder titel kon ik de plaat niet opslaan. (b) Nog niet getest. |
+| T-F3.3 | Nog een plaat toevoegen, met artiest Queen: (a) titel leeg laten, (b) alleen een spatie als titel | (a) De browser vraagt om het veld in te vullen. (b) De app meldt "Titel is verplicht" en Queen blijft staan. Er komt geen plaat bij | 15-12-2026 | Geslaagd | (a) Zonder titel kon ik de plaat niet opslaan. (b) Met alleen een spatie als titel kreeg ik "Titel is verplicht". |
 | T-F3.7 | Thriller bewerken: genre veranderen in Disco | In de lijst staat Disco | 15-12-2026 | Geslaagd | Het genre veranderen lukte en het nieuwe genre stond goed in de lijst. |
 | T-F4.1 | Mijn mp3-fragment uploaden | Het resultaat verschijnt: Billie Jean van Michael Jackson, herkend en opgeslagen | | | |
 | T-F3.8 | Bij Statistieken kijken (Thriller 1×). Daarna Thriller verwijderen en bevestigen, en opnieuw bij Statistieken kijken | De plaat is weg en het luistermoment ook | | | |
-| T-F1.8 | Uitloggen, inloggen met een fout wachtwoord, en naar `/bestaat-niet` gaan. Ook Profiel en de andere schermen bekijken | Alle teksten, meldingen en foutpagina's zijn Nederlands | 15-12-2026 | Deels getest | Bij een fout wachtwoord kreeg ik de melding "Deze gegevens kloppen niet." Alle teksten waren Nederlands. Zie `schermafbeeldingen/T-F1.8-fout-wachtwoord.png`. Nog bevestigen: de foutpagina van `/bestaat-niet`. |
+| T-F1.8 | Uitloggen, inloggen met een fout wachtwoord, en naar `/bestaat-niet` gaan. Ook Profiel en de andere schermen bekijken | Alle teksten, meldingen en foutpagina's zijn Nederlands | 15-12-2026 | Geslaagd | Bij een fout wachtwoord kreeg ik de melding "Deze gegevens kloppen niet." Alle teksten waren Nederlands. De pagina `/bestaat-niet` gaf "404 – Pagina niet gevonden". Zie `schermafbeeldingen/T-F1.8-fout-wachtwoord.png` en `schermafbeeldingen/T-F1.8-pagina-niet-gevonden.png`. |
 
 Het uploaden (T-F7.9, T-F4.1 en T-F3.8) doe ik later: op school kon ik geen fragment opnemen.
 
