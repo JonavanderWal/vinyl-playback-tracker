@@ -19,9 +19,27 @@ Ik bouw deze app alleen, in 6 weken, als proefexamen, en lever hem op aan mijn d
 | `tools/` | Scripts voor de PDF's, de backlog en het takenbord |
 | `CLAUDE.md`, `AGENTS.md` | Projectcontext voor een AI-assistent (doel, stand van zaken, afspraken, werkwijze) |
 
+## Installeren en starten
+
+Je hebt PHP 8.3 of hoger nodig (ik gebruik [Laravel Herd](https://herd.laravel.com)) en Composer. Een npm-build is niet nodig: Tailwind en Alpine.js komen via een CDN.
+
+```
+composer install
+copy .env.example .env           # op macOS of Linux: cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed       # maakt de SQLite-database en vult hem met testdata
+php artisan serve                # de app staat op http://127.0.0.1:8000
+```
+
+Bij `migrate` vraagt Laravel of hij het databasebestand mag aanmaken: kies `yes`.
+
+Testaccounts na de seeder: `jona@test.nl` en `test@test.nl`, wachtwoord `password`.
+
+In `.env.example` staat de stub van Audd.io al aan, dus je hebt geen API-sleutel nodig om de app te gebruiken.
+
 ## Audd.io testen zonder API-sleutel
 
-In `.env` kan ik een stub van Audd.io aanzetten. De app stuurt dan geen echt verzoek, maar krijgt een vast vast antwoord terug uit `resources/audd-stub`.
+In `.env` kan ik een stub van Audd.io aanzetten. De app stuurt dan geen echt verzoek, maar krijgt een vast antwoord terug uit `resources/audd-stub`.
 
 ```
 AUDD_STUB=true

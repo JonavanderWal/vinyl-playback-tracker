@@ -16,19 +16,19 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 - Week 5: de bouwtaken (21–33) zijn af. Het hele proces werkt: inloggen, platen beheren, fragment uploaden, herkennen, koppelen aan een plaat en het luistermoment opslaan.
 - Week 6: de statistieken (35, 36), het eigen logo en versie 2 van het functioneel ontwerp (afwijkingen van de wireframes) zijn af.
 - **Handmatig testen (38) is af** (15-12-2026): alle 23 scenario's geslaagd, zie `docs/04-testen/handmatige-tests.md` met schermafbeeldingen in `docs/04-testen/schermafbeeldingen`. Jona deed er 17 zelf in Google Chrome; de 6 tests van groep 3 (stub-scenario's) deed de AI op zijn verzoek. Testbestanden staan in de map `testbestanden` (niet in Git).
-- **Nog te doen (± 21 uur), in deze volgorde:**
-  1. Peer review (37, Jona met een medestudent; snel regelen). De tussentijdse demo (34) doet Jona zelf.
-  2. Testrapport (39), met de resultaten uit de automatische tests en `handmatige-tests.md`, en het verbeterdocument (40). Jona bespreekt het verbeterdocument met de docent; de afgesproken punten zijn taak 41.
-  3. Echte Audd.io testen (43): Jona maakt de gratis sleutel aan. Dit kan los van de rest.
-  4. Code opschonen (42).
-  5. Eindpresentatie voorbereiden en geven (44, 45) en het reflectieverslag (46).
+- **Peer review (37) is af** (15-12-2026) met Arend Zaag (SportConnect): `docs/07-reflectie/peer-review-gegeven.md` en `peer-review-ontvangen.md`. De AI schreef de gegeven review met Jona; Jona probeerde de app zelf uit. Arend gaf 8× Goed en 1× Kan beter (leeg formulier na de herkenning).
+- **Nog te doen (± 18 uur), in deze volgorde:**
+  1. Testrapport (39), met de resultaten uit de automatische tests en `handmatige-tests.md`, en het verbeterdocument (40). Jona bespreekt het verbeterdocument met de docent; de afgesproken punten zijn taak 41.
+  2. Echte Audd.io testen (43): Jona maakt de gratis sleutel aan. Dit kan los van de rest.
+  3. Code opschonen (42).
+  4. Eindpresentatie voorbereiden en geven (44, 45) en het reflectieverslag (46).
 - De actuele status per taak staat in `docs/02-projectplan/backlog.csv` en op het takenbord. Wat er per week gebeurde, staat in `docs/logs/projectlogboek.md`.
 
 ## Wat de opdracht vraagt voor de laatste producten (week 6)
 
 Samenvatting in eigen woorden. De volledige opdracht is een Word-bestand van Jona (`Proefexamen – Vinyl Playback Tracker.docx`, in de map Downloads); vraag erom als iets onduidelijk is. Let op: de opdracht gaat uit van 8 weken en "VinylVault", maar wij werken met 6 weken en zonder bedachte opdrachtgever.
 
-- **Peer review (37):** Jona en een medestudent bekijken elkaars code en geven elkaar schriftelijk feedback. Gegeven én ontvangen feedback bewaren in `docs/07-reflectie`. Dit moet Jona zelf doen.
+- **Peer review (37):** Jona en een medestudent bekijken elkaars code en geven elkaar schriftelijk feedback. Gegeven én ontvangen feedback bewaren in `docs/07-reflectie`. Af.
 - **Handmatig testen (38):** alle scenario's met een H in het testplan, met datum, resultaat, bevinding en een schermafbeelding als iets fout gaat.
 - **Testrapport (39):** de resultaten van alle functionaliteiten (automatisch en handmatig) met per resultaat een conclusie. In `docs/04-testen`.
 - **Verbeterdocument (40):** feedback uit het testrapport, de peer review en het overleg. Per verbeterpunt: probleem, bron, oorzaak, oplossing, prioriteit en geschatte tijd, plus een haalbare planning. In `docs/05-verbetervoorstellen`. Jona bespreekt met de docent welke punten worden uitgevoerd; die zijn taak 41.
@@ -40,8 +40,8 @@ Samenvatting in eigen woorden. De volledige opdracht is een Word-bestand van Jon
 Haal een punt hier weg zodra het klaar is.
 
 - **Idee voor het verbeterdocument:** noemt Audd.io een ander album dan de plaat van de gebruiker (bijvoorbeeld een verzamelalbum), dan zegt de app dat de plaat niet in de collectie staat, ook als de gebruiker wel platen van die artiest heeft. Dat volgt het ontwerp. Mogelijke verbetering: de gebruiker dan laten kiezen uit zijn platen van die artiest.
-- **Idee voor het verbeterdocument:** een sleepvak bij Fragment uploaden, zoals in de wireframe. Nu is het een gewoon bestandsveld.
-- **Verbeterpunt van Jona (uit het handmatig testen, 15-12-2026):** na de herkenning opent Plaat toevoegen een leeg formulier. Jona wil dat titel, artiest en jaar van het herkende nummer al zijn ingevuld, zodat je meteen op Opslaan kunt klikken en toch nog iets kunt aanpassen. Dit is een deel van F9 (Kan). Komt in het verbeterdocument (40). Ook genoteerd als bevinding in `handmatige-tests.md`.
+- **Verbeterpunt voor het verbeterdocument:** een sleepvak bij Fragment uploaden, zoals in de wireframe. Nu is het een gewoon bestandsveld. Ook genoemd door Arend in de peer review; Jona vindt het een goede toevoeging.
+- **Verbeterpunt van Jona (uit het handmatig testen, 15-12-2026):** na de herkenning opent Plaat toevoegen een leeg formulier. Jona wil dat titel, artiest en jaar van het herkende nummer al zijn ingevuld, zodat je meteen op Opslaan kunt klikken en toch nog iets kunt aanpassen. Dit is een deel van F9 (Kan). Komt in het verbeterdocument (40). Ook genoteerd als bevinding in `handmatige-tests.md`, en genoemd door Arend in de peer review (bron: handmatig testen én peer review).
 - **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het functioneel ontwerp, het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag.
 
 ## Afspraken met de docent

@@ -127,6 +127,8 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Het Laravel-logo vervangen door een eigen logo: een getekende vinylplaat met de naam "Vinyl Playback", zoals in mijn wireframes.
 - De wireframes vergeleken met de gebouwde schermen, en versie 2 van het functioneel ontwerp gemaakt met alle verschillen en de reden erbij.
 - Handmatig getest volgens het testplan (38): alle 23 scenario's met een H, in Google Chrome. Alle tests zijn geslaagd. De resultaten, met datum en schermafbeeldingen, staan in `docs/04-testen/handmatige-tests.md`. 17 tests heb ik zelf gedaan; de 6 tests met de stub-scenario's heeft de AI-assistent op mijn verzoek uitgevoerd.
+- Peer review (37) met Arend Zaag. Ik heb zijn app SportConnect uitgeprobeerd en zijn code beoordeeld met de checklist uit de hulpbronnen (`docs/07-reflectie/peer-review-gegeven.md`). De AI-assistent heeft de code met mij doorgenomen en een paar controles in de browser gedaan. Arend heeft mijn app beoordeeld (`docs/07-reflectie/peer-review-ontvangen.md`). Op 15-12-2026 hebben we de reviews besproken.
+- Naar aanleiding van de review van Arend installatiestappen in de README gezet.
 
 **Keuzes die ik heb gemaakt**
 - Ook bij de artiesten een top 5, net als bij de platen.
@@ -141,9 +143,11 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - **Geen fragment op school:** de uploadtests kon ik eerst niet doen. Opgelost door ze later te doen. Voor de meeste uploadtests is elk geluidsbestand goed, want de stub luistert niet naar het geluid.
 - **Elk fragment gaf hetzelfde antwoord:** dat vond ik eerst vreemd. De stub kijkt niet naar het fragment, maar naar de regel `AUDD_STUB_SCENARIO` in `.env`. Het omzetten daarvan vond ik lastig, dus die zes tests heeft de AI-assistent uitgevoerd. Dat staat ook zo in de testlijst.
 - **Bevinding:** na de herkenning opent Plaat toevoegen een leeg formulier. Dat klopt met het ontwerp (F9 is niet gebouwd), maar ik wil dat titel, artiest en jaar al zijn ingevuld. Dit komt in het verbeterdocument.
+- **Zijn app starten:** bij `composer setup` mislukte `npm run build` door dezelfde blokkade van Windows als in week 5. De rest van de installatie was wel gelukt, dus ik kon gewoon verder.
+- **Feedback van Arend:** hij moest eerst zelf een `.env` aanmaken, omdat er geen installatiestappen in mijn README stonden. Opgelost door ze toe te voegen. Zijn andere punten (leeg formulier na de herkenning, sleepvak) had ik zelf al gevonden of genoteerd; die komen in het verbeterdocument.
 - GitHub toont bij mijn commits de naam van mijn tweede account (jonavdwal), omdat mijn e-mailadres daarbij hoort. In Git staan ze op naam van JonavanderWal. Ik laat dit zo, want beide accounts zijn van mij.
 
-**Stand:** 119 tests slagen, en alle 23 handmatige tests zijn geslaagd.
+**Stand:** 119 tests slagen, alle 23 handmatige tests zijn geslaagd en de peer review is af.
 
 ---
 
