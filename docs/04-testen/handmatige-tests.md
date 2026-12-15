@@ -66,7 +66,9 @@ Na deze groep zet ik het scenario terug op `match`.
 | Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
 |---|---|---|---|---|---|
 | T-T3 | `git ls-files .env` en `git log --all --oneline -- .env` uitvoeren, en op GitHub in `.env.example` kijken | Beide opdrachten geven niets terug. In `.env.example` is de sleutel leeg | 15-12-2026 | Geslaagd | `git ls-files .env` en `git log --all --oneline -- .env` gaven allebei niets terug, dus `.env` staat niet in Git en heeft er nooit in gestaan. Zie `schermafbeeldingen/T-T3-env-niet-in-git.png`. In `.env.example` op GitHub staat achter `AUDD_API_TOKEN=` niets. |
-| T-T6 | Op GitHub de branches en de commits bekijken | Een branch per taak en duidelijke commitberichten | | | |
+| T-T6 | Op GitHub de branches en de commits bekijken | Een branch per taak en duidelijke commitberichten | 15-12-2026 | Geslaagd | Er is een branch per taak en alle namen zijn duidelijk. De commitberichten zijn allemaal duidelijk en in het Nederlands. Zie `schermafbeeldingen/T-T6-github-repository.png`. |
+
+**Conclusie groep 4:** beide tests geslaagd.
 
 ## Wat ik nu niet test
 
