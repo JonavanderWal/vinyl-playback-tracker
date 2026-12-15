@@ -1,0 +1,75 @@
+# Handmatige tests – Vinyl Playback Tracker
+
+Gemaakt door: Jona van der Wal · Docent: Glenn · Hoort bij: testplan versie 2
+
+Dit zijn alle scenario's met een **H** uit het testplan. Ik voer ze zelf uit in de browser, in deze volgorde. Zo kloppen de aantallen en hoef ik de testdata tussendoor niet opnieuw te vullen. De conclusies komen in het testrapport.
+
+- **Resultaat:** geslaagd of niet geslaagd.
+- **Wat ik zag:** kort, in mijn eigen woorden. Gaat er iets fout, dan maak ik een schermafbeelding.
+
+## Voorbereiding
+
+| Onderdeel | Waarde |
+|---|---|
+| App starten | `php artisan serve`, daarna http://127.0.0.1:8000 |
+| Browser en versie | |
+| Testgebruikers | `jona@test.nl` en `test@test.nl`, wachtwoord `password` |
+| Audd.io | De stub (`AUDD_STUB=true`). Die geeft vaste antwoorden, dus het maakt niet uit welk nummer er in het fragment zit |
+| Testbestanden | Map `testbestanden` (staat niet in Git): een eigen mp3-fragment, `te-groot.wav` en `geen-audio.pdf` |
+
+## Groep 1 – Inloggen en statistieken (jona@test.nl)
+
+| Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
+|---|---|---|---|---|---|
+| T-F1.4 | Inloggen met `jona@test.nl` en `password` | Ik zie Mijn collectie met 5 platen | 15-12-2026 | Geslaagd | Inloggen lukte. Ik zag Mijn collectie met de 5 platen van jona@test.nl. |
+| T-F8.1 | Op Statistieken klikken en naar de platen kijken | Thriller 12×, Abbey Road 7×, Rumours 6×, Bad 3×, Kind of Blue 2×. De staafjes passen bij de aantallen | 15-12-2026 | Geslaagd | De platen en de aantallen klopten. |
+| T-F8.2 | Naar de favoriete artiesten kijken | Michael Jackson 15, The Beatles 7, Fleetwood Mac 6, Miles Davis 2 | 15-12-2026 | Geslaagd | De favoriete artiesten stonden erbij. |
+| T-F3.10 | Bij Mijn collectie zoeken op `beatles` | Alleen Abbey Road staat in de lijst | 15-12-2026 | Geslaagd | Zoeken op "beatles" werkte: alleen Abbey Road stond in de lijst. |
+| T-F1.7 | Uitloggen via het menu onder mijn naam, daarna zelf naar `/records` gaan | Ik kom op het inlogscherm, ook bij `/records` | 15-12-2026 | Geslaagd | Na het uitloggen ging ik zelf naar /records. Ik kwam op de inlogpagina terecht, niet op een andere pagina. |
+
+**Conclusie groep 1:** alle 5 tests geslaagd. Er zijn geen fouten gevonden.
+
+## Groep 2 – Nieuw account en platen beheren
+
+| Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
+|---|---|---|---|---|---|
+| T-F1.1 | Een account aanmaken met `handtest@test.nl` en een zelfbedacht testwachtwoord | Ik ben ingelogd en zie Mijn collectie | | | |
+| T-F3.9 | Naar Mijn collectie kijken | "Je collectie is nog leeg. Voeg je eerste plaat toe." | | | |
+| T-F8.3 | Op Statistieken klikken | "Nog geen luistermomenten. Upload een fragment om te beginnen." | | | |
+| T-F7.9 | Mijn fragment uploaden, terwijl ik nog geen platen heb | "Deze plaat staat nog niet in je collectie". Bij Statistieken staat nog niets | | | |
+| T-F3.1 | Een plaat toevoegen: Thriller, Michael Jackson, 1982, Pop, Goed | De plaat staat in de lijst met alle gegevens | | | |
+| T-F3.3 | Nog een plaat toevoegen, met artiest Queen: (a) titel leeg laten, (b) alleen een spatie als titel | (a) De browser vraagt om het veld in te vullen. (b) De app meldt "Titel is verplicht" en Queen blijft staan. Er komt geen plaat bij | | | |
+| T-F3.7 | Thriller bewerken: genre veranderen in Disco | In de lijst staat Disco | | | |
+| T-F4.1 | Mijn mp3-fragment uploaden | Het resultaat verschijnt: Billie Jean van Michael Jackson, herkend en opgeslagen | | | |
+| T-F3.8 | Bij Statistieken kijken (Thriller 1×). Daarna Thriller verwijderen en bevestigen, en opnieuw bij Statistieken kijken | De plaat is weg en het luistermoment ook | | | |
+| T-F1.8 | Uitloggen, inloggen met een fout wachtwoord, en naar `/bestaat-niet` gaan. Ook Profiel en de andere schermen bekijken | Alle teksten, meldingen en foutpagina's zijn Nederlands | | | |
+
+## Groep 3 – Herkennen en foutmeldingen
+
+Voor sommige tests verander ik in `.env` de regel `AUDD_STUB_SCENARIO`. Na het opslaan herstart `php artisan serve` vanzelf.
+
+| Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
+|---|---|---|---|---|---|
+| T-F6.1 | Scenario `match`. Inloggen met `test@test.nl` en een fragment uploaden | "Herkend en opgeslagen" bij Thriller, met de juiste datum en tijd | | | |
+| T-F7.2 | `te-groot.wav` uploaden | "Het bestand is te groot. Het mag maximaal 10 MB zijn." | | | |
+| T-F7.3 | `geen-audio.pdf` uploaden (kies in het venster eerst "Alle bestanden") | "Dit bestand kan niet worden gebruikt. Kies een mp3, wav of m4a van maximaal 10 MB." | | | |
+| T-F7.1 | Scenario `no_match`, een fragment uploaden | "Geen nummer herkend…". Bij Statistieken komt er niets bij | | | |
+| T-F7.5 | Scenario `unavailable`, een fragment uploaden | "De herkenning is nu niet beschikbaar. Probeer het later opnieuw." | | | |
+| T-F6.4 | Scenario `no_album`. Inloggen met `jona@test.nl`, een fragment uploaden en Bad kiezen | Ik kan kiezen uit Bad en Thriller. Daarna staat Bad bij Statistieken op 4× | | | |
+
+Na deze groep zet ik het scenario terug op `match`.
+
+## Groep 4 – Controles van de repository
+
+| Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
+|---|---|---|---|---|---|
+| T-T3 | `git ls-files .env` en `git log --all --oneline -- .env` uitvoeren, en op GitHub in `.env.example` kijken | Beide opdrachten geven niets terug. In `.env.example` is de sleutel leeg | | | |
+| T-T6 | Op GitHub de branches en de commits bekijken | Een branch per taak en duidelijke commitberichten | | | |
+
+## Wat ik nu niet test
+
+| Nr | Waarom niet |
+|---|---|
+| T-F5.3 | Het testscript is al getest met elk stub-scenario |
+| T-F9.1, T-F9.2 en T-F10.1 | F9 en F10 hebben prioriteit Kan en zijn niet gebouwd |
+| T-T9 (echte Audd.io) | Hoort bij taak 43, met de echte API-sleutel |
