@@ -40,11 +40,13 @@ Dit zijn alle scenario's met een **H** uit het testplan. Ik voer ze zelf uit in 
 | T-F3.1 | Een plaat toevoegen: Thriller, Michael Jackson, 1982, Pop, Goed | De plaat staat in de lijst met alle gegevens | 15-12-2026 | Geslaagd | De plaat toevoegen lukte en de plaat stond in de lijst. |
 | T-F3.3 | Nog een plaat toevoegen, met artiest Queen: (a) titel leeg laten, (b) alleen een spatie als titel | (a) De browser vraagt om het veld in te vullen. (b) De app meldt "Titel is verplicht" en Queen blijft staan. Er komt geen plaat bij | 15-12-2026 | Geslaagd | (a) Zonder titel kon ik de plaat niet opslaan. (b) Met alleen een spatie als titel kreeg ik "Titel is verplicht". |
 | T-F3.7 | Thriller bewerken: genre veranderen in Disco | In de lijst staat Disco | 15-12-2026 | Geslaagd | Het genre veranderen lukte en het nieuwe genre stond goed in de lijst. |
-| T-F4.1 | Mijn mp3-fragment uploaden | Het resultaat verschijnt: Billie Jean van Michael Jackson, herkend en opgeslagen | | | |
-| T-F3.8 | Bij Statistieken kijken (Thriller 1×). Daarna Thriller verwijderen en bevestigen, en opnieuw bij Statistieken kijken | De plaat is weg en het luistermoment ook | | | |
+| T-F4.1 | Mijn mp3-fragment uploaden | Het resultaat verschijnt: Billie Jean van Michael Jackson, herkend en opgeslagen | 15-12-2026 | Geslaagd | Eerst Thriller van Michael Jackson toegevoegd. Daarna mijn eigen mp3 geüpload: het nummer werd herkend en het luistermoment werd opgeslagen bij Thriller. |
+| T-F3.8 | Bij Statistieken kijken (Thriller 1×). Daarna Thriller verwijderen en bevestigen, en opnieuw bij Statistieken kijken | De plaat is weg en het luistermoment ook | 15-12-2026 | Geslaagd | Bij Statistieken ging Thriller omhoog naar 1×. Na het verwijderen van Thriller waren de plaat en het luistermoment weg. |
 | T-F1.8 | Uitloggen, inloggen met een fout wachtwoord, en naar `/bestaat-niet` gaan. Ook Profiel en de andere schermen bekijken | Alle teksten, meldingen en foutpagina's zijn Nederlands | 15-12-2026 | Geslaagd | Bij een fout wachtwoord kreeg ik de melding "Deze gegevens kloppen niet." Alle teksten waren Nederlands. De pagina `/bestaat-niet` gaf "404 – Pagina niet gevonden". Zie `schermafbeeldingen/T-F1.8-fout-wachtwoord.png` en `schermafbeeldingen/T-F1.8-pagina-niet-gevonden.png`. |
 
-Het uploaden (T-F7.9, T-F4.1 en T-F3.8) doe ik later: op school kon ik geen fragment opnemen.
+Het uploaden (T-F7.9, T-F4.1 en T-F3.8) heb ik later gedaan, omdat ik op school eerst geen fragment had.
+
+**Conclusie groep 2:** alle 10 tests geslaagd. Er zijn geen fouten gevonden.
 
 ## Groep 3 – Herkennen en foutmeldingen
 
