@@ -4,6 +4,8 @@ Gemaakt door: Jona van der Wal · Docent: Glenn · Hoort bij: testplan versie 2
 
 Dit zijn alle scenario's met een **H** uit het testplan. Ik voer ze zelf uit in de browser, in deze volgorde. Zo kloppen de aantallen en hoef ik de testdata tussendoor niet opnieuw te vullen. De conclusies komen in het testrapport.
 
+**Uitkomst:** alle 23 tests zijn geslaagd. Ik heb er 17 zelf uitgevoerd; de 6 tests van groep 3 heeft de AI-assistent op mijn verzoek uitgevoerd (zie groep 3). Er zijn geen fouten gevonden. Wel is er één bevinding buiten de scenario's, met een verbeterpunt (zie onderaan).
+
 - **Resultaat:** geslaagd of niet geslaagd.
 - **Wat ik zag:** kort, in mijn eigen woorden. Gaat er iets fout, dan maak ik een schermafbeelding.
 
@@ -52,16 +54,20 @@ Het uploaden (T-F7.9, T-F4.1 en T-F3.8) heb ik later gedaan, omdat ik op school 
 
 Voor sommige tests verander ik in `.env` de regel `AUDD_STUB_SCENARIO`. Na het opslaan herstart `php artisan serve` vanzelf.
 
+**Let op:** deze zes tests heeft de AI-assistent (Claude) op mijn verzoek uitgevoerd, in de browser die in de Claude-app zit. Ik vond het lastig om zelf steeds het scenario in `.env` om te zetten. De AI zette het scenario om, uploadde `reserve-fragment.wav`, `te-groot.wav` en `geen-audio.pdf` via het formulier en maakte bij elke test een schermafbeelding. De bestanden zijn met een script in het bestandsveld gezet, dus niet via het venster van Windows.
+
 | Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
 |---|---|---|---|---|---|
-| T-F6.1 | Scenario `match`. Inloggen met `test@test.nl` en een fragment uploaden | "Herkend en opgeslagen" bij Thriller, met de juiste datum en tijd | | | |
-| T-F7.2 | `te-groot.wav` uploaden | "Het bestand is te groot. Het mag maximaal 10 MB zijn." | | | |
-| T-F7.3 | `geen-audio.pdf` uploaden (kies in het venster eerst "Alle bestanden") | "Dit bestand kan niet worden gebruikt. Kies een mp3, wav of m4a van maximaal 10 MB." | | | |
-| T-F7.1 | Scenario `no_match`, een fragment uploaden | "Geen nummer herkend…". Bij Statistieken komt er niets bij | | | |
-| T-F7.5 | Scenario `unavailable`, een fragment uploaden | "De herkenning is nu niet beschikbaar. Probeer het later opnieuw." | | | |
-| T-F6.4 | Scenario `no_album`. Inloggen met `jona@test.nl`, een fragment uploaden en Bad kiezen | Ik kan kiezen uit Bad en Thriller. Daarna staat Bad bij Statistieken op 4× | | | |
+| T-F6.1 | Scenario `match`. Inloggen met `test@test.nl` en een fragment uploaden | "Herkend en opgeslagen" bij Thriller, met de juiste datum en tijd | 15-12-2026 | Geslaagd | Ingelogd als test@test.nl, scenario `match`. Melding "Herkend en opgeslagen": het luistermoment is opgeslagen bij Thriller op 15-12-2026 om 12:50, de juiste datum en tijd. Zie `schermafbeeldingen/T-F6.1-herkend-en-opgeslagen.jpg`. |
+| T-F7.2 | `te-groot.wav` uploaden | "Het bestand is te groot. Het mag maximaal 10 MB zijn." | 15-12-2026 | Geslaagd | `te-groot.wav` (11,4 MB) gaf de melding "Het bestand is te groot. Het mag maximaal 10 MB zijn." Zie `schermafbeeldingen/T-F7.2-te-groot.jpg`. |
+| T-F7.3 | `geen-audio.pdf` uploaden (kies in het venster eerst "Alle bestanden") | "Dit bestand kan niet worden gebruikt. Kies een mp3, wav of m4a van maximaal 10 MB." | 15-12-2026 | Geslaagd | `geen-audio.pdf` gaf de melding "Dit bestand kan niet worden gebruikt. Kies een mp3, wav of m4a van maximaal 10 MB." Zie `schermafbeeldingen/T-F7.3-geen-audio.jpg`. |
+| T-F7.1 | Scenario `no_match`, een fragment uploaden | "Geen nummer herkend…". Bij Statistieken komt er niets bij | 15-12-2026 | Geslaagd | Scenario `no_match`. Melding "Geen nummer herkend. Probeer een langer fragment of neem dichter bij de speaker op." Bij Statistieken bleef Thriller op 1×. Zie `schermafbeeldingen/T-F7.1-geen-nummer-herkend.jpg`. |
+| T-F7.5 | Scenario `unavailable`, een fragment uploaden | "De herkenning is nu niet beschikbaar. Probeer het later opnieuw." | 15-12-2026 | Geslaagd | Scenario `unavailable`. Melding "De herkenning is nu niet beschikbaar. Probeer het later opnieuw." Zie `schermafbeeldingen/T-F7.5-niet-beschikbaar.jpg`. |
+| T-F6.4 | Scenario `no_album`. Inloggen met `jona@test.nl`, een fragment uploaden en Bad kiezen | Ik kan kiezen uit Bad en Thriller. Daarna staat Bad bij Statistieken op 4× | 15-12-2026 | Geslaagd | Ingelogd als jona@test.nl, scenario `no_album`. De vraag "Bij welke plaat hoort dit nummer?" met de keuze uit Bad en Thriller. Na het kiezen van Bad: "Herkend en opgeslagen" bij Bad. Bij Statistieken stond Bad op 4× en Michael Jackson op 16. Zie `schermafbeeldingen/T-F6.4-plaat-kiezen.jpg` en `T-F6.4-opgeslagen-bij-bad.jpg`. |
 
-Na deze groep zet ik het scenario terug op `match`.
+Na deze groep is het scenario teruggezet op `match`.
+
+**Conclusie groep 3:** alle 6 tests geslaagd. Er zijn geen fouten gevonden.
 
 ## Groep 4 – Controles van de repository
 

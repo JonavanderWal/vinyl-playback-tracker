@@ -50,14 +50,14 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F1.1 | Account aanmaken | Vul naam, e-mail en twee keer hetzelfde wachtwoord in, klik op Registreren | Account bestaat, gebruiker is ingelogd en ziet Mijn collectie | A ✔ + H |
+| T-F1.1 | Account aanmaken | Vul naam, e-mail en twee keer hetzelfde wachtwoord in, klik op Registreren | Account bestaat, gebruiker is ingelogd en ziet Mijn collectie | A ✔ + H ✔ |
 | T-F1.2 | E-mail al in gebruik | Registreer met jona@test.nl | Melding "Dit e-mailadres is al in gebruik", geen nieuw account | A ✔ |
 | T-F1.3 | Wachtwoorden verschillen | Vul twee verschillende wachtwoorden in | Melding bij het wachtwoordveld, geen account | A ✔ |
-| T-F1.4 | Inloggen met juiste gegevens | Log in als gebruiker A | Gebruiker ziet Mijn collectie | A ✔ + H |
+| T-F1.4 | Inloggen met juiste gegevens | Log in als gebruiker A | Gebruiker ziet Mijn collectie | A ✔ + H ✔ |
 | T-F1.5 | Inloggen met fout wachtwoord | Log in met een fout wachtwoord | Melding "Deze gegevens kloppen niet", niet ingelogd | A ✔ |
 | T-F1.6 | Pagina zonder in te loggen | Ga naar /records zonder in te loggen | Doorgestuurd naar het inlogscherm | A ✔ |
-| T-F1.7 | Uitloggen | Klik op Uitloggen | Terug naar het inlogscherm, /records niet meer bereikbaar | A ✔ + H |
-| T-F1.8 | Alles in het Nederlands | Open de schermen voor accounts, vul iets verkeerd in en open een pagina die niet bestaat | Alle teksten, meldingen en foutpagina's zijn Nederlands | A ✔ + H |
+| T-F1.7 | Uitloggen | Klik op Uitloggen | Terug naar het inlogscherm, /records niet meer bereikbaar | A ✔ + H ✔ |
+| T-F1.8 | Alles in het Nederlands | Open de schermen voor accounts, vul iets verkeerd in en open een pagina die niet bestaat | Alle teksten, meldingen en foutpagina's zijn Nederlands | A ✔ + H ✔ |
 
 ### F2 – Alleen eigen gegevens zien
 
@@ -74,22 +74,22 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F3.1 | Plaat toevoegen | Vul titel, artiest, jaar, genre en conditie in, klik op Opslaan | Plaat staat in de lijst met alle gegevens | A ✔ + H |
+| T-F3.1 | Plaat toevoegen | Vul titel, artiest, jaar, genre en conditie in, klik op Opslaan | Plaat staat in de lijst met alle gegevens | A ✔ + H ✔ |
 | T-F3.2 | Alleen verplichte velden | Vul alleen titel en artiest in | Plaat wordt opgeslagen | A ✔ |
-| T-F3.3 | Titel leeg | Laat titel leeg | Melding "Titel is verplicht", niets opgeslagen, ingevulde velden blijven staan | A ✔ + H |
+| T-F3.3 | Titel leeg | Laat titel leeg | Melding "Titel is verplicht", niets opgeslagen, ingevulde velden blijven staan | A ✔ + H ✔ |
 | T-F3.4 | Ongeldig jaar | Vul 1800 of een jaar in de toekomst in | Melding bij het jaar, niets opgeslagen | A ✔ |
 | T-F3.5 | Ongeldige conditie | Stuur een conditie die niet in de lijst staat | Melding, niets opgeslagen | A ✔ |
 | T-F3.6 | Te lange titel | Vul een titel van 300 tekens in | Melding "maximaal 255 tekens" | A ✔ |
-| T-F3.7 | Plaat bewerken | Wijzig het genre van Thriller | Nieuw genre staat in de lijst | A ✔ + H |
-| T-F3.8 | Plaat verwijderen | Verwijder een plaat en bevestig | Plaat is weg, en ook de luistermomenten van die plaat | A ✔ + H |
-| T-F3.9 | Lege collectie | Log in als nieuwe gebruiker | Melding "Je collectie is nog leeg…" | A ✔ + H |
-| T-F3.10 | Zoeken | Zoek op "beatles" | Alleen Abbey Road staat in de lijst | A ✔ + H |
+| T-F3.7 | Plaat bewerken | Wijzig het genre van Thriller | Nieuw genre staat in de lijst | A ✔ + H ✔ |
+| T-F3.8 | Plaat verwijderen | Verwijder een plaat en bevestig | Plaat is weg, en ook de luistermomenten van die plaat | A ✔ + H ✔ |
+| T-F3.9 | Lege collectie | Log in als nieuwe gebruiker | Melding "Je collectie is nog leeg…" | A ✔ + H ✔ |
+| T-F3.10 | Zoeken | Zoek op "beatles" | Alleen Abbey Road staat in de lijst | A ✔ + H ✔ |
 
 ### F4 – Fragment uploaden
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F4.1 | Geldig mp3-fragment | Upload het mp3-fragment | Fragment wordt verstuurd, resultaatmelding verschijnt | A ✔ + H |
+| T-F4.1 | Geldig mp3-fragment | Upload het mp3-fragment | Fragment wordt verstuurd, resultaatmelding verschijnt | A ✔ + H ✔ |
 | T-F4.2 | wav en m4a | Upload een wav- en een m4a-bestand | Beide worden geaccepteerd | A ✔ |
 | T-F4.3 | Geen bestand gekozen | Klik op Herkennen zonder bestand | Melding "Kies een fragment" | A ✔ |
 
@@ -105,10 +105,10 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F6.1 | Precies één plaat past | Gebruiker B heeft alleen Thriller, stub-antwoord `match` | Luistermoment automatisch opgeslagen bij Thriller, melding "Herkend en opgeslagen" | A ✔ + H |
+| T-F6.1 | Precies één plaat past | Gebruiker B heeft alleen Thriller, stub-antwoord `match` | Luistermoment automatisch opgeslagen bij Thriller, melding "Herkend en opgeslagen" | A ✔ + H ✔ |
 | T-F6.2 | Albumnaam wijkt af | Plaat heet "Thriller", Audd.io zegt "Thriller (Remastered)" | Toch gekoppeld aan Thriller | A ✔ |
 | T-F6.3 | Artiest met "The" | Plaat van "Beatles", Audd.io zegt "The Beatles" | Toch gekoppeld | A ✔ |
-| T-F6.4 | Meerdere platen passen | Audd.io geeft geen album, A heeft Thriller en Bad | Gebruiker krijgt een keuzelijst; na kiezen is het luistermoment opgeslagen | A ✔ + H |
+| T-F6.4 | Meerdere platen passen | Audd.io geeft geen album, A heeft Thriller en Bad | Gebruiker krijgt een keuzelijst; na kiezen is het luistermoment opgeslagen | A ✔ + H ✔ |
 | T-F6.5 | Gegevens in het luistermoment | Na T-F6.1 | Luistermoment heeft de herkende titel, artiest, album en de tijd | A ✔ |
 | T-F6.6 | Normaliseren | Unit test op de RecordMatcher: hoofdletters, haakjes, leestekens, "The " | Juiste schone tekst | A ✔ |
 | T-F6.7 | Resultaat verversen of twee keer klikken | Ververs het resultaatscherm en klik nog een keer op opslaan | Er blijft maar één luistermoment | A ✔ |
@@ -117,23 +117,23 @@ Kolom **Soort**: A = geautomatiseerde test, H = handmatige test.
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F7.1 | Geen match | Stub-antwoord `no_match` | Melding "Geen nummer herkend…", geen luistermoment | A ✔ + H |
-| T-F7.2 | Te groot bestand | Upload een bestand van 12 MB | Melding over maximaal 10 MB, niets naar Audd.io verstuurd | A ✔ + H |
-| T-F7.3 | Verkeerd bestandstype | Upload een pdf | Melding "Kies een mp3, wav of m4a", niets verstuurd | A ✔ + H |
+| T-F7.1 | Geen match | Stub-antwoord `no_match` | Melding "Geen nummer herkend…", geen luistermoment | A ✔ + H ✔ |
+| T-F7.2 | Te groot bestand | Upload een bestand van 12 MB | Melding over maximaal 10 MB, niets naar Audd.io verstuurd | A ✔ + H ✔ |
+| T-F7.3 | Verkeerd bestandstype | Upload een pdf | Melding "Kies een mp3, wav of m4a", niets verstuurd | A ✔ + H ✔ |
 | T-F7.4 | Nep-mp3 | Upload een tekstbestand hernoemd naar `.mp3` | Geweigerd, want de inhoud is geen audio | A ✔ |
-| T-F7.5 | Audd.io niet bereikbaar | Stub-scenario `unavailable` | Melding "De herkenning is nu niet beschikbaar…" | A ✔ + H |
+| T-F7.5 | Audd.io niet bereikbaar | Stub-scenario `unavailable` | Melding "De herkenning is nu niet beschikbaar…" | A ✔ + H ✔ |
 | T-F7.6 | Foutmelding van Audd.io | Stub-antwoord `error` | Zelfde melding voor de gebruiker, foutcode in het log | A ✔ |
 | T-F7.7 | Serverfout of onleesbaar antwoord | HTTP 500 of HTML in plaats van JSON | Melding "niet beschikbaar", app crasht niet | A ✔ |
 | T-F7.8 | Antwoord zonder artiest of titel | Stub-antwoord met alleen een album | Afgewezen met een foutmelding | A ✔ |
-| T-F7.9 | Plaat niet in de collectie | Stub-antwoord `match`, gebruiker heeft geen Thriller | Melding "Deze plaat staat nog niet in je collectie", geen luistermoment | A ✔ + H |
+| T-F7.9 | Plaat niet in de collectie | Stub-antwoord `match`, gebruiker heeft geen Thriller | Melding "Deze plaat staat nog niet in je collectie", geen luistermoment | A ✔ + H ✔ |
 
 ### F8 – Statistieken
 
 | Nr | Scenario | Stappen | Verwacht resultaat | Soort |
 |---|---|---|---|---|
-| T-F8.1 | Meest gedraaide platen | Seeder met luistermomenten | Top 5 in de juiste volgorde met de juiste aantallen | A ✔ + H |
-| T-F8.2 | Favoriete artiesten | Seeder met luistermomenten | Artiesten in de juiste volgorde, aantallen kloppen | A ✔ + H |
-| T-F8.3 | Nog geen luistermomenten | Nieuwe gebruiker | Melding "Nog geen luistermomenten…", geen fout | A ✔ + H |
+| T-F8.1 | Meest gedraaide platen | Seeder met luistermomenten | Top 5 in de juiste volgorde met de juiste aantallen | A ✔ + H ✔ |
+| T-F8.2 | Favoriete artiesten | Seeder met luistermomenten | Artiesten in de juiste volgorde, aantallen kloppen | A ✔ + H ✔ |
+| T-F8.3 | Nog geen luistermomenten | Nieuwe gebruiker | Melding "Nog geen luistermomenten…", geen fout | A ✔ + H ✔ |
 | T-F8.4 | Schrijfwijzen van een artiest | Platen van "beatles" en "The Beatles", allebei gedraaid | Eén artiest, met de aantallen samen | A ✔ |
 | T-F8.5 | Gelijk aantal | Drie platen die even vaak zijn gedraaid | Ze staan op alfabet, de artiesten ook | A ✔ |
 
@@ -162,16 +162,16 @@ Deze test ik alleen als ik ze bouw. Dan voeg ik hier scenario's toe.
 |---|---|---|---|---|
 | T-T1 | Laravel-conventies | `vendor/bin/pint --test` | Geen afwijkingen | A ✔ |
 | T-T2 | Alle invoer gevalideerd | Zie T-F1.2–1.3, T-F3.3–3.6, T-F4.3, T-F7.2–7.4 | Ongeldige invoer wordt altijd geweigerd | A ✔ |
-| T-T3 | API-sleutel niet in Git | Controleer `git ls-files` en de geschiedenis op `.env` en de sleutel | `.env` en de sleutel staan niet in de repository | H |
+| T-T3 | API-sleutel niet in Git | Controleer `git ls-files` en de geschiedenis op `.env` en de sleutel | `.env` en de sleutel staan niet in de repository | H ✔ |
 | T-T3b | Geen sleutel ingesteld | Client zonder sleutel en zonder stub-modus | Foutmelding, er wordt niets verstuurd | A ✔ |
 | T-T4 | Toegestane bestanden | Zie T-F7.2–7.4 | Alleen mp3, wav, m4a tot 10 MB | A ✔ |
 | T-T5 | Fragment wordt verwijderd | Upload een fragment, controleer de opslag | Na het verzoek staat het bestand niet meer op de server, ook niet bij een fout | A ✔ |
-| T-T6 | Git-werkwijze | Bekijk de repository | Branch per taak, duidelijke commitberichten | H |
+| T-T6 | Git-werkwijze | Bekijk de repository | Branch per taak, duidelijke commitberichten | H ✔ |
 | T-T7 | Tests zonder echte API | Draai `php artisan test` zonder internet | Alle tests slagen | A |
 | T-T8 | Uitgebreide API-tests | Alle scenario's uit F5 en F7 | Elk soort antwoord is getest | A ✔ |
 | T-T9 | Stub aan en uit | `AUDD_STUB=true` met elk scenario, daarna `AUDD_STUB=false` met de echte sleutel | Vaste antwoorden van de stub zonder sleutel; met de sleutel het echte antwoord | H (✔ stub) + H (week 6, echt) |
 
-✔ = deze test bestaat al en slaagt (`tests/Feature` en `tests/Unit`). Handmatige tests (H) zonder ✔ voer ik uit in week 6; de resultaten komen in het testrapport.
+✔ = deze test bestaat al en slaagt (`tests/Feature` en `tests/Unit`). De handmatige tests (H) heb ik uitgevoerd op 15-12-2026. De resultaten staan in `handmatige-tests.md`, de conclusies in het testrapport.
 
 ## 6. Hoe ik bevindingen vastleg
 

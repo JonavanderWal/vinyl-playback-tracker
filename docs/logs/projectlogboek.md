@@ -126,6 +126,7 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Pagina Statistieken gemaakt, met een link in het menu: de top 5 meest gedraaide platen als staafjes (35) en de top 5 favoriete artiesten (36). Met elf tests, ook om te controleren dat je alleen je eigen gegevens ziet.
 - Het Laravel-logo vervangen door een eigen logo: een getekende vinylplaat met de naam "Vinyl Playback", zoals in mijn wireframes.
 - De wireframes vergeleken met de gebouwde schermen, en versie 2 van het functioneel ontwerp gemaakt met alle verschillen en de reden erbij.
+- Handmatig getest volgens het testplan (38): alle 23 scenario's met een H, in Google Chrome. Alle tests zijn geslaagd. De resultaten, met datum en schermafbeeldingen, staan in `docs/04-testen/handmatige-tests.md`. 17 tests heb ik zelf gedaan; de 6 tests met de stub-scenario's heeft de AI-assistent op mijn verzoek uitgevoerd.
 
 **Keuzes die ik heb gemaakt**
 - Ook bij de artiesten een top 5, net als bij de platen.
@@ -137,7 +138,12 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 **Hoe ging het / waar liep ik tegenaan**
 - Met de naam naast het logo en een extra link paste het menu niet meer op een scherm van ongeveer 650 pixels breed: de teksten braken af over twee regels. Opgelost door op die breedte alleen het logo te tonen. Dit zag ik pas in de browser, niet in de tests.
 
-**Stand:** 119 tests slagen.
+- **Geen fragment op school:** de uploadtests kon ik eerst niet doen. Opgelost door ze later te doen. Voor de meeste uploadtests is elk geluidsbestand goed, want de stub luistert niet naar het geluid.
+- **Elk fragment gaf hetzelfde antwoord:** dat vond ik eerst vreemd. De stub kijkt niet naar het fragment, maar naar de regel `AUDD_STUB_SCENARIO` in `.env`. Het omzetten daarvan vond ik lastig, dus die zes tests heeft de AI-assistent uitgevoerd. Dat staat ook zo in de testlijst.
+- **Bevinding:** na de herkenning opent Plaat toevoegen een leeg formulier. Dat klopt met het ontwerp (F9 is niet gebouwd), maar ik wil dat titel, artiest en jaar al zijn ingevuld. Dit komt in het verbeterdocument.
+- GitHub toont bij mijn commits de naam van mijn tweede account (jonavdwal), omdat mijn e-mailadres daarbij hoort. In Git staan ze op naam van JonavanderWal. Ik laat dit zo, want beide accounts zijn van mij.
+
+**Stand:** 119 tests slagen, en alle 23 handmatige tests zijn geslaagd.
 
 ---
 
@@ -158,4 +164,5 @@ Korte antwoorden op vragen over mijn keuzes, als voorbereiding op de demo en de 
 | Hoe bereken je de statistieken? | De database telt per plaat de luistermomenten van de ingelogde gebruiker. Daarna tel ik de platen van dezelfde artiest bij elkaar op. Ik sla de uitkomst niet op, dus hij klopt altijd. | TO 8.2 |
 | Waarom tellen "Beatles" en "The Beatles" samen? | Het is dezelfde artiest. Ik gebruik dezelfde regels als bij het koppelen van een nummer, zodat ze maar op één plek staan. | TO 8.2 |
 | Waarom geen grafiekbibliotheek voor de staafjes? | Een staafje is een blokje met een breedte in procenten. Dat kan met gewone HTML, dus extra JavaScript is niet nodig. | TO 8.2 |
+| Waarom geeft elk fragment hetzelfde antwoord tijdens het testen? | De stub luistert niet naar het geluid. Hij geeft het vaste antwoord dat bij `AUDD_STUB_SCENARIO` in `.env` hoort. Zo kan ik elke situatie testen zonder de echte Audd.io. | TO 5.4 |
 | Waarom ziet de app er soms anders uit dan de wireframes? | De wireframes zijn het goedgekeurde ontwerp vooraf. Tijdens het bouwen heb ik een paar dingen bewust anders gedaan. Die staan in een lijst met de reden erbij. | FO 8 |
