@@ -78,4 +78,10 @@ Na deze groep zet ik het scenario terug op `match`.
 |---|---|
 | T-F5.3 | Het testscript is al getest met elk stub-scenario |
 | T-F9.1, T-F9.2 en T-F10.1 | F9 en F10 hebben prioriteit Kan en zijn niet gebouwd |
+
+## Bevindingen buiten de testscenario's
+
+| Datum | Wat ik zag | Verwacht? |
+|---|---|---|
+| 15-12-2026 | Na T-F7.9 klikte ik op Plaat toevoegen. Het formulier was leeg: titel en artiest van het herkende nummer stonden er niet in. Zie `schermafbeeldingen/F9-plaat-toevoegen-leeg-formulier.png`. | Ja. Een ingevuld formulier hoort bij F9, en dat is niet gebouwd (functioneel ontwerp, hoofdstuk 8). Een goed punt voor het verbeterdocument. |
 | T-T9 (echte Audd.io) | Hoort bij taak 43, met de echte API-sleutel |
