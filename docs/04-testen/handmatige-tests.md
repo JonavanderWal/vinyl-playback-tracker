@@ -65,7 +65,7 @@ Na deze groep zet ik het scenario terug op `match`.
 
 | Nr | Wat ik doe | Wat er moet gebeuren | Datum | Resultaat | Wat ik zag |
 |---|---|---|---|---|---|
-| T-T3 | `git ls-files .env` en `git log --all --oneline -- .env` uitvoeren, en op GitHub in `.env.example` kijken | Beide opdrachten geven niets terug. In `.env.example` is de sleutel leeg | | | |
+| T-T3 | `git ls-files .env` en `git log --all --oneline -- .env` uitvoeren, en op GitHub in `.env.example` kijken | Beide opdrachten geven niets terug. In `.env.example` is de sleutel leeg | 15-12-2026 | Deels getest | `git ls-files .env` en `git log --all --oneline -- .env` gaven allebei niets terug, dus `.env` staat niet in Git en heeft er nooit in gestaan. Zie `schermafbeeldingen/T-T3-env-niet-in-git.png`. Nog bekijken: `.env.example` op GitHub. |
 | T-T6 | Op GitHub de branches en de commits bekijken | Een branch per taak en duidelijke commitberichten | | | |
 
 ## Wat ik nu niet test
