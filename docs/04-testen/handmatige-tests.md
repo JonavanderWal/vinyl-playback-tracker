@@ -83,5 +83,5 @@ Na deze groep zet ik het scenario terug op `match`.
 
 | Datum | Wat ik zag | Verwacht? |
 |---|---|---|
-| 15-12-2026 | Na T-F7.9 klikte ik op Plaat toevoegen. Het formulier was leeg: titel en artiest van het herkende nummer stonden er niet in. Zie `schermafbeeldingen/F9-plaat-toevoegen-leeg-formulier.png`. | Ja. Een ingevuld formulier hoort bij F9, en dat is niet gebouwd (functioneel ontwerp, hoofdstuk 8). Een goed punt voor het verbeterdocument. |
+| 15-12-2026 | Na T-F7.9 klikte ik op Plaat toevoegen. Het formulier was leeg: titel en artiest van het herkende nummer stonden er niet in. Zie `schermafbeeldingen/F9-plaat-toevoegen-leeg-formulier.png`. | Ja. Een ingevuld formulier hoort bij F9, en dat is niet gebouwd (functioneel ontwerp, hoofdstuk 8). Verbeterpunt: titel, artiest en jaar van het herkende nummer alvast invullen. Dan kan ik meteen op Opslaan klikken, en toch nog iets aanpassen als ik wil. |
 | T-T9 (echte Audd.io) | Hoort bij taak 43, met de echte API-sleutel |

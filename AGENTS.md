@@ -45,6 +45,7 @@ Haal een punt hier weg zodra het klaar is.
 
 - **Idee voor het verbeterdocument:** noemt Audd.io een ander album dan de plaat van de gebruiker (bijvoorbeeld een verzamelalbum), dan zegt de app dat de plaat niet in de collectie staat, ook als de gebruiker wel platen van die artiest heeft. Dat volgt het ontwerp. Mogelijke verbetering: de gebruiker dan laten kiezen uit zijn platen van die artiest.
 - **Idee voor het verbeterdocument:** een sleepvak bij Fragment uploaden, zoals in de wireframe. Nu is het een gewoon bestandsveld.
+- **Verbeterpunt van Jona (uit het handmatig testen, 15-12-2026):** na de herkenning opent Plaat toevoegen een leeg formulier. Jona wil dat titel, artiest en jaar van het herkende nummer al zijn ingevuld, zodat je meteen op Opslaan kunt klikken en toch nog iets kunt aanpassen. Dit is een deel van F9 (Kan). Komt in het verbeterdocument (40).
 - **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het functioneel ontwerp, het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag.
 
 ## Afspraken met de docent
