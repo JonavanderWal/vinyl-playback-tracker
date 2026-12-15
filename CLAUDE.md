@@ -15,14 +15,10 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 - Het project duurt **6 weken**. Week 1–3 af, **week 4 ziek**, week 5 en 6 voor de rest (zie `docs/02-projectplan/herplanning.pdf`).
 - Week 5: de bouwtaken (21–33) zijn af. Het hele proces werkt: inloggen, platen beheren, fragment uploaden, herkennen, koppelen aan een plaat en het luistermoment opslaan.
 - Week 6: de statistieken (35, 36), het eigen logo en versie 2 van het functioneel ontwerp (afwijkingen van de wireframes) zijn af.
-- **Bezig: handmatig testen (38).** De testlijst staat in `docs/04-testen/handmatige-tests.md` (op de branch `docs/handmatig-testen`, nog niet in `main`). Jona test zelf in de browser en vertelt wat hij zag; de AI schrijft dat op in zijn woorden, met de datum, en verzint niets.
-  - Groep 1 (inloggen en statistieken): af op 15-12-2026, alle 5 geslaagd. Nog na te vragen: de browser en versie, of de staafjes bij T-F8.1 pasten, en of de aantallen bij T-F8.2 klopten.
-  - Nog te doen: groep 2 (nieuw account en platen), groep 3 (herkennen en foutmeldingen, met `AUDD_STUB_SCENARIO` in `.env`) en groep 4 (controles van de repository).
-  - Testbestanden staan in de map `testbestanden` (niet in Git). Jona zet daar zelf een opgenomen mp3-fragment in.
-  - De testdata was bij de start gelijk aan de seeder. Niet opnieuw seeden zonder te vragen: dat wist ook de testresultaten in de database.
-- **Nog te doen na het testen (± 24 uur), in deze volgorde:**
+- **Handmatig testen (38) is af** (15-12-2026): alle 23 scenario's geslaagd, zie `docs/04-testen/handmatige-tests.md` met schermafbeeldingen in `docs/04-testen/schermafbeeldingen`. Jona deed er 17 zelf in Google Chrome; de 6 tests van groep 3 (stub-scenario's) deed de AI op zijn verzoek. Testbestanden staan in de map `testbestanden` (niet in Git).
+- **Nog te doen (± 21 uur), in deze volgorde:**
   1. Peer review (37, Jona met een medestudent; snel regelen). De tussentijdse demo (34) doet Jona zelf.
-  2. Testrapport (39) en verbeterdocument (40). Jona bespreekt het verbeterdocument met de docent; de afgesproken punten zijn taak 41.
+  2. Testrapport (39), met de resultaten uit de automatische tests en `handmatige-tests.md`, en het verbeterdocument (40). Jona bespreekt het verbeterdocument met de docent; de afgesproken punten zijn taak 41.
   3. Echte Audd.io testen (43): Jona maakt de gratis sleutel aan. Dit kan los van de rest.
   4. Code opschonen (42).
   5. Eindpresentatie voorbereiden en geven (44, 45) en het reflectieverslag (46).
@@ -45,6 +41,7 @@ Haal een punt hier weg zodra het klaar is.
 
 - **Idee voor het verbeterdocument:** noemt Audd.io een ander album dan de plaat van de gebruiker (bijvoorbeeld een verzamelalbum), dan zegt de app dat de plaat niet in de collectie staat, ook als de gebruiker wel platen van die artiest heeft. Dat volgt het ontwerp. Mogelijke verbetering: de gebruiker dan laten kiezen uit zijn platen van die artiest.
 - **Idee voor het verbeterdocument:** een sleepvak bij Fragment uploaden, zoals in de wireframe. Nu is het een gewoon bestandsveld.
+- **Verbeterpunt van Jona (uit het handmatig testen, 15-12-2026):** na de herkenning opent Plaat toevoegen een leeg formulier. Jona wil dat titel, artiest en jaar van het herkende nummer al zijn ingevuld, zodat je meteen op Opslaan kunt klikken en toch nog iets kunt aanpassen. Dit is een deel van F9 (Kan). Komt in het verbeterdocument (40). Ook genoteerd als bevinding in `handmatige-tests.md`.
 - **Door Jona zelf:** de tussentijdse demo geven (34); de docent vertellen dat er een versie 2 is van het functioneel ontwerp, het technisch ontwerp en het testplan; de datums invullen in de overleglog en het intakeverslag.
 
 ## Afspraken met de docent

@@ -26,3 +26,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 __pycache__/
+
+# Testbestanden voor het handmatig testen (muziek is auteursrechtelijk beschermd)
+/testbestanden
