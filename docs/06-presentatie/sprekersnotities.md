@@ -23,10 +23,10 @@ Afgesproken met mijn docent: vooral **hoe het proces is gegaan**, van begin tot 
 | 4 Week 1 | Intake voorbereid, projectplan, takenbord. De afspraken. De planning van 8 naar 6 weken. Het projectplan was op tijd akkoord. | 1:00 |
 | 5 Week 2 | De ontwerpen en het testplan. De belangrijkste keuze: nummer ≠ plaat. Eerlijk vertellen: de ontwerpen en wireframes heb ik te laat laten goedkeuren. Wat dat betekende en wat ik ervan leer. | 1:30 |
 | 6 Week 3 | Waarom ik met de API begon. Stub en mock uitleggen. De feedback over "nep-versie". | 1:15 |
-| 7 Week 4 en 5 | Ziek, de herplanning en waarom F9 en F10 naar Kan gingen. Daarna bouwen. Eén of twee problemen vertellen, bijvoorbeeld de upload van 3,5 MB. Het overleg over AI. | 1:45 |
+| 7 Week 4 en 5 | Ziek, de herplanning en waarom F9 en F10 naar Kan gingen. Daarna bouwen. Eén of twee problemen vertellen, bijvoorbeeld Vite dat geblokkeerd werd. Het overleg over AI. | 1:45 |
 | 8 Week 6 | Afronden. De keuzes: wireframes niet aanpassen maar afwijkingen vastleggen, en geen nieuwe functies vlak voor de peer review. | 1:00 |
 | 9 Demo | Zie het demoscript hieronder. | 3:00 |
-| 10 Testen | Wat ik test en hoe. Wat ik leerde van de upload. | 1:00 |
+| 10 Testen | Wat ik test en hoe, en de uitkomst. | 1:00 |
 | 11 Samenwerking en feedback | Per feedbackpunt wat ik ermee deed. | 1:00 |
 | 12 Verbeterpunten | V1 tot V4, en dat ik ze met de docent bespreek. | 0:30 |
 | 13 Terugblik | Wat goed ging en wat ik de volgende keer anders doe. Vertel dit in je eigen woorden; vul gerust een eigen punt aan. | 1:00 |
