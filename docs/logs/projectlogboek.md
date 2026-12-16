@@ -129,11 +129,16 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Handmatig getest volgens het testplan (38): alle 23 scenario's met een H, in Google Chrome. Alle tests zijn geslaagd. De resultaten, met datum en schermafbeeldingen, staan in `docs/04-testen/handmatige-tests.md`. 17 tests heb ik zelf gedaan; de 6 tests met de stub-scenario's heeft de AI-assistent op mijn verzoek uitgevoerd.
 - Peer review (37) met Arend Zaag. Ik heb zijn app SportConnect uitgeprobeerd en zijn code beoordeeld met de checklist uit de hulpbronnen (`docs/07-reflectie/peer-review-gegeven.md`). De AI-assistent heeft de code met mij doorgenomen en een paar controles in de browser gedaan. Arend heeft mijn app beoordeeld (`docs/07-reflectie/peer-review-ontvangen.md`). Op 15-12-2026 hebben we de reviews besproken.
 - Naar aanleiding van de review van Arend installatiestappen in de README gezet.
+- De opmaak van de app vernieuwd: een huisstijl in het blauw van het logo, met een donkere menubalk, blauwe knoppen en een donkerblauw inlogscherm. Alleen kleuren en vormen, de werking is gelijk gebleven. Vastgelegd in hoofdstuk 8 van het functioneel ontwerp.
+- Testrapport geschreven (39): alle scenario's uit het testplan met het resultaat en een conclusie per functionaliteit (`docs/04-testen/testrapport.md`).
+- Verbeterdocument geschreven (40): vier verbeterpunten uit het testrapport en de peer review, met een planning (`docs/05-verbetervoorstellen/verbeterdocument.md`). Dit bespreek ik nog met mijn docent.
+- Eindpresentatie voorbereid (44): dia's en sprekersnotities met een demoscript (`docs/06-presentatie`).
 
 **Keuzes die ik heb gemaakt**
 - Ook bij de artiesten een top 5, net als bij de platen.
 - Ik tel op de artiest van mijn eigen plaat, en verschillende schrijfwijzen ("Beatles" en "The Beatles") tellen samen.
 - Bij een gelijk aantal staan platen en artiesten op alfabet.
+- Huisstijl: ik heb één kleurenpalet ("brand") gemaakt op basis van het blauw van mijn logo, en alleen de gedeelde onderdelen aangepast (knoppen, menu, invoervelden). Zo verandert elk scherm mee en is de kans op fouten klein, vlak voor de presentatie.
 - Ik pas de wireframes niet achteraf aan, maar leg de afwijkingen vast. Zo blijft het goedgekeurde ontwerp bewaard.
 - Het sleepvak bij het uploaden bouw ik nu niet: testen, de peer review en het testrapport gaan voor. Het is een idee voor het verbeterdocument.
 
@@ -147,7 +152,7 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - **Feedback van Arend:** hij moest eerst zelf een `.env` aanmaken, omdat er geen installatiestappen in mijn README stonden. Opgelost door ze toe te voegen. Zijn andere punten (leeg formulier na de herkenning, sleepvak) had ik zelf al gevonden of genoteerd; die komen in het verbeterdocument.
 - GitHub toont bij mijn commits de naam van mijn tweede account (jonavdwal), omdat mijn e-mailadres daarbij hoort. In Git staan ze op naam van JonavanderWal. Ik laat dit zo, want beide accounts zijn van mij.
 
-**Stand:** 119 tests slagen, alle 23 handmatige tests zijn geslaagd en de peer review is af.
+**Stand:** 119 tests slagen, alle 23 handmatige tests zijn geslaagd. De peer review, het testrapport, het verbeterdocument en de presentatie zijn af.
 
 ---
 
