@@ -173,5 +173,6 @@ De wireframes heb ik niet aangepast, want dat is het ontwerp dat mijn docent hee
 | Resultaat (4.5) | Plaat toevoegen met titel en artiest al ingevuld, en een knop Overslaan | Een link naar het lege formulier. Overslaan is niet nodig, want er wordt niets opgeslagen | Dit hoort bij F9, en dat heeft na de herplanning prioriteit Kan. |
 | Resultaat (4.5) | De keuzelijst bij meerdere platen is niet getekend | De gebruiker kiest zijn plaat uit een lijst | De keuzelijst stond al wel in de tabel bij 4.5, maar niet in de wireframe. |
 | Statistieken (4.6) | Alleen de titel van de plaat | Ook de artiest | Zo zie je het verschil tussen twee platen met dezelfde titel, bijvoorbeeld "Greatest Hits". |
+| Alle schermen | Grijze schetsen zonder kleur | Een huisstijl in het blauw van het logo (#4a6fa5): een donkere menubalk met een blauwe streep, blauwe knoppen en een donkerblauw inlogscherm | De standaardopmaak van Breeze zag er kaal uit. Ik heb alleen kleuren en vormen aangepast, op één plek (een kleurenpalet en de gedeelde knoppen en het menu). De indeling van de schermen is gelijk gebleven. |
 
 Bij de statistieken heb ik ook drie dingen vastgelegd die in versie 1 nog open waren: een top 5 voor de artiesten, platen van dezelfde artiest tellen samen, en bij een gelijk aantal geldt het alfabet.

@@ -15,15 +15,15 @@
         @include('layouts.assets')
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
+        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gradient-to-br from-gray-900 via-brand-950 to-brand-800">
             <div>
-                <a href="/" class="flex items-center gap-4 text-2xl font-semibold text-gray-800">
+                <a href="/" class="flex items-center gap-4 text-2xl font-semibold text-white">
                     <x-application-logo class="w-20 h-20" />
                     Vinyl Playback
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-xl overflow-hidden sm:rounded-xl">
                 {{ $slot }}
             </div>
         </div>

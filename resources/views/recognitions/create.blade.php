@@ -10,7 +10,7 @@
                 <div class="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">{{ $fout }}</div>
             @endif
 
-            <div class="bg-white shadow-sm sm:rounded-lg p-6 space-y-5">
+            <div class="bg-white shadow-sm sm:rounded-xl p-6 space-y-5">
                 <p class="text-gray-600">
                     Neem een kort stukje op van de plaat die je nu draait en upload het hier.
                     Tip: neem 10 tot 20 seconden op, dicht bij de speaker.
@@ -22,7 +22,7 @@
                     <div>
                         <x-input-label for="fragment" value="Geluidsfragment" />
                         <input id="fragment" name="fragment" type="file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" required
-                               class="mt-1 block w-full text-sm text-gray-700 border border-gray-300 rounded-md p-2" />
+                               class="mt-1 block w-full text-sm text-gray-700 border border-gray-300 rounded-lg p-2 file:me-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:font-semibold file:text-brand-700 hover:file:bg-brand-100" />
                         <p class="mt-1 text-sm text-gray-500">mp3, wav of m4a · maximaal 10 MB</p>
                         <x-input-error :messages="$errors->get('fragment')" class="mt-2" />
                     </div>

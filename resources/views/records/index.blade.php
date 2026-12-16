@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Mijn collectie</h2>
             <a href="{{ route('records.create') }}"
-               class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
+               class="inline-flex items-center px-4 py-2 bg-brand-600 border border-transparent rounded-lg font-semibold text-sm text-white shadow-sm hover:bg-brand-700">
                 + Plaat toevoegen
             </a>
         </div>
@@ -33,7 +33,7 @@
                     </div>
                 @else
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
-                        <thead class="bg-gray-50 text-left text-gray-700">
+                        <thead class="bg-brand-50 text-left text-brand-900">
                             <tr>
                                 <th class="px-4 py-3 font-semibold">Titel</th>
                                 <th class="px-4 py-3 font-semibold">Artiest</th>
@@ -52,7 +52,7 @@
                                     <td class="px-4 py-3">{{ $record->genre ?? '–' }}</td>
                                     <td class="px-4 py-3">{{ $record->conditionLabel() ?? '–' }}</td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                                        <a href="{{ route('records.edit', $record) }}" class="text-indigo-600 hover:underline">Bewerken</a>
+                                        <a href="{{ route('records.edit', $record) }}" class="text-brand-600 hover:underline">Bewerken</a>
                                         <form method="POST" action="{{ route('records.destroy', $record) }}" class="inline ms-3"
                                               onsubmit="return confirm('Weet je zeker dat je &quot;{{ addslashes($record->title) }}&quot; wilt verwijderen? De luistermomenten van deze plaat worden ook verwijderd.')">
                                             @csrf

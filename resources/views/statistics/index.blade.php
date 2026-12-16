@@ -8,7 +8,7 @@
             @if ($topRecords->isEmpty())
                 <div class="bg-white shadow-sm rounded-lg p-6 text-gray-600">
                     Nog geen luistermomenten.
-                    <a href="{{ route('recognitions.create') }}" class="text-indigo-600 hover:underline">Upload een fragment</a>
+                    <a href="{{ route('recognitions.create') }}" class="text-brand-600 hover:underline">Upload een fragment</a>
                     om te beginnen.
                 </div>
             @else
@@ -26,7 +26,7 @@
                                     <div class="mt-1 flex items-center gap-2">
                                         {{-- De bovenste plaat heeft een volle staaf; de andere staven zijn daarmee in verhouding. --}}
                                         <div class="flex-1">
-                                            <div class="h-4 rounded-sm bg-[#4a6fa5]" style="width: {{ round($record['count'] / $topRecords->first()['count'] * 100) }}%"></div>
+                                            <div class="h-4 rounded-sm bg-brand-600" style="width: {{ round($record['count'] / $topRecords->first()['count'] * 100) }}%"></div>
                                         </div>
                                         <span class="w-12 text-right text-sm text-gray-600">{{ $record['count'] }}×</span>
                                     </div>
