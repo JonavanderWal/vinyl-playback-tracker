@@ -53,6 +53,8 @@ In dit logboek houd ik per week bij wat ik heb gedaan, hoe het ging, waar ik teg
 
 **Resultaat:** functioneel ontwerp, technisch ontwerp en testplan zijn akkoord.
 
+*Achteraf (week 6):* het projectplan heb ik op tijd laten goedkeuren, maar het functioneel ontwerp, het technisch ontwerp en de wireframes te laat. Dat was feedback van mijn docent, aan mij en aan de andere studenten.
+
 ---
 
 ## Week 3 – Koppeling met Audd.io
@@ -133,6 +135,7 @@ Ik ben deze week ziek geweest. Ik heb niet aan het project gewerkt en er was gee
 - Testrapport geschreven (39): alle scenario's uit het testplan met het resultaat en een conclusie per functionaliteit (`docs/04-testen/testrapport.md`).
 - Verbeterdocument geschreven (40): vier verbeterpunten uit het testrapport en de peer review, met een planning (`docs/05-verbetervoorstellen/verbeterdocument.md`). Dit bespreek ik nog met mijn docent.
 - Eindpresentatie voorbereid (44): dia's en sprekersnotities met een demoscript (`docs/06-presentatie`).
+- Gesprek met mijn docent over de presentatie: die gaat vooral over het verloop van het proces, van begin tot einde, en de keuzes die ik heb gemaakt. Ik heb de dia's daarom omgebouwd tot een tijdlijn per week. Feedback: het projectplan was op tijd goedgekeurd, maar de ontwerpen en wireframes heb ik te laat laten goedkeuren.
 
 **Keuzes die ik heb gemaakt**
 - Ook bij de artiesten een top 5, net als bij de platen.

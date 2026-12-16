@@ -30,159 +30,178 @@ td { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; vertical-align: top; 
 .kpi { background: #f2f5fa; border-radius: 14px; padding: 22px; } .kpi span { font-size: 20px; color: #4b5563; }
 .tag { display: inline-block; background: #e3e9f3; color: #2d405c; border-radius: 8px; padding: 2px 10px; font-size: 18px; font-weight: 600; }
 .logo { width: 120px; height: 120px; margin-bottom: 26px; }
+.tl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 10px; }
+.wk { border-radius: 14px; padding: 18px 14px; background: #f2f5fa; border-top: 8px solid #4a6fa5; min-height: 330px; }
+.wk h3 { margin: 0 0 10px; font-size: 24px; color: #2d405c; }
+.wk p { font-size: 18px; line-height: 1.35; margin: 0 0 8px; }
+.wk.ziek { background: #fef2f2; border-top-color: #dc2626; }
+.wk.ziek h3 { color: #991b1b; }
+.label { display: inline-block; font-size: 15px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-top: 8px; }
+.ok { background: #dcfce7; color: #166534; } .laat { background: #fef3c7; color: #92400e; } .rood { background: #fee2e2; color: #991b1b; }
+.week { font-size: 20px; font-weight: 700; color: #4a6fa5; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.box { background: #f2f5fa; border-left: 6px solid #4a6fa5; border-radius: 10px; padding: 16px 22px; }
+.box.warn { background: #fffbeb; border-left-color: #d97706; }
+.box p, .box li { font-size: 22px; margin: 4px 0; }
 </style></head><body>
 
 <section class="slide dark" style="display:flex;flex-direction:column;justify-content:center">
   <svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#1f2937"/><circle cx="50" cy="50" r="40" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="32" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="17" fill="#4a6fa5"/><circle cx="50" cy="50" r="3" fill="#fff"/></svg>
   <h1>Vinyl Playback Tracker</h1>
-  <p class="sub">Een webapp die herkent welke plaat je draait en het voor je bijhoudt</p>
-  <p style="margin-top:40px;font-size:22px;color:#9fb3d3">Eindpresentatie proefexamen · Jona van der Wal · december 2026</p>
+  <p class="sub">Hoe mijn proefexamen verliep: van intake tot oplevering</p>
+  <p style="margin-top:40px;font-size:22px;color:#9fb3d3">Eindpresentatie · Jona van der Wal · december 2026</p>
 </section>
 
 <section class="slide">
-  <h2>Wat heeft de gebruiker eraan?</h2>
+  <h2>De opdracht in het kort</h2>
   <div class="cols">
     <div>
-      <p><b>Het probleem:</b> een verzamelaar weet niet goed welke platen hij het vaakst draait. Bijhouden op papier vergeet je.</p>
-      <p><b>De oplossing:</b> neem 10 tot 20 seconden op van de plaat die speelt en upload het. De app herkent het nummer, zoekt de plaat in jouw collectie en slaat een luistermoment op.</p>
+      <p>Een webapp voor muziekliefhebbers met een vinylcollectie.</p>
+      <p>Neem een stukje op van de plaat die speelt en upload het. De app herkent het nummer via de <b>API van Audd.io</b>, zoekt de plaat in je collectie en slaat een <b>luistermoment</b> op.</p>
     </div>
-    <ul style="margin-top:8px">
-      <li>Je collectie beheren en doorzoeken</li>
-      <li>Een fragment laten herkennen via Audd.io</li>
-      <li>Automatisch een luistermoment bij de juiste plaat</li>
-      <li>Statistieken: meest gedraaide platen en favoriete artiesten</li>
-      <li>Je ziet alleen je eigen gegevens</li>
-    </ul>
+    <img class="shot" src="afbeeldingen/statistieken.jpg">
   </div>
   <div class="nr">2</div>
 </section>
 
 <section class="slide">
-  <h2>Van draaiende plaat naar luistermoment</h2>
-  <p>Analoog (de plaat) wordt digitaal (een luistermoment):</p>
-  <div class="flow">
-    <div class="step"><b>1. Draaien</b>De plaat speelt op de draaitafel</div><div class="arrow">→</div>
-    <div class="step"><b>2. Uploaden</b>Fragment van 10–20 sec. (mp3, wav, m4a)</div><div class="arrow">→</div>
-    <div class="step"><b>3. Herkennen</b>Audd.io geeft titel, artiest en album</div><div class="arrow">→</div>
-    <div class="step"><b>4. Koppelen</b>De app zoekt de plaat in jouw collectie</div><div class="arrow">→</div>
-    <div class="step"><b>5. Opslaan</b>Luistermoment, en het fragment wordt verwijderd</div>
+  <h2>Het proces in zes weken</h2>
+  <div class="tl">
+    <div class="wk"><div class="week">Week 1</div><h3>Intake en projectplan</h3><p>Intakegesprek, eisen, planning en takenbord</p><span class="label ok">Projectplan op tijd akkoord</span></div>
+    <div class="wk"><div class="week">Week 2</div><h3>Ontwerp en testplan</h3><p>Wireframes, UML, ERD, technisch ontwerp, testplan</p><span class="label laat">Te laat laten goedkeuren</span></div>
+    <div class="wk"><div class="week">Week 3</div><h3>Koppeling Audd.io</h3><p>Eerst de API: stub, mock, tests en een testscript</p></div>
+    <div class="wk ziek"><div class="week">Week 4</div><h3>Ziek</h3><p>Niet gewerkt, geen overleg</p><span class="label rood">Een week achter</span></div>
+    <div class="wk"><div class="week">Week 5</div><h3>Herplanning en bouwen</h3><p>Nieuwe planning, daarna de hele app gebouwd</p></div>
+    <div class="wk"><div class="week">Week 6</div><h3>Afronden</h3><p>Statistieken, testen, peer review, testrapport, verbeterdocument</p></div>
   </div>
-  <p style="margin-top:34px;font-size:22px;color:#4b5563">Lastig punt: Audd.io herkent een <b>nummer</b>, maar ik wil weten welke <b>plaat</b> het is. Een nummer kan op meerdere platen staan.</p>
   <div class="nr">3</div>
 </section>
 
-<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center">
-  <h2 style="font-size:60px">Demo</h2>
-  <ul class="sub" style="font-size:26px">
-    <li>Inloggen en mijn collectie bekijken</li>
-    <li>Een plaat toevoegen</li>
-    <li>Een fragment uploaden → herkend en opgeslagen</li>
-    <li>Een foutmelding, bijvoorbeeld een te groot bestand</li>
-    <li>De statistieken</li>
-  </ul>
+<section class="slide">
+  <div class="week">Week 1</div><h2>Intake en projectplan</h2>
+  <div class="cols">
+    <ul>
+      <li>Intakegesprek voorbereid met vragen per onderwerp, daarna een verslag</li>
+      <li>Projectplan: eisen met prioriteit (MoSCoW), taken met uren, planning en risico's</li>
+      <li>Takenbord en backlog op GitHub Projects</li>
+    </ul>
+    <div>
+      <div class="box"><p><b>Afspraken:</b> zelf statistieken kiezen, geen beheerderspaneel, testen is belangrijk, AI mag als ik alles kan uitleggen.</p></div>
+      <div class="box" style="margin-top:16px"><p><b>Keuze:</b> de opdracht ging uit van 8 weken, wij hadden er 6. Ik heb de planning meteen ingekort.</p></div>
+      <p style="margin-top:16px"><span class="label ok">Projectplan op tijd goedgekeurd</span></p>
+    </div>
+  </div>
   <div class="nr">4</div>
 </section>
 
 <section class="slide">
-  <h2>Het ontwerp</h2>
-  <div class="cols" style="grid-template-columns: 1.25fr 1fr">
-    <img class="shot" src="afbeeldingen/collectie.jpg">
+  <div class="week">Week 2</div><h2>Ontwerp en testplan</h2>
+  <div class="cols">
     <ul>
-      <li>Eerst wireframes, goedgekeurd door de docent</li>
-      <li>Daarna gebouwd met Laravel Breeze</li>
-      <li>Afwijkingen van de wireframes heb ik vastgelegd, met de reden (functioneel ontwerp, hoofdstuk 8)</li>
-      <li>Eigen logo en een huisstijl in het blauw van het logo</li>
-      <li>Alles in het Nederlands</li>
+      <li>Wireframes, use case diagram en activiteitendiagram</li>
+      <li>ERD, klassendiagram en de koppeling met Audd.io</li>
+      <li>Testplan met een scenario per eis</li>
+      <li>Laravel-project en repository met een branch per taak</li>
     </ul>
+    <div>
+      <div class="box"><p><b>Belangrijkste keuze:</b> Audd.io herkent een <i>nummer</i>, geen <i>plaat</i>. Ik vergelijk artiest én album. Eén plaat past: opslaan. Meer: de gebruiker kiest.</p></div>
+      <div class="box warn" style="margin-top:16px"><p><b>Wat beter kon:</b> het functioneel en technisch ontwerp en de wireframes heb ik <b>te laat</b> laten goedkeuren. Die feedback kreeg ik van mijn docent.</p></div>
+    </div>
   </div>
   <div class="nr">5</div>
 </section>
 
 <section class="slide">
-  <h2>Techniek</h2>
-  <table>
-    <tr><th style="width:28%">Onderdeel</th><th>Keuze</th><th>Waarom</th></tr>
-    <tr><td>Framework</td><td>Laravel 13 (PHP 8.5)</td><td>Bekend, veilig, met goede tests</td></tr>
-    <tr><td>Inloggen</td><td>Laravel Breeze</td><td>Registreren, inloggen en profiel kant-en-klaar</td></tr>
-    <tr><td>Database</td><td>SQLite</td><td>Eén bestand, niets in te stellen. Genoeg voor deze app</td></tr>
-    <tr><td>Opmaak</td><td>Tailwind en Alpine.js via een CDN</td><td>Windows blokkeerde een onderdeel van Vite; zo is er geen build nodig</td></tr>
-    <tr><td>Herkenning</td><td>Audd.io-API</td><td>Herkent muziek uit een kort fragment, met een gratis sleutel</td></tr>
-    <tr><td>Testen zonder sleutel</td><td>Een stub van Audd.io</td><td>Vaste antwoorden, zodat ik elke situatie kan testen</td></tr>
-  </table>
+  <div class="week">Week 3</div><h2>Eerst de koppeling met Audd.io</h2>
+  <div class="cols">
+    <ul>
+      <li>De API is het moeilijkste en belangrijkste deel, dus die heb ik als eerste gebouwd</li>
+      <li>Een <b>stub</b>: vaste antwoorden voor elke situatie (herkend, geen match, fout, niet bereikbaar)</li>
+      <li>Een <b>mock</b> in de tests: controleert of het verzoek naar Audd.io klopt</li>
+      <li>Testscript <code>php artisan audd:test</code></li>
+    </ul>
+    <div>
+      <div class="box"><p><b>Keuze:</b> de echte API-sleutel pas aan het einde (afgesproken met mijn docent). Zo kon ik alles testen zonder sleutel.</p></div>
+      <div class="box warn" style="margin-top:16px"><p><b>Feedback:</b> ik schreef eerst "nep-versie". Mijn docent wees me op de juiste termen <b>stub</b> en <b>mock</b>. Aangepast in alle documenten en de code.</p></div>
+    </div>
+  </div>
   <div class="nr">6</div>
 </section>
 
 <section class="slide">
-  <h2>Keuzes die ik heb gemaakt</h2>
-  <ul>
-    <li><b>Nummer koppelen aan een plaat:</b> ik vergelijk artiest én album, na het "normaliseren" (kleine letters, geen haakjes of leestekens, "The" weg). Precies één plaat: opslaan. Meerdere: de gebruiker kiest. Geen: een melding.</li>
-    <li><b>Fragment nooit bewaren:</b> niet nodig, muziek is auteursrechtelijk beschermd en een opname kan ook stemmen bevatten (AVG). Het wordt altijd verwijderd, ook bij een fout.</li>
-    <li><b>Alleen eigen gegevens:</b> platen altijd via de ingelogde gebruiker, en een policy geeft 403 bij de plaat van een ander.</li>
-    <li><b>Statistieken:</b> worden steeds opnieuw geteld, dus ze kloppen altijd. "Beatles" en "The Beatles" tellen samen.</li>
-  </ul>
+  <div class="week">Week 4 en 5</div><h2>Ziek, herplannen en bouwen</h2>
+  <div class="cols">
+    <div>
+      <div class="box warn"><p><b>Week 4 ziek:</b> een week achter.</p><p><b>Oplossing:</b> een herplanning. Het werk van week 4 en 5 samen in week 5. F9 en F10 van "Zou" naar "Kan".</p></div>
+      <ul style="margin-top:18px">
+        <li>Daarna de hele app gebouwd: inloggen, platen, uploaden, koppelen, luistermoment</li>
+        <li>Overleg: hoe stuur ik AI goed aan? Met <code>CLAUDE.md</code>, en de AI eerst vragen laten stellen</li>
+      </ul>
+    </div>
+    <table>
+      <tr><th>Probleem</th><th>Oplossing</th></tr>
+      <tr><td>Windows blokkeerde Vite</td><td>Tailwind via een CDN</td></tr>
+      <tr><td>Echte upload van 3,5 MB mislukte, tests slaagden wel</td><td>Eigen <code>uploads.ini</code>: PHP liet maar 2 MB toe</td></tr>
+      <tr><td>Keuzescherm niet te testen</td><td>Stub-scenario <code>no_album</code></td></tr>
+      <tr><td>Breeze-schermen Engels</td><td>Taalbestanden <code>lang/nl</code></td></tr>
+    </table>
+  </div>
   <div class="nr">7</div>
 </section>
 
 <section class="slide">
-  <h2>Hoe werkt het voor een ontwikkelaar?</h2>
+  <div class="week">Week 6</div><h2>Afronden</h2>
   <div class="cols">
     <ul>
-      <li><code>AuddClient</code> stuurt het fragment en maakt van de JSON een <code>RecognitionResult</code></li>
-      <li>Eigen fouten: <code>AuddException</code> en <code>AuddUnavailableException</code> (geen verbinding, time-out, 5xx)</li>
-      <li><code>RecordMatcher</code> zoekt de passende platen</li>
+      <li>Statistieken: top 5 platen en top 5 artiesten</li>
+      <li>Eigen logo en een huisstijl</li>
+      <li>Versie 2 van het functioneel ontwerp: de afwijkingen van de wireframes vastgelegd, met de reden</li>
+      <li>23 handmatige tests, allemaal geslaagd</li>
+      <li>Peer review met Arend</li>
+      <li>Testrapport en verbeterdocument</li>
     </ul>
-    <ul>
-      <li>In <code>.env</code>: <code>AUDD_STUB=true</code> en een scenario: <span class="tag">match</span> <span class="tag">no_album</span> <span class="tag">no_match</span> <span class="tag">error</span> <span class="tag">unavailable</span></li>
-      <li>Met een echte sleutel: <code>AUDD_STUB=false</code></li>
-      <li>Testscript: <code>php artisan audd:test fragment.mp3</code></li>
-      <li>Installatie staat in de README</li>
-    </ul>
+    <div>
+      <div class="box"><p><b>Keuze:</b> de wireframes niet achteraf aanpassen. Het goedgekeurde ontwerp blijft bewaard, de verschillen staan in een lijst.</p></div>
+      <div class="box" style="margin-top:16px"><p><b>Keuze:</b> geen nieuwe functies vlak voor de peer review, zodat Arend de echte versie beoordeelt.</p></div>
+    </div>
   </div>
   <div class="nr">8</div>
+</section>
+
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center">
+  <h2 style="font-size:60px">Demo</h2>
+  <ul class="sub" style="font-size:26px">
+    <li>Inloggen en mijn collectie</li>
+    <li>Een fragment uploaden → herkend en opgeslagen</li>
+    <li>Een foutmelding: een te groot bestand</li>
+    <li>De statistieken</li>
+  </ul>
 </section>
 
 <section class="slide">
   <h2>Hoe ik heb getest</h2>
   <div class="kpis">
     <div class="kpi"><div class="big">119</div><span>geautomatiseerde tests, allemaal geslaagd</span></div>
-    <div class="kpi"><div class="big">23</div><span>handmatige tests in Chrome, allemaal geslaagd</span></div>
+    <div class="kpi"><div class="big">23</div><span>handmatige tests, allemaal geslaagd</span></div>
     <div class="kpi"><div class="big">0</div><span>fouten gevonden</span></div>
-    <div class="kpi"><div class="big">1</div><span>peer review (Arend): 8× Goed</span></div>
+    <div class="kpi"><div class="big">8×</div><span>Goed in de peer review</span></div>
   </div>
   <ul>
-    <li><b>Stub</b> (vaste antwoorden) en <b>mock</b> (controleert of het verzoek naar Audd.io klopt): elke soort antwoord is getest</li>
-    <li>De tests doen nooit een echt verzoek naar Audd.io</li>
-    <li>Ook getest: andermans plaat bekijken geeft 403, een tekstbestand met .mp3 erachter wordt geweigerd</li>
+    <li>Elke soort antwoord van Audd.io getest met de stub en de mock, zonder echte verzoeken</li>
+    <li>Geleerd: tests met een nagemaakt bestand vinden niet alles. Je moet het ook echt uitproberen (de upload van 3,5 MB)</li>
+    <li>Alle eisen met prioriteit Moet werken. Nog niet gedaan: de test met de echte sleutel (taak 43)</li>
   </ul>
-  <div class="nr">9</div>
-</section>
-
-<section class="slide">
-  <h2>Uitkomst van het testen</h2>
-  <div class="cols" style="grid-template-columns: 1fr 1.1fr">
-    <div>
-      <p>Alle eisen met prioriteit <b>Moet</b> (F1–F8) werken en zijn getest.</p>
-      <p><b>Niet getest:</b></p>
-      <ul>
-        <li>F9 en F10: prioriteit Kan, niet gebouwd</li>
-        <li>De echte Audd.io-sleutel: dat is taak 43</li>
-      </ul>
-    </div>
-    <img class="shot" src="afbeeldingen/statistieken.jpg">
-  </div>
   <div class="nr">10</div>
 </section>
 
 <section class="slide">
-  <h2>Problemen en oplossingen</h2>
+  <h2>Samenwerking en feedback</h2>
   <table>
-    <tr><th style="width:38%">Probleem</th><th>Oplossing</th></tr>
-    <tr><td>Week 4 ziek</td><td>Herplanning: week 4 en 5 samen, F9 en F10 naar Kan</td></tr>
-    <tr><td>Windows blokkeerde Vite, dus geen CSS</td><td>Tailwind via een CDN, en <code>withoutVite()</code> in de tests</td></tr>
-    <tr><td>Uploads mislukten met een echt bestand van 3,5 MB</td><td>Eigen <code>uploads.ini</code>: PHP liet maar 2 MB toe</td></tr>
-    <tr><td>De keuzelijst kon ik niet testen</td><td>Extra stub-scenario <code>no_album</code></td></tr>
-    <tr><td>Breeze-schermen waren Engels</td><td>Taalbestanden in <code>lang/nl</code></td></tr>
-    <tr><td>Menu brak af op een smal scherm</td><td>Daar alleen het logo tonen</td></tr>
+    <tr><th style="width:22%">Van wie</th><th>Feedback</th><th style="width:36%">Wat ik ermee deed</th></tr>
+    <tr><td>Docent</td><td>Datum en "Akkoord" horen niet in het projectplan</td><td>Weggehaald</td></tr>
+    <tr><td>Docent</td><td>Gebruik "stub" en "mock", niet "nep-versie"</td><td>Overal aangepast, ook in de code</td></tr>
+    <tr><td>Docent</td><td>Laat de AI eerst vragen aan jou stellen</td><td>Vaste regel in <code>CLAUDE.md</code></td></tr>
+    <tr><td>Docent</td><td>Ontwerpen en wireframes te laat laten goedkeuren</td><td>Volgende keer eerder inleveren</td></tr>
+    <tr><td>Arend (peer review)</td><td>Formulier na de herkenning is leeg; geen installatiestappen</td><td>Verbeterpunt V1; README aangevuld</td></tr>
   </table>
   <div class="nr">11</div>
 </section>
@@ -200,9 +219,31 @@ td { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; vertical-align: top; 
   <div class="nr">12</div>
 </section>
 
+<section class="slide">
+  <h2>Terugblik</h2>
+  <div class="cols">
+    <div>
+      <p><b>Wat ging goed</b></p>
+      <ul>
+        <li>Op tijd herpland na de ziekteweek: alle Moet-eisen zijn af</li>
+        <li>De API als eerste gebouwd en goed getest</li>
+        <li>Keuzes en problemen steeds vastgelegd in het logboek</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Wat ik de volgende keer anders doe</b></p>
+      <ul>
+        <li>Ontwerpen en wireframes eerder laten goedkeuren</li>
+        <li>Eerder in de browser uitproberen, niet alleen testen met code</li>
+      </ul>
+    </div>
+  </div>
+  <div class="nr">13</div>
+</section>
+
 <section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
-  <svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#1f2937"/><circle cx="50" cy="50" r="40" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="32" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="17" fill="#4a6fa5"/><circle cx="50" cy="50" r="3" fill="#fff"/></svg>
-  <h2 style="font-size:60px">Vragen?</h2>
+  <svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#1f2937"/><circle cx="50" cy="50" r="40" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="32" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="17" fill="#4a6fa5"/><circle cx="50" cy="50" r="3" fill="#fff"/></svg><h2 style="font-size:60px">Vragen?</h2>
   <p class="sub">github.com/JonavanderWal/vinyl-playback-tracker</p>
 </section>
+
 </body></html>

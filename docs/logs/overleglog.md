@@ -65,4 +65,18 @@ Na elk overleg met mijn docent schrijf ik hier de afspraken op. Voor elk overleg
 
 ---
 
+## Week 6 – Gesprek over de eindpresentatie
+
+- **Datum:** ________
+- **Aanwezig:** Jona van der Wal (student), Glenn (docent)
+- **Agenda:** de eindpresentatie
+- **Afspraken:**
+  - De presentatie gaat vooral over hoe het proces is gegaan, van begin tot einde, en over de keuzes die ik heb gemaakt.
+- **Feedback (gegeven aan mij en aan de andere studenten):**
+  - Het projectplan is op tijd goedgekeurd. Het functioneel ontwerp, het technisch ontwerp en de wireframes heb ik te laat laten goedkeuren.
+- **Actiepunten:**
+  - [x] De presentatie omgebouwd naar het verloop van het proces.
+
+---
+
 <!-- Kopieer het blok van week 5 voor elke volgende week. -->
