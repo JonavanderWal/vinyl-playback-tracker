@@ -5,7 +5,7 @@
 
     <div class="py-8">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <div class="bg-white shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white shadow-sm sm:rounded-xl p-6">
                 <p class="text-sm text-gray-500">Herkend nummer</p>
                 <p class="mt-1 text-lg font-semibold text-gray-900">{{ $recognition['title'] }} – {{ $recognition['artist'] }}</p>
                 <p class="text-sm text-gray-600">
@@ -52,8 +52,8 @@
             @endif
 
             <div class="flex gap-6 text-sm">
-                <a href="{{ route('recognitions.create') }}" class="text-indigo-600 hover:underline">Nog een fragment uploaden</a>
-                <a href="{{ route('records.index') }}" class="text-indigo-600 hover:underline">Naar Mijn collectie</a>
+                <a href="{{ route('recognitions.create') }}" class="text-brand-600 hover:underline">Nog een fragment uploaden</a>
+                <a href="{{ route('records.index') }}" class="text-brand-600 hover:underline">Naar Mijn collectie</a>
             </div>
         </div>
     </div>
