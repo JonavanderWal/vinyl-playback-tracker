@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Eindpresentatie – Vinyl Playback Tracker</title>
+<link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet">
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Figtree, system-ui, sans-serif; color: #1f2937; }
+.slide { width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.slide::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 10px; background: #4a6fa5; }
+.dark { background: linear-gradient(135deg, #111827, #1d293b 55%, #344c70); color: #fff; }
+.dark::before { display: none; }
+h1 { font-size: 64px; margin: 0 0 12px; }
+h2 { font-size: 40px; margin: 0 0 28px; color: #2d405c; }
+.dark h2 { color: #fff; }
+p, li { font-size: 25px; line-height: 1.45; }
+ul { margin: 0; padding-left: 28px; } li { margin-bottom: 10px; }
+.sub { font-size: 28px; color: #c7d3e7; }
+.nr { position: absolute; right: 40px; bottom: 26px; font-size: 16px; color: #9ca3af; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.shot { width: 100%; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.18); border: 1px solid #e5e7eb; }
+.flow { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
+.step { flex: 1; background: #f2f5fa; border: 2px solid #9fb3d3; border-radius: 14px; padding: 20px 14px; text-align: center; font-size: 21px; min-height: 150px; display: flex; flex-direction: column; justify-content: center; }
+.step b { display: block; font-size: 23px; color: #2d405c; margin-bottom: 6px; }
+.arrow { font-size: 34px; color: #4a6fa5; }
+table { border-collapse: collapse; width: 100%; font-size: 21px; }
+th { text-align: left; background: #f2f5fa; color: #2d405c; padding: 10px 14px; }
+td { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+.big { font-size: 80px; font-weight: 700; color: #4a6fa5; line-height: 1; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+.kpi { background: #f2f5fa; border-radius: 14px; padding: 22px; } .kpi span { font-size: 20px; color: #4b5563; }
+.tag { display: inline-block; background: #e3e9f3; color: #2d405c; border-radius: 8px; padding: 2px 10px; font-size: 18px; font-weight: 600; }
+.logo { width: 120px; height: 120px; margin-bottom: 26px; }
+</style></head><body>
+
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center">
+  <svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#1f2937"/><circle cx="50" cy="50" r="40" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="32" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="17" fill="#4a6fa5"/><circle cx="50" cy="50" r="3" fill="#fff"/></svg>
+  <h1>Vinyl Playback Tracker</h1>
+  <p class="sub">Een webapp die herkent welke plaat je draait en het voor je bijhoudt</p>
+  <p style="margin-top:40px;font-size:22px;color:#9fb3d3">Eindpresentatie proefexamen · Jona van der Wal · december 2026</p>
+</section>
+
+<section class="slide">
+  <h2>Wat heeft de gebruiker eraan?</h2>
+  <div class="cols">
+    <div>
+      <p><b>Het probleem:</b> een verzamelaar weet niet goed welke platen hij het vaakst draait. Bijhouden op papier vergeet je.</p>
+      <p><b>De oplossing:</b> neem 10 tot 20 seconden op van de plaat die speelt en upload het. De app herkent het nummer, zoekt de plaat in jouw collectie en slaat een luistermoment op.</p>
+    </div>
+    <ul style="margin-top:8px">
+      <li>Je collectie beheren en doorzoeken</li>
+      <li>Een fragment laten herkennen via Audd.io</li>
+      <li>Automatisch een luistermoment bij de juiste plaat</li>
+      <li>Statistieken: meest gedraaide platen en favoriete artiesten</li>
+      <li>Je ziet alleen je eigen gegevens</li>
+    </ul>
+  </div>
+  <div class="nr">2</div>
+</section>
+
+<section class="slide">
+  <h2>Van draaiende plaat naar luistermoment</h2>
+  <p>Analoog (de plaat) wordt digitaal (een luistermoment):</p>
+  <div class="flow">
+    <div class="step"><b>1. Draaien</b>De plaat speelt op de draaitafel</div><div class="arrow">→</div>
+    <div class="step"><b>2. Uploaden</b>Fragment van 10–20 sec. (mp3, wav, m4a)</div><div class="arrow">→</div>
+    <div class="step"><b>3. Herkennen</b>Audd.io geeft titel, artiest en album</div><div class="arrow">→</div>
+    <div class="step"><b>4. Koppelen</b>De app zoekt de plaat in jouw collectie</div><div class="arrow">→</div>
+    <div class="step"><b>5. Opslaan</b>Luistermoment, en het fragment wordt verwijderd</div>
+  </div>
+  <p style="margin-top:34px;font-size:22px;color:#4b5563">Lastig punt: Audd.io herkent een <b>nummer</b>, maar ik wil weten welke <b>plaat</b> het is. Een nummer kan op meerdere platen staan.</p>
+  <div class="nr">3</div>
+</section>
+
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center">
+  <h2 style="font-size:60px">Demo</h2>
+  <ul class="sub" style="font-size:26px">
+    <li>Inloggen en mijn collectie bekijken</li>
+    <li>Een plaat toevoegen</li>
+    <li>Een fragment uploaden → herkend en opgeslagen</li>
+    <li>Een foutmelding, bijvoorbeeld een te groot bestand</li>
+    <li>De statistieken</li>
+  </ul>
+  <div class="nr">4</div>
+</section>
+
+<section class="slide">
+  <h2>Het ontwerp</h2>
+  <div class="cols" style="grid-template-columns: 1.25fr 1fr">
+    <img class="shot" src="afbeeldingen/collectie.jpg">
+    <ul>
+      <li>Eerst wireframes, goedgekeurd door de docent</li>
+      <li>Daarna gebouwd met Laravel Breeze</li>
+      <li>Afwijkingen van de wireframes heb ik vastgelegd, met de reden (functioneel ontwerp, hoofdstuk 8)</li>
+      <li>Eigen logo en een huisstijl in het blauw van het logo</li>
+      <li>Alles in het Nederlands</li>
+    </ul>
+  </div>
+  <div class="nr">5</div>
+</section>
+
+<section class="slide">
+  <h2>Techniek</h2>
+  <table>
+    <tr><th style="width:28%">Onderdeel</th><th>Keuze</th><th>Waarom</th></tr>
+    <tr><td>Framework</td><td>Laravel 13 (PHP 8.5)</td><td>Bekend, veilig, met goede tests</td></tr>
+    <tr><td>Inloggen</td><td>Laravel Breeze</td><td>Registreren, inloggen en profiel kant-en-klaar</td></tr>
+    <tr><td>Database</td><td>SQLite</td><td>Eén bestand, niets in te stellen. Genoeg voor deze app</td></tr>
+    <tr><td>Opmaak</td><td>Tailwind en Alpine.js via een CDN</td><td>Windows blokkeerde een onderdeel van Vite; zo is er geen build nodig</td></tr>
+    <tr><td>Herkenning</td><td>Audd.io-API</td><td>Herkent muziek uit een kort fragment, met een gratis sleutel</td></tr>
+    <tr><td>Testen zonder sleutel</td><td>Een stub van Audd.io</td><td>Vaste antwoorden, zodat ik elke situatie kan testen</td></tr>
+  </table>
+  <div class="nr">6</div>
+</section>
+
+<section class="slide">
+  <h2>Keuzes die ik heb gemaakt</h2>
+  <ul>
+    <li><b>Nummer koppelen aan een plaat:</b> ik vergelijk artiest én album, na het "normaliseren" (kleine letters, geen haakjes of leestekens, "The" weg). Precies één plaat: opslaan. Meerdere: de gebruiker kiest. Geen: een melding.</li>
+    <li><b>Fragment nooit bewaren:</b> niet nodig, muziek is auteursrechtelijk beschermd en een opname kan ook stemmen bevatten (AVG). Het wordt altijd verwijderd, ook bij een fout.</li>
+    <li><b>Alleen eigen gegevens:</b> platen altijd via de ingelogde gebruiker, en een policy geeft 403 bij de plaat van een ander.</li>
+    <li><b>Statistieken:</b> worden steeds opnieuw geteld, dus ze kloppen altijd. "Beatles" en "The Beatles" tellen samen.</li>
+  </ul>
+  <div class="nr">7</div>
+</section>
+
+<section class="slide">
+  <h2>Hoe werkt het voor een ontwikkelaar?</h2>
+  <div class="cols">
+    <ul>
+      <li><code>AuddClient</code> stuurt het fragment en maakt van de JSON een <code>RecognitionResult</code></li>
+      <li>Eigen fouten: <code>AuddException</code> en <code>AuddUnavailableException</code> (geen verbinding, time-out, 5xx)</li>
+      <li><code>RecordMatcher</code> zoekt de passende platen</li>
+    </ul>
+    <ul>
+      <li>In <code>.env</code>: <code>AUDD_STUB=true</code> en een scenario: <span class="tag">match</span> <span class="tag">no_album</span> <span class="tag">no_match</span> <span class="tag">error</span> <span class="tag">unavailable</span></li>
+      <li>Met een echte sleutel: <code>AUDD_STUB=false</code></li>
+      <li>Testscript: <code>php artisan audd:test fragment.mp3</code></li>
+      <li>Installatie staat in de README</li>
+    </ul>
+  </div>
+  <div class="nr">8</div>
+</section>
+
+<section class="slide">
+  <h2>Hoe ik heb getest</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="big">119</div><span>geautomatiseerde tests, allemaal geslaagd</span></div>
+    <div class="kpi"><div class="big">23</div><span>handmatige tests in Chrome, allemaal geslaagd</span></div>
+    <div class="kpi"><div class="big">0</div><span>fouten gevonden</span></div>
+    <div class="kpi"><div class="big">1</div><span>peer review (Arend): 8× Goed</span></div>
+  </div>
+  <ul>
+    <li><b>Stub</b> (vaste antwoorden) en <b>mock</b> (controleert of het verzoek naar Audd.io klopt): elke soort antwoord is getest</li>
+    <li>De tests doen nooit een echt verzoek naar Audd.io</li>
+    <li>Ook getest: andermans plaat bekijken geeft 403, een tekstbestand met .mp3 erachter wordt geweigerd</li>
+  </ul>
+  <div class="nr">9</div>
+</section>
+
+<section class="slide">
+  <h2>Uitkomst van het testen</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr">
+    <div>
+      <p>Alle eisen met prioriteit <b>Moet</b> (F1–F8) werken en zijn getest.</p>
+      <p><b>Niet getest:</b></p>
+      <ul>
+        <li>F9 en F10: prioriteit Kan, niet gebouwd</li>
+        <li>De echte Audd.io-sleutel: dat is taak 43</li>
+      </ul>
+    </div>
+    <img class="shot" src="afbeeldingen/statistieken.jpg">
+  </div>
+  <div class="nr">10</div>
+</section>
+
+<section class="slide">
+  <h2>Problemen en oplossingen</h2>
+  <table>
+    <tr><th style="width:38%">Probleem</th><th>Oplossing</th></tr>
+    <tr><td>Week 4 ziek</td><td>Herplanning: week 4 en 5 samen, F9 en F10 naar Kan</td></tr>
+    <tr><td>Windows blokkeerde Vite, dus geen CSS</td><td>Tailwind via een CDN, en <code>withoutVite()</code> in de tests</td></tr>
+    <tr><td>Uploads mislukten met een echt bestand van 3,5 MB</td><td>Eigen <code>uploads.ini</code>: PHP liet maar 2 MB toe</td></tr>
+    <tr><td>De keuzelijst kon ik niet testen</td><td>Extra stub-scenario <code>no_album</code></td></tr>
+    <tr><td>Breeze-schermen waren Engels</td><td>Taalbestanden in <code>lang/nl</code></td></tr>
+    <tr><td>Menu brak af op een smal scherm</td><td>Daar alleen het logo tonen</td></tr>
+  </table>
+  <div class="nr">11</div>
+</section>
+
+<section class="slide">
+  <h2>Verbeterpunten</h2>
+  <table>
+    <tr><th style="width:6%">Nr</th><th>Verbeterpunt</th><th style="width:28%">Bron</th><th style="width:12%">Prioriteit</th></tr>
+    <tr><td>V1</td><td>Formulier al invullen na de herkenning (titel, artiest, jaar)</td><td>Handmatige test en peer review</td><td>Hoog</td></tr>
+    <tr><td>V2</td><td>Sleepvak bij het uploaden, zoals in de wireframe</td><td>Ontwerp en peer review</td><td>Midden</td></tr>
+    <tr><td>V3</td><td>Kiezen uit platen van dezelfde artiest bij een verzamelalbum</td><td>Eigen bevinding</td><td>Laag</td></tr>
+    <tr><td>V4</td><td>Voorbeeldtest van Laravel weghalen</td><td>Eigen controle</td><td>Laag</td></tr>
+  </table>
+  <p style="margin-top:24px;font-size:22px;color:#4b5563">Samen ± 7 uur. Welke punten ik uitvoer, bespreek ik met mijn docent.</p>
+  <div class="nr">12</div>
+</section>
+
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#1f2937"/><circle cx="50" cy="50" r="40" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="32" fill="none" stroke="#6b7280" stroke-width="1"/><circle cx="50" cy="50" r="17" fill="#4a6fa5"/><circle cx="50" cy="50" r="3" fill="#fff"/></svg>
+  <h2 style="font-size:60px">Vragen?</h2>
+  <p class="sub">github.com/JonavanderWal/vinyl-playback-tracker</p>
+</section>
+</body></html>

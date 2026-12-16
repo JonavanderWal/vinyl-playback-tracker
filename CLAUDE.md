@@ -17,11 +17,12 @@ Dit bestand geeft een AI-assistent (Claude, of een andere via `AGENTS.md`) de co
 - Week 6: de statistieken (35, 36), het eigen logo en versie 2 van het functioneel ontwerp (afwijkingen van de wireframes) zijn af.
 - **Handmatig testen (38) is af** (15-12-2026): alle 23 scenario's geslaagd, zie `docs/04-testen/handmatige-tests.md` met schermafbeeldingen in `docs/04-testen/schermafbeeldingen`. Jona deed er 17 zelf in Google Chrome; de 6 tests van groep 3 (stub-scenario's) deed de AI op zijn verzoek. Testbestanden staan in de map `testbestanden` (niet in Git).
 - **Peer review (37) is af** (15-12-2026) met Arend Zaag (SportConnect): `docs/07-reflectie/peer-review-gegeven.md` en `peer-review-ontvangen.md`. De AI schreef de gegeven review met Jona; Jona probeerde de app zelf uit. Arend gaf 8× Goed en 1× Kan beter (leeg formulier na de herkenning).
-- **Nog te doen (± 18 uur), in deze volgorde:**
-  1. Testrapport (39), met de resultaten uit de automatische tests en `handmatige-tests.md`, en het verbeterdocument (40). Jona bespreekt het verbeterdocument met de docent; de afgesproken punten zijn taak 41.
+- **16-12-2026:** huisstijl in het blauw van het logo (palet `brand` in `layouts/assets.blade.php`, FO hoofdstuk 8). Testrapport (39, `docs/04-testen/testrapport.md`), verbeterdocument (40, `docs/05-verbetervoorstellen/verbeterdocument.md`, V1–V4, nog te bespreken met de docent) en de presentatie (44, `docs/06-presentatie`: dia's als HTML → PDF via `tools/edge_pdf.py`, plus sprekersnotities). Jona geeft de presentatie op 16-12-2026 (45).
+- **Nog te doen, in deze volgorde:**
+  1. Verbeterdocument bespreken met de docent (40); de afgesproken punten zijn taak 41.
   2. Echte Audd.io testen (43): Jona maakt de gratis sleutel aan. Dit kan los van de rest.
-  3. Code opschonen (42).
-  4. Eindpresentatie voorbereiden en geven (44, 45) en het reflectieverslag (46).
+  3. Code opschonen (42), met V4.
+  4. Het reflectieverslag (46): vraag Jona naar zijn eigen ervaring.
 - De actuele status per taak staat in `docs/02-projectplan/backlog.csv` en op het takenbord. Wat er per week gebeurde, staat in `docs/logs/projectlogboek.md`.
 
 ## Wat de opdracht vraagt voor de laatste producten (week 6)
